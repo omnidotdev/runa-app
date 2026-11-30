@@ -1,4 +1,5 @@
 import { useSessionRefresh } from "@omnidotdev/providers/react";
+import { AppUpdateNotice } from "@omnidotdev/thornberry/app-update";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import {
@@ -151,6 +152,11 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
           <KeyboardShortcutsDialog />
 
           <Toaster position="top-center" richColors />
+          {/* Pick up a new deploy in a tab left open across it */}
+          <AppUpdateNotice
+            product="Runa"
+            build={import.meta.env.VITE_BUILD_ID}
+          />
         </ThemeProvider>
 
         {/* dev tools (only included in development) */}
