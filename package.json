@@ -6,6 +6,7 @@
   "scripts": {
     "release": "changeset publish",
     "dev": "concurrently --kill-others --names \"GRAPHQL-CODEGEN,CLIENT\" -c \"bgBlue.bold,bgMagenta.bold\" \"bun run graphql:generate:watch\" \"bun dev:vite\"",
+    "brand:sync": "bun scripts/syncBrand.ts",
     "dev:vite": "bun --env-file .env.local --env-file .env.development vite dev",
     "build": "tsc --noEmit && vite build",
     "start": "node .output/server/index.mjs",
@@ -38,8 +39,8 @@
     "@lexical/react": "^0.53.0",
     "@lexical/rich-text": "^0.53.0",
     "@omnidotdev/cadence": "github:omnidotdev/cadence#v0.1.0",
-    "@omnidotdev/providers": "github:omnidotdev/providers#v0.17.0",
-    "@omnidotdev/thornberry": "github:omnidotdev/thornberry#v0.5.1",
+    "@omnidotdev/providers": "github:omnidotdev/providers#v0.17.2",
+    "@omnidotdev/thornberry": "github:omnidotdev/thornberry#v0.6.0",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.5.0",
     "@tanstack/react-form": "^1.27.7",

@@ -127,7 +127,7 @@ function AppLayout() {
               variant="ghost"
               className="-ml-4 gap-2 hover:bg-transparent dark:hover:bg-transparent"
             >
-              <Logo className="text-primary-500 size-6" />
+              <Logo className="size-6" />
               <span className="text-lg font-bold tracking-tight">
                 {app.name}
               </span>

@@ -15,7 +15,6 @@ import organizationBySlugOptions from "@/lib/options/organizationBySlug.options"
 import getDomainLabel from "@/lib/util/getDomainLabel";
 import { useWorkspace } from "@/providers/WorkspaceProvider";
 import AppSidebarWorkspaceSwitcher from "./AppSidebarWorkspaceSwitcher";
-import Logo from "./Logo";
 
 const AppSidebarHeader = () => {
   const { workspaceSlug } = useParams({ strict: false });
@@ -45,10 +44,9 @@ const AppSidebarHeader = () => {
             className="focus-visible:border-primary cursor-pointer border border-transparent focus-visible:border focus-visible:ring-0! focus-visible:ring-offset-0"
             aria-label="Toggle sidebar"
           >
+            {/* mark defaults to the synced catalog logo at /brand/mark.svg (`bun brand:sync`) */}
             <LogoLockup
-              logo={
-                <Logo aria-hidden className="text-primary-500 h-5 w-auto" />
-              }
+              logoClassName="size-5"
               name={app.name}
               nameClassName="group-data-[collapsible=icon]:hidden"
             />

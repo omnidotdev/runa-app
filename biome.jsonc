@@ -59,6 +59,13 @@
       }
     }
   },
+  "overrides": [
+    {
+      // CLI scripts report progress on stdout
+      "includes": ["scripts/**"],
+      "linter": { "rules": { "suspicious": { "noConsole": "off" } } }
+    }
+  ],
   "assist": {
     "actions": {
       "source": {
