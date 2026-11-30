@@ -4,7 +4,10 @@ import { Tier } from "@/lib/types/tier";
 import getTierFromEntitlements from "@/lib/util/getTierFromEntitlements";
 import resolveTier from "@/lib/util/resolveTier";
 
-import type { EntitlementsResponse } from "@/lib/providers/billing";
+import type {
+  EntitlementValue,
+  EntitlementsResponse,
+} from "@/lib/providers/billing";
 
 /** Build a minimal entitlements response with an optional `tier` feature. */
 const entitlementsWithTier = (
@@ -28,6 +31,27 @@ const entitlementsWithTier = (
             validUntil: null,
           },
         ],
+});
+
+/** Build an entitlements response whose `tier` row holds any wire value */
+const entitlementsWithTierValue = (
+  value: EntitlementValue,
+): EntitlementsResponse => ({
+  billingAccountId: "acct_1",
+  entityType: "organization",
+  entityId: "org_1",
+  entitlementVersion: 1,
+  entitlements: [
+    {
+      id: "ent_1",
+      productId: "prod_1",
+      featureKey: "tier",
+      value,
+      source: "manual",
+      validFrom: "2026-01-01T00:00:00Z",
+      validUntil: null,
+    },
+  ],
 });
 
 describe("getTierFromEntitlements", () => {
@@ -56,6 +80,13 @@ describe("getTierFromEntitlements", () => {
     expect(getTierFromEntitlements(entitlementsWithTier('"Pro"'))).toBe(
       Tier.Pro,
     );
+  });
+
+  it("returns null for a numeric, boolean, null, or empty tier value", () => {
+    expect(getTierFromEntitlements(entitlementsWithTierValue(1))).toBeNull();
+    expect(getTierFromEntitlements(entitlementsWithTierValue(true))).toBeNull();
+    expect(getTierFromEntitlements(entitlementsWithTierValue(null))).toBeNull();
+    expect(getTierFromEntitlements(entitlementsWithTierValue(""))).toBeNull();
   });
 
   it("returns null for an unrecognized tier value", () => {
