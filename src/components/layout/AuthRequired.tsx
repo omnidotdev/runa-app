@@ -46,7 +46,7 @@ const AuthRequired = ({ redirectTo }: Props) => {
 
   return (
     <div className="flex size-full flex-col items-center justify-center gap-4 p-6 text-center">
-      <Logo className="text-primary-500 size-10" />
+      <Logo className="size-10" />
 
       {failed ? (
         <>

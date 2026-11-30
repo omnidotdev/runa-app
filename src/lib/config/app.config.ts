@@ -2,6 +2,9 @@
  * Application configuration.
  */
 const app = {
+  // Product id in the omni-api catalog SSOT (`catalog/products.ts` `id`).
+  // `bun brand:sync` pulls this product's logo kit into `public/brand`
+  productId: "runa",
   name: "Runa",
   // Catalog symbol (mirrors omni-api catalog SSOT)
   icon: "🌙",

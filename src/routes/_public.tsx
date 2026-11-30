@@ -100,7 +100,7 @@ function PublicLayout() {
                 variant="ghost"
                 className="gap-2 hover:bg-transparent dark:hover:bg-transparent"
               >
-                <Logo className="text-primary-500 size-7" />
+                <Logo className="size-7" />
                 <span className="text-xl font-bold tracking-tight">
                   {app.name}
                 </span>
@@ -242,7 +242,7 @@ function PublicLayout() {
         {/* Footer */}
         <AppFooter
           className="border-base-200/50 bg-base-50/50 dark:border-base-800/50 dark:bg-base-950/50 relative border-t backdrop-blur-sm"
-          appLogo={<Logo className="text-primary-500 size-4" />}
+          appLogo={<Logo className="size-4" />}
           appSymbol={app.icon}
           docsUrl={app.links.docs}
           orgUrl={app.organization.url}
