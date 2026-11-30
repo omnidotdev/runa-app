@@ -17,10 +17,11 @@ const getTierFromEntitlements = (
     (entitlement) => entitlement.featureKey === "tier",
   )?.value;
 
-  if (!raw) return null;
+  // Aether sends the tier as a JSON string; any other type is not a tier name
+  if (typeof raw !== "string") return null;
 
   // Strip JSONB quoting (e.g. `"pro"` to `pro`)
-  const stripped = String(raw).replace(/^"|"$/g, "").toLowerCase();
+  const stripped = raw.replace(/^"|"$/g, "").toLowerCase();
 
   return Object.values(Tier).find((tier) => tier === stripped) ?? null;
 };

@@ -12,6 +12,7 @@ import {
 } from "@/lib/config/env.config";
 
 export type {
+  EntitlementValue,
   EntitlementsResponse,
   Price,
   Subscription,
