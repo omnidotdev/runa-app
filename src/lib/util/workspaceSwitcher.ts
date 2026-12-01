@@ -1,3 +1,5 @@
+import { toWorkspaceOption } from "@omnidotdev/thornberry/workspace-switcher";
+
 import type { WorkspaceClaim } from "@omnidotdev/providers/react";
 import type { WorkspaceOption } from "@omnidotdev/thornberry/workspace-switcher";
 
@@ -10,17 +12,12 @@ const routeSlugOf = (workspace: WorkspaceClaim): string =>
 
 /**
  * Map the user's workspace claims onto the shared switcher's options, keyed by
- * workspace id.
+ * workspace id, with the Personal badge on the user's own workspace.
  */
 export const toWorkspaceOptions = (
   workspaces: WorkspaceClaim[],
 ): WorkspaceOption[] =>
-  workspaces.map((workspace) => ({
-    id: workspace.id,
-    name: workspace.name,
-    slug: workspace.slug,
-    logo: workspace.logo,
-  }));
+  workspaces.map((workspace) => toWorkspaceOption(workspace));
 
 /**
  * Id of the workspace a route slug points at, if the user belongs to it.

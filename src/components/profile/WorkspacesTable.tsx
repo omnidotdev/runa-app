@@ -8,7 +8,11 @@ import {
   TableHeader,
   TableRow,
 } from "@omnidotdev/thornberry/table";
-import { Building2 } from "lucide-react";
+import {
+  WorkspaceAvatar,
+  WorkspaceLabel,
+  toWorkspaceOption,
+} from "@omnidotdev/thornberry/workspace-switcher";
 
 import { Link } from "@/components/core";
 import { buttonVariants } from "@/components/ui/button";
@@ -71,10 +75,11 @@ const WorkspacesTable = ({ organizations }: Props) => {
             <TableRow key={org.id} className="hover:bg-background">
               <TableCell className="py-4 pl-3">
                 <div className="flex items-center gap-3">
-                  <div className="bg-primary/10 flex size-8 items-center justify-center rounded-lg">
-                    <Building2 className="text-primary size-4" />
-                  </div>
-                  <span className="font-medium">{org.name}</span>
+                  <WorkspaceAvatar workspace={org} size="md" />
+                  <WorkspaceLabel
+                    workspace={toWorkspaceOption(org)}
+                    className="font-medium"
+                  />
                 </div>
               </TableCell>
               <TableCell className="py-4 pl-1">
