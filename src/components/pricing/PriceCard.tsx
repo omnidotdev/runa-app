@@ -9,24 +9,17 @@ import {
   CardTitle,
 } from "@omnidotdev/thornberry/card";
 import {
+  WorkspaceMenu,
+  toWorkspaceOption,
+} from "@omnidotdev/thornberry/workspace-switcher";
+import {
   useNavigate,
   useRouteContext,
   useSearch,
 } from "@tanstack/react-router";
-import { BuildingIcon, CheckIcon, PlusIcon } from "lucide-react";
+import { CheckIcon, PlusIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import {
-  MenuContent,
-  MenuItem,
-  MenuItemGroup,
-  MenuItemGroupLabel,
-  MenuItemText,
-  MenuPositioner,
-  MenuRoot,
-  MenuSeparator,
-  MenuTrigger,
-} from "@/components/ui/menu";
 import signIn from "@/lib/auth/signIn";
 import { upgradePlanUrl } from "@/lib/billing/hubLinks";
 import { ACCOUNT_URL, BASE_URL } from "@/lib/config/env.config";
@@ -72,14 +65,33 @@ export const PriceCard = ({ price, orgSubscriptions = {} }: Props) => {
     return "free";
   };
 
-  // Categorize organizations by their upgrade eligibility for this tier
+  // Offer every workspace, upgradeable ones first; one already on this tier or
+  // higher shows its plan and cannot be picked
   const allOrgs = (session?.organizations ?? []) as OrganizationClaim[];
-  const upgradeableOrgs = allOrgs.filter(
-    (org) => getTierIndex(getOrgTier(org.id)) < getTierIndex(tier),
-  );
-  const nonUpgradeableOrgs = allOrgs.filter(
-    (org) => getTierIndex(getOrgTier(org.id)) >= getTierIndex(tier),
-  );
+  const canUpgrade = (org: OrganizationClaim) =>
+    getTierIndex(getOrgTier(org.id)) < getTierIndex(tier);
+  const workspaceOptions = [
+    ...allOrgs.filter(canUpgrade).map((org) =>
+      toWorkspaceOption(org, {
+        status: { label: "Upgrade", tone: "brand" },
+      }),
+    ),
+    ...allOrgs
+      .filter((org) => !canUpgrade(org))
+      .map((org) => {
+        const orgTier = getOrgTier(org.id);
+
+        return toWorkspaceOption(org, {
+          status: {
+            label:
+              orgTier === tier
+                ? "Current plan"
+                : capitalizeFirstLetter(orgTier),
+          },
+          disabled: true,
+        });
+      }),
+  ];
 
   // Check if this card's tier matches the URL param (for post-sign-in auto-open)
   const shouldAutoOpen = search.tier === tier && !!session;
@@ -100,12 +112,9 @@ export const PriceCard = ({ price, orgSubscriptions = {} }: Props) => {
   // one place workspaces are made
   const newWorkspaceHref = workspacesUrl(ACCOUNT_URL, { loginHint });
 
-  // Handle workspace selection from dropdown
+  // Picking a workspace opens the hub's confirm step for it
   const handleWorkspaceSelect = (workspaceId: string) => {
-    const href =
-      workspaceId === "create-new"
-        ? newWorkspaceHref
-        : planUrl(allOrgs.find((org) => org.id === workspaceId)?.slug);
+    const href = planUrl(allOrgs.find((org) => org.id === workspaceId)?.slug);
 
     if (href) window.location.assign(href);
   };
@@ -213,98 +222,32 @@ export const PriceCard = ({ price, orgSubscriptions = {} }: Props) => {
 
       <CardFooter className="mt-auto pt-8">
         {showDropdown ? (
-          <MenuRoot
+          <WorkspaceMenu
+            workspaces={workspaceOptions}
+            onSelect={handleWorkspaceSelect}
+            groupLabel="Your workspaces"
             defaultOpen={shouldAutoOpen}
-            onSelect={({ value }) => handleWorkspaceSelect(value)}
+            actions={
+              newWorkspaceHref
+                ? [
+                    {
+                      id: "create-new",
+                      label: "New workspace",
+                      icon: <PlusIcon className="size-4" />,
+                      href: newWorkspaceHref,
+                    },
+                  ]
+                : []
+            }
           >
-            <MenuTrigger asChild>
-              <Button
-                variant={isTeamTier ? undefined : "outline"}
-                size="lg"
-                className="w-full font-semibold"
-              >
-                {buttonContent}
-              </Button>
-            </MenuTrigger>
-            <MenuPositioner className="!w-[var(--reference-width)]">
-              <MenuContent className="w-full">
-                {allOrgs.length > 0 && (
-                  <>
-                    <MenuItemGroup>
-                      <MenuItemGroupLabel className="text-muted-foreground">
-                        Your workspaces
-                      </MenuItemGroupLabel>
-
-                      {upgradeableOrgs.map((org: OrganizationClaim) => (
-                        <MenuItem
-                          key={org.id}
-                          value={org.id}
-                          className="cursor-pointer"
-                        >
-                          <MenuItemText className="flex w-full items-center gap-2">
-                            <BuildingIcon
-                              size={16}
-                              className="text-muted-foreground"
-                            />
-                            <span className="flex-1 truncate text-sm font-medium">
-                              {org.name}
-                            </span>
-                            <span className="bg-primary/10 text-primary rounded px-1.5 py-0.5 text-xs">
-                              Upgrade
-                            </span>
-                          </MenuItemText>
-                        </MenuItem>
-                      ))}
-
-                      {nonUpgradeableOrgs.map((org: OrganizationClaim) => {
-                        const orgTier = getOrgTier(org.id);
-                        const isSameTier = orgTier === tier;
-
-                        return (
-                          <MenuItem
-                            key={org.id}
-                            value={org.id}
-                            disabled
-                            className="opacity-60"
-                          >
-                            <MenuItemText className="flex w-full items-center gap-2">
-                              <BuildingIcon
-                                size={16}
-                                className="text-muted-foreground"
-                              />
-                              <span className="flex-1 truncate text-sm font-medium">
-                                {org.name}
-                              </span>
-                              <span className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 text-xs">
-                                {isSameTier
-                                  ? "Current plan"
-                                  : capitalizeFirstLetter(orgTier)}
-                              </span>
-                            </MenuItemText>
-                          </MenuItem>
-                        );
-                      })}
-                    </MenuItemGroup>
-
-                    <MenuSeparator />
-                  </>
-                )}
-
-                {newWorkspaceHref && (
-                  <MenuItemGroup>
-                    <MenuItem value="create-new" className="cursor-pointer">
-                      <MenuItemText className="flex w-full items-center gap-2">
-                        <PlusIcon size={16} className="text-muted-foreground" />
-                        <span className="text-sm font-medium">
-                          New workspace
-                        </span>
-                      </MenuItemText>
-                    </MenuItem>
-                  </MenuItemGroup>
-                )}
-              </MenuContent>
-            </MenuPositioner>
-          </MenuRoot>
+            <Button
+              variant={isTeamTier ? undefined : "outline"}
+              size="lg"
+              className="w-full font-semibold"
+            >
+              {buttonContent}
+            </Button>
+          </WorkspaceMenu>
         ) : session && !isFreeTier && planUrl() ? (
           // Paid tier without workspaces: the hub asks which workspace
           <Button

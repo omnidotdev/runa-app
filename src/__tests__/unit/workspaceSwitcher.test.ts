@@ -27,12 +27,19 @@ const workspaces = [
 
 describe("toWorkspaceOptions", () => {
   it("keys options by workspace id and carries name, slug, and logo", () => {
-    expect(toWorkspaceOptions(workspaces)[0]).toEqual({
+    expect(toWorkspaceOptions(workspaces)[0]).toMatchObject({
       id: "ws-1",
       name: "Acme",
       slug: "acme",
       logo: "https://x/a.png",
     });
+  });
+
+  it("marks only the personal workspace with the Personal badge", () => {
+    const [team, personal] = toWorkspaceOptions(workspaces);
+
+    expect(personal?.badge).toBe("Personal");
+    expect(team?.badge).toBeFalsy();
   });
 });
 

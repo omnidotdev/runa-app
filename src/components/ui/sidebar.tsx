@@ -1,8 +1,11 @@
 import { ark } from "@ark-ui/react/factory";
 import { TooltipContext } from "@ark-ui/react/tooltip";
 import {
+  SheetBackdrop,
   SheetContent,
   SheetDescription,
+  SheetPortal,
+  SheetPositioner,
   SheetRoot,
   SheetTitle,
   SheetTrigger,
@@ -215,19 +218,29 @@ const Sidebar = ({
             <PanelLeftIcon className="size-5" />
           </Button>
         </SheetTrigger>
-        <SheetContent
-          data-sidebar="sidebar"
-          data-slot="sidebar"
-          data-mobile="true"
-          className="bg-sidebar text-sidebar-foreground w-5/6 p-0 sm:w-1/2 [&>button]:hidden"
-          side={side}
-        >
-          <div className="sr-only">
-            <SheetTitle>Sidebar</SheetTitle>
-            <SheetDescription>Displays the mobile sidebar.</SheetDescription>
-          </div>
-          <div className="flex h-full w-full flex-col">{children}</div>
-        </SheetContent>
+        {/* portaled so no transformed or blurred app shell captures the fixed
+            panel: the drawer then sizes to the viewport and scrolls its own
+            content instead of the page behind it */}
+        <SheetPortal>
+          <SheetBackdrop />
+          <SheetPositioner>
+            <SheetContent
+              data-sidebar="sidebar"
+              data-slot="sidebar"
+              data-mobile="true"
+              className="bg-sidebar text-sidebar-foreground w-5/6 p-0 sm:w-1/2 [&>button]:hidden"
+              side={side}
+            >
+              <div className="sr-only">
+                <SheetTitle>Sidebar</SheetTitle>
+                <SheetDescription>
+                  Displays the mobile sidebar.
+                </SheetDescription>
+              </div>
+              <div className="flex h-full w-full flex-col">{children}</div>
+            </SheetContent>
+          </SheetPositioner>
+        </SheetPortal>
       </SheetRoot>
     );
   }
