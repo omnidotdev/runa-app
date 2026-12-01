@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { hasBilling } from "@/lib/config/env.config";
-import useTier from "@/lib/hooks/useTier";
+import { useKnownTier } from "@/lib/hooks/useTier";
 import projectsOptions from "@/lib/options/projects.options";
 import { getMaxTasks } from "@/lib/types/tier";
 
@@ -16,7 +16,7 @@ import { getMaxTasks } from "@/lib/types/tier";
  * `getMaxTasks`. Gating is a no-op when billing is not configured.
  */
 const useMaxTasksReached = (organizationId?: string): boolean => {
-  const tier = useTier(organizationId);
+  const tier = useKnownTier(organizationId);
 
   const { data: taskCount } = useQuery({
     ...projectsOptions({ organizationId: organizationId! }),
@@ -28,7 +28,9 @@ const useMaxTasksReached = (organizationId?: string): boolean => {
       ),
   });
 
-  if (!hasBilling || !organizationId) return false;
+  // Not gated until the plan is known: a paid workspace is never shown the
+  // free tier's limit while its plan loads
+  if (!hasBilling || !organizationId || !tier) return false;
 
   const maxTasks = getMaxTasks(tier);
   if (!Number.isFinite(maxTasks)) return false;

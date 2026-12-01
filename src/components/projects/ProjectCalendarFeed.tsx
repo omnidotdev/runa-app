@@ -45,7 +45,7 @@ const ProjectCalendarFeed = () => {
   const [confirmRevoke, setConfirmRevoke] = useState(false);
   const [confirmRegenerate, setConfirmRegenerate] = useState(false);
 
-  const { data } = useCalendarFeedQuery({ projectId });
+  const { data, isLoading } = useCalendarFeedQuery({ projectId });
   const enabled = !!data?.calendarFeed?.enabled;
 
   const invalidates = {
@@ -109,9 +109,11 @@ const ProjectCalendarFeed = () => {
         <div className="flex items-center gap-3">
           <CalendarIcon className="text-base-500 size-4" />
           <span className="text-sm">
-            {enabled
-              ? "A feed URL is active for this project."
-              : "No feed URL yet."}
+            {isLoading
+              ? "Loading feed..."
+              : enabled
+                ? "A feed URL is active for this project."
+                : "No feed URL yet."}
           </span>
         </div>
 
@@ -127,7 +129,8 @@ const ProjectCalendarFeed = () => {
           )}
           <Button
             variant={enabled ? "outline" : "solid"}
-            disabled={isMember || isCreating}
+            // Until the feed is known, creating one could replace a live URL
+            disabled={isMember || isCreating || isLoading}
             // regenerating revokes the live URL, so confirm it first
             onClick={() =>
               enabled ? setConfirmRegenerate(true) : createFeed({ projectId })

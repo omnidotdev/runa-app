@@ -48,7 +48,7 @@ const WebhooksSettings = () => {
     url: string;
   } | null>(null);
 
-  const { data } = useWebhookEndpointsQuery(
+  const { data, isLoading } = useWebhookEndpointsQuery(
     { organizationId: organizationId! },
     { enabled: !!organizationId },
   );
@@ -141,7 +141,11 @@ const WebhooksSettings = () => {
       </form>
 
       <div className="flex flex-col divide-y border-y">
-        {endpoints.length === 0 ? (
+        {isLoading ? (
+          <div className="text-base-500 flex h-10 w-full items-center pl-2 text-sm lg:pl-0">
+            Loading endpoints...
+          </div>
+        ) : endpoints.length === 0 ? (
           <div className="text-base-500 flex h-10 w-full items-center pl-2 text-sm lg:pl-0">
             No endpoints yet.
           </div>
