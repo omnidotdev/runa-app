@@ -54,7 +54,7 @@ const ApiTokensSettings = () => {
     name: string;
   } | null>(null);
 
-  const { data } = useApiTokensQuery(
+  const { data, isLoading } = useApiTokensQuery(
     { organizationId: organizationId! },
     { enabled: !!organizationId },
   );
@@ -166,7 +166,11 @@ const ApiTokensSettings = () => {
       </form>
 
       <div className="flex flex-col divide-y border-y">
-        {tokens.length === 0 ? (
+        {isLoading ? (
+          <div className="text-base-500 flex h-10 w-full items-center pl-2 text-sm lg:pl-0">
+            Loading tokens...
+          </div>
+        ) : tokens.length === 0 ? (
           <div className="text-base-500 flex h-10 w-full items-center pl-2 text-sm lg:pl-0">
             No tokens yet.
           </div>

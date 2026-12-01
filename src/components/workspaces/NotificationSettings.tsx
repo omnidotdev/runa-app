@@ -52,7 +52,7 @@ const NotificationSettings = () => {
 
   const userId = session?.user?.rowId;
 
-  const { data } = useNotificationPreferenceQuery(
+  const { data, isLoading } = useNotificationPreferenceQuery(
     { userId: userId! },
     { enabled: !!userId },
   );
@@ -69,9 +69,13 @@ const NotificationSettings = () => {
         }
       : DEFAULT_TOGGLES;
 
-  const [toggles, setToggles] = useState<Toggles>(DEFAULT_TOGGLES);
+  // Start from the stored preference when it is already loaded, so the
+  // switches never show the defaults first
+  const [toggles, setToggles] = useState<Toggles>(persisted);
   // default to immediate delivery when no row exists yet
-  const [isDigest, setIsDigest] = useState(false);
+  const [isDigest, setIsDigest] = useState(
+    preference?.taskAssignedCadence === "digest",
+  );
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: sync local state only when the stored preference changes
   useEffect(() => {
@@ -160,23 +164,30 @@ const NotificationSettings = () => {
       </p>
 
       <div className="flex flex-col divide-y border-y">
-        {EMAIL_TOGGLES.map(({ key, label }) => (
-          <Fragment key={key}>
-            {row(
-              label,
-              toggles[key],
-              (checked) => onToggle(key, checked),
-              !userId,
-            )}
-            {key === "emailTaskAssigned" &&
-              row(
-                "Batch assignment emails into a digest",
-                isDigest,
-                onToggleDigest,
-                !userId || !toggles.emailTaskAssigned,
+        {/* The defaults are not the user's choices, so wait for the stored ones */}
+        {isLoading ? (
+          <div className="text-base-500 flex h-10 w-full items-center pl-2 text-sm lg:pl-0">
+            Loading preferences...
+          </div>
+        ) : (
+          EMAIL_TOGGLES.map(({ key, label }) => (
+            <Fragment key={key}>
+              {row(
+                label,
+                toggles[key],
+                (checked) => onToggle(key, checked),
+                !userId,
               )}
-          </Fragment>
-        ))}
+              {key === "emailTaskAssigned" &&
+                row(
+                  "Batch assignment emails into a digest",
+                  isDigest,
+                  onToggleDigest,
+                  !userId || !toggles.emailTaskAssigned,
+                )}
+            </Fragment>
+          ))
+        )}
       </div>
     </div>
   );

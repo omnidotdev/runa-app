@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { hasBilling } from "@/lib/config/env.config";
-import useTier from "@/lib/hooks/useTier";
+import { useKnownTier } from "@/lib/hooks/useTier";
 import projectColumnsOptions from "@/lib/options/projectColumns.options";
 import { getMaxProjects } from "@/lib/types/tier";
 
@@ -15,7 +15,7 @@ import { getMaxProjects } from "@/lib/types/tier";
  * no-op when billing is not configured (e.g. self-hosted).
  */
 const useMaxProjectsReached = (organizationId?: string): boolean => {
-  const tier = useTier(organizationId);
+  const tier = useKnownTier(organizationId);
 
   const { data: projectCount } = useQuery({
     ...projectColumnsOptions({ organizationId: organizationId! }),
@@ -27,7 +27,9 @@ const useMaxProjectsReached = (organizationId?: string): boolean => {
       ),
   });
 
-  if (!hasBilling || !organizationId) return false;
+  // Not gated until the plan is known: a paid workspace is never shown the
+  // free tier's limit while its plan loads
+  if (!hasBilling || !organizationId || !tier) return false;
 
   const maxProjects = getMaxProjects(tier);
   if (!Number.isFinite(maxProjects)) return false;
