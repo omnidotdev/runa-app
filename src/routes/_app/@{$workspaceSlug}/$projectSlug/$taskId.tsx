@@ -33,11 +33,12 @@ import {
   MenuTrigger,
 } from "@/components/ui/menu";
 import { useTasksQuery, useUpdateTaskMutation } from "@/generated/graphql";
-import { BASE_URL } from "@/lib/config/env.config";
 import useDialogStore, { DialogType } from "@/lib/hooks/store/useDialogStore";
 import useTaskStore from "@/lib/hooks/store/useTaskStore";
 import { useCurrentUserRole } from "@/lib/hooks/useCurrentUserRole";
 import useViewportSize, { Breakpoint } from "@/lib/hooks/useViewportSize";
+import loadOgVersion from "@/lib/og/loadOgVersion";
+import ogImageUrl from "@/lib/og/ogImageUrl";
 import projectOptions from "@/lib/options/project.options";
 import projectBySlugOptions from "@/lib/options/projectBySlug.options";
 import taskOptions from "@/lib/options/task.options";
@@ -49,6 +50,7 @@ import signInHref from "@/lib/util/signInHref";
 import { buildTaskKey, parseTaskParam, stripMarkup } from "@/lib/util/taskUrl";
 
 import type { TaskQuery } from "@/generated/graphql";
+import type { OgCardTarget } from "@/server/functions/og";
 
 /** A title's visible text, ignoring the markup the editor wraps it in */
 const titleText = (html: string | null | undefined): string =>
@@ -132,8 +134,18 @@ export const Route = createFileRoute(
       });
     }
 
+    const ogTarget: OgCardTarget = [
+      "task",
+      workspaceSlug,
+      projectSlug,
+      String(resolved.number),
+    ];
+
     // ensure the full task (keyed by rowId) is cached for the page components
-    await queryClient.ensureQueryData(taskOptions({ rowId: resolved.rowId }));
+    const [, ogVersion] = await Promise.all([
+      queryClient.ensureQueryData(taskOptions({ rowId: resolved.rowId })),
+      project.isPublic ? loadOgVersion(ogTarget) : null,
+    ]);
 
     const title = resolved.content ? stripMarkup(resolved.content) : "";
 
@@ -146,7 +158,7 @@ export const Route = createFileRoute(
       // only public projects have a dynamic card (the route is gated to public
       // too); a task in a private project advertises the static Runa card
       ogImageUrl: project.isPublic
-        ? `${BASE_URL}/api/og/task/${workspaceSlug}/${projectSlug}/${resolved.number}`
+        ? ogImageUrl(ogTarget, ogVersion)
         : undefined,
       isPublicAccess: !session?.user?.rowId || undefined,
     };

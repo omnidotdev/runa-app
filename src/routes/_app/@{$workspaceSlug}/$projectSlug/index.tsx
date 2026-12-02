@@ -60,6 +60,8 @@ import useTaskStore from "@/lib/hooks/store/useTaskStore";
 import useMaxTasksReached from "@/lib/hooks/useMaxTasksReached";
 import useRescheduleTask from "@/lib/hooks/useRescheduleTask";
 import useToday from "@/lib/hooks/useToday";
+import loadOgVersion from "@/lib/og/loadOgVersion";
+import ogImageUrl from "@/lib/og/ogImageUrl";
 import projectOptions from "@/lib/options/project.options";
 import projectBySlugOptions from "@/lib/options/projectBySlug.options";
 import settingByOrganizationIdOptions from "@/lib/options/settingByOrganizationId.options";
@@ -108,6 +110,9 @@ export const Route = createFileRoute("/_app/@{$workspaceSlug}/$projectSlug/")({
   }) => {
     if (!organizationId) throw notFound();
 
+    // started now so the API round trip overlaps the page's own queries
+    const ogVersion = loadOgVersion(["project", workspaceSlug, projectSlug]);
+
     // Unauthenticated public access
     if (!session?.user?.rowId) {
       const { projectBySlugAndOrganizationId: project } =
@@ -144,6 +149,7 @@ export const Route = createFileRoute("/_app/@{$workspaceSlug}/$projectSlug/")({
         organizationId,
         isPublicAccess: true,
         isPublic: true,
+        ogVersion: await ogVersion,
       };
     }
 
@@ -194,6 +200,7 @@ export const Route = createFileRoute("/_app/@{$workspaceSlug}/$projectSlug/")({
       projectId: project.rowId,
       organizationId,
       isPublic: project.isPublic,
+      ogVersion: await ogVersion,
     };
   },
   validateSearch: zodValidator(projectSearchParamsSchema),
@@ -219,7 +226,10 @@ export const Route = createFileRoute("/_app/@{$workspaceSlug}/$projectSlug/")({
             // only public projects have a dynamic card (the route is gated to
             // public too); a private project advertises the static Runa card
             image: loaderData.isPublic
-              ? `${BASE_URL}/api/og/project/${params.workspaceSlug}/${params.projectSlug}`
+              ? ogImageUrl(
+                  ["project", params.workspaceSlug, params.projectSlug],
+                  loaderData.ogVersion,
+                )
               : undefined,
           }),
         ]
