@@ -1,5 +1,51 @@
 # @omnidotdev/runa-app
 
+## 0.2.0
+
+### Minor Changes
+
+- [#157](https://github.com/omnidotdev/runa-app/pull/157) [`6eb0fd6`](https://github.com/omnidotdev/runa-app/commit/6eb0fd66b3d398e58a25a9658889341b7d06132f) Thanks [@coopbri](https://github.com/coopbri)! - Signing in or out of Omni in another app now carries over here
+
+- [#156](https://github.com/omnidotdev/runa-app/pull/156) [`9d39b4e`](https://github.com/omnidotdev/runa-app/commit/9d39b4ea2b2e482694040d80459a7127f0f58129) Thanks [@coopbri](https://github.com/coopbri)! - The account menu lists the other Omni accounts signed in on your browser, so switching to one takes a single click. When more than one account is signed in, Sign out ends only the account you use in Runa, and a new Sign out of all accounts entry ends every one. Links to your Omni account now open it as the same account you use in Runa
+
+### Patch Changes
+
+- [#162](https://github.com/omnidotdev/runa-app/pull/162) [`9935ca9`](https://github.com/omnidotdev/runa-app/commit/9935ca955ee0c17d13209efd383ae5b4f3ce204e) Thanks [@coopbri](https://github.com/coopbri)! - A tab left open across an update now moves onto the latest version: coming back to an idle tab reloads it, and while something would be lost (typed text, a running request, or an open dialog) a "Runa has been updated" notice offers a Reload button. A page that hits a file removed by an update reloads once instead of showing an error
+
+- [#164](https://github.com/omnidotdev/runa-app/pull/164) [`6bb79cf`](https://github.com/omnidotdev/runa-app/commit/6bb79cffc1bdefe28af33629ddf73e2ef55b7d97) Thanks [@coopbri](https://github.com/coopbri)! - The favicon, app icons, and Runa logo across the app now come from Runa's current logo in the Omni product catalog.
+
+- [#143](https://github.com/omnidotdev/runa-app/pull/143) [`3c6fc6e`](https://github.com/omnidotdev/runa-app/commit/3c6fc6e70bb4c42da6088fd8c29326d0be586865) Thanks [@coopbri](https://github.com/coopbri)! - Dropping a task on the calendar now glides it straight into the row where it will be listed, instead of settling over the day number and then jumping down. Other tasks in a day no longer shift while you drag over it, and the day number no longer squeezes when hovering a full day.
+
+- [`35eed6d`](https://github.com/omnidotdev/runa-app/commit/35eed6d41f2e8742465574d7cfa9eb993f29c1dd) Thanks [@coopbri](https://github.com/coopbri)! - A project board loads its tasks a page of 100 at a time, so a project with more than 100 tasks still shows them all now that runa-api serves at most 100 rows per request.
+
+- [#154](https://github.com/omnidotdev/runa-app/pull/154) [`c152ce4`](https://github.com/omnidotdev/runa-app/commit/c152ce430595262ee4bd907a8153471e9c56ab9c) Thanks [@coopbri](https://github.com/coopbri)! - Images show a soft blurred preview while they load: project avatars and board background images now blur in from a tiny preview instead of popping in
+
+- [#166](https://github.com/omnidotdev/runa-app/pull/166) [`a5c16b6`](https://github.com/omnidotdev/runa-app/commit/a5c16b6f9b6638c2147d7af7dd697291e4b46cc8) Thanks [@coopbri](https://github.com/coopbri)! - Settings no longer flash an empty or default state before your data loads: workspace settings no longer show "No tokens yet" or "No endpoints yet", notification switches no longer show the defaults before your saved choices, a project's calendar feed no longer shows "No feed URL yet", and a paid workspace's create buttons are no longer briefly locked at the free plan's limits while its plan loads
+
+- [#167](https://github.com/omnidotdev/runa-app/pull/167) [`fbe0d1c`](https://github.com/omnidotdev/runa-app/commit/fbe0d1c1c4cbf83e5444205c9b22546ae795f9de) Thanks [@coopbri](https://github.com/coopbri)! - Share images now get a new URL whenever they change, so link previews on Threads, X, LinkedIn, and chat apps show the current card instead of a cached one. The site card uses a fingerprinted asset URL, and public project and task cards carry a content version that changes with their name, description, status, color, or design
+
+- [#168](https://github.com/omnidotdev/runa-app/pull/168) [`5ce9944`](https://github.com/omnidotdev/runa-app/commit/5ce9944cc541dae9b28888eb1214fe24fc0be75b) Thanks [@coopbri](https://github.com/coopbri)! - Share images render with a font bundled into the app instead of one fetched from an outside service, so they keep rendering, and look the same, if that service changes or is down
+
+- [#158](https://github.com/omnidotdev/runa-app/pull/158) [`68495b0`](https://github.com/omnidotdev/runa-app/commit/68495b0f811375eea94e4e0b27230137e77fcd8b) Thanks [@coopbri](https://github.com/coopbri)! - Pricing now matches the plans: the Pro plan shows unlimited members, the Free plan card lists its 1 GB of file storage, and the cancellation answer describes what actually happens to workspace data (it is kept and the workspace moves to the Free plan)
+
+- [#163](https://github.com/omnidotdev/runa-app/pull/163) [`f0f5100`](https://github.com/omnidotdev/runa-app/commit/f0f5100a6f720759d40fb55fd3aa48780199a27e) Thanks [@coopbri](https://github.com/coopbri)! - Your plan is read correctly whatever form the billing service sends it in.
+
+- [#146](https://github.com/omnidotdev/runa-app/pull/146) [`1c9bad2`](https://github.com/omnidotdev/runa-app/commit/1c9bad27c98fdc81551ab2e9a2fdde78060f1ae6) Thanks [@coopbri](https://github.com/coopbri)! - Stop writing users' email addresses to the logs: a failed sign-in token check logs only the error message, not the user's email and name, by moving to `@omnidotdev/providers` v0.2.0.
+
+- [#145](https://github.com/omnidotdev/runa-app/pull/145) [`77cee80`](https://github.com/omnidotdev/runa-app/commit/77cee808f9a1f2a29a1367bc5ae156a07451a619) Thanks [@coopbri](https://github.com/coopbri)! - Keep you signed in after your session refreshes in the background
+
+- [#153](https://github.com/omnidotdev/runa-app/pull/153) [`e6de5ae`](https://github.com/omnidotdev/runa-app/commit/e6de5aee92693b129a323bfa6f56cbf3190e1d6b) Thanks [@coopbri](https://github.com/coopbri)! - Sign-in session data sent to the browser no longer includes the session token
+
+- [#155](https://github.com/omnidotdev/runa-app/pull/155) [`8adcad3`](https://github.com/omnidotdev/runa-app/commit/8adcad3d420891ee26a7ed13f00371c60422323e) Thanks [@coopbri](https://github.com/coopbri)! - The account menu has a Switch account entry that opens the Omni account picker and brings you back to the same page as the account you choose (cancelling keeps you signed in). Your sign-in token also now stays out of reach of scripts running on the page
+
+- [#150](https://github.com/omnidotdev/runa-app/pull/150) [`6af390c`](https://github.com/omnidotdev/runa-app/commit/6af390c12e89bd36ce4a7efce0ca47e4fc2c24d5) Thanks [@coopbri](https://github.com/coopbri)! - The workspace switcher in the sidebar now matches the one used across Omni apps. Each workspace shows its `@handle` under its name, and when the sidebar is collapsed the switcher shows the current workspace's logo and opens its menu beside the sidebar. With no workspaces yet, the switcher still offers links to view all workspaces and to manage them.
+
+- [#147](https://github.com/omnidotdev/runa-app/pull/147) [`44f7772`](https://github.com/omnidotdev/runa-app/commit/44f777230fa118083a57d236f9e5ac4d5f379650) Thanks [@coopbri](https://github.com/coopbri)! - The account row at the bottom of the sidebar is now the standard Omni account menu: it shows your avatar (or initials), name, and email, and opens one menu with Profile, Manage account, and Sign out, all reachable from the keyboard. In a collapsed sidebar it shrinks to your avatar.
+
+- [#159](https://github.com/omnidotdev/runa-app/pull/159) [`dde7a87`](https://github.com/omnidotdev/runa-app/commit/dde7a87230e85ff2b00c067645e30fef5e2a23ed) Thanks [@coopbri](https://github.com/coopbri)! - The Free plan now lists unlimited members, matching every plan
+
+- [#165](https://github.com/omnidotdev/runa-app/pull/165) [`e5c13e4`](https://github.com/omnidotdev/runa-app/commit/e5c13e469519e9d05870090532cce76388e05e02) Thanks [@coopbri](https://github.com/coopbri)! - Picking a workspace for a plan now shows each workspace's logo, name, Personal badge, and handle, the same as the workspace switcher, which now marks your personal workspace too. Your profile's workspace list shows each workspace's logo, and on a phone the sidebar drawer scrolls itself instead of the page behind it.
+
 ## 0.1.0
 
 ### Minor Changes
