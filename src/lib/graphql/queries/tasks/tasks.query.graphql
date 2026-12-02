@@ -4,6 +4,8 @@ query Tasks(
   $assignees: TaskToManyAssigneeFilter
   $labels: TaskToManyTaskLabelFilter
   $priorities: [String!]
+  $first: Int = 100
+  $after: Cursor
 ) {
   tasks(
     filter: {
@@ -14,7 +16,13 @@ query Tasks(
       priority: { in: $priorities }
     }
     orderBy: COLUMN_INDEX_ASC
+    first: $first
+    after: $after
   ) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
     nodes {
       ...Task
     }

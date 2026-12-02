@@ -1440,7 +1440,7 @@ export const mockTaskByNumberQuery = (resolver: GraphQLResponseResolver<Types.Ta
  * @example
  * mockTasksQuery(
  *   ({ query, variables }) => {
- *     const { projectId, search, assignees, labels, priorities } = variables;
+ *     const { projectId, search, assignees, labels, priorities, first, after } = variables;
  *     return HttpResponse.json({
  *       data: { tasks }
  *     })
