@@ -109,7 +109,7 @@ function PricingPage() {
             <TabsTrigger value="year" className="relative rounded-lg">
               Yearly{" "}
               <Badge className="absolute -top-4 -right-4 rotate-12 px-1">
-                save 20%
+                save 17%
               </Badge>
             </TabsTrigger>
           </TabsList>
