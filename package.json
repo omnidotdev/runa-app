@@ -41,7 +41,7 @@
     "@lexical/rich-text": "^0.53.0",
     "@omnidotdev/cadence": "github:omnidotdev/cadence#v0.1.0",
     "@omnidotdev/providers": "github:omnidotdev/providers#v0.25.2",
-    "@omnidotdev/thornberry": "github:omnidotdev/thornberry#v0.7.1",
+    "@omnidotdev/thornberry": "github:omnidotdev/thornberry#v0.9.1",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.5.0",
     "@tanstack/react-form": "^1.27.7",
