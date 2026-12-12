@@ -14,13 +14,15 @@ export const followSignOut = async () => {
 };
 
 /**
- * Another Omni account is now active: sign in again as that account and come
- * back to the same page
+ * Another Omni account is now active, or the sign-in here ended: sign in again
+ * (as the active account) and come back to the same page
+ * @param redirectUrl - Where to come back to instead of the current page
  */
-export const followSwitch = async () => {
+export const followSwitch = async (redirectUrl?: string) => {
   await signOutLocal();
   await signIn({
-    redirectUrl: `${window.location.pathname}${window.location.search}`,
+    redirectUrl:
+      redirectUrl ?? `${window.location.pathname}${window.location.search}`,
     providerId: "omni",
   });
 };

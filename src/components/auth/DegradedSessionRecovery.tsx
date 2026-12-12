@@ -1,3 +1,4 @@
+import { startSignInOnce } from "@omnidotdev/providers/react";
 import { Loader2Icon } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -33,6 +34,8 @@ interface Props {
  * re-auth returned and the session is STILL degraded (the identity-provider
  * session is also gone, or `sessionStorage` is blocked so a loop cannot be
  * guarded), it shows a manual prompt instead of auto-retrying into a loop.
+ * Only one tab of the app redirects; the others reload once it is done, so
+ * tabs never overwrite each other's sign-in.
  */
 const DegradedSessionRecovery = ({ returnTo }: Props) => {
   const reAuth = useReAuth(returnTo);
@@ -44,7 +47,9 @@ const DegradedSessionRecovery = ({ returnTo }: Props) => {
       return;
     }
 
-    reAuth();
+    startSignInOnce(reAuth, { onWaitExpired: () => setShowManual(true) }).catch(
+      () => setShowManual(true),
+    );
   }, [reAuth]);
 
   return (

@@ -39,6 +39,11 @@ const loadSession = async (forceRefreshOrgs = false) => {
     session: toClientSession(session),
     organizations: session?.organizations ?? [],
     authDegraded: isSessionDegraded(session),
+    // How the identity provider judged the sign-in, and the fingerprint of the
+    // identity provider session it belongs to, so the browser can restore an
+    // ended sign-in once across tabs (see `useIdentitySync`)
+    authStatus: session?.authStatus,
+    idpSessionHash: session?.idpSessionHash,
     // Identity provider base URL, so the browser can check its Omni session
     // (the client bundle carries no build-time auth config)
     authBaseUrl: AUTH_BASE_URL as string | undefined,

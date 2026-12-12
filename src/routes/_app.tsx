@@ -1,15 +1,19 @@
-import { useIdentitySync } from "@omnidotdev/providers/react";
+import {
+  SessionRecoveryNotice,
+  useIdentitySync,
+} from "@omnidotdev/providers/react";
 import {
   Outlet,
   createFileRoute,
   redirect,
+  useRouter,
   useSearch,
 } from "@tanstack/react-router";
 import { useEffect, useMemo } from "react";
 
 import { AppSidebar, Link, Logo, ThemeToggle } from "@/components/core";
 import { NotFound } from "@/components/layout";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { SidebarInset } from "@/components/ui/sidebar";
 import { CreateProjectDialog } from "@/components/workspaces";
 import { followSignOut, followSwitch } from "@/lib/auth/followIdentity";
@@ -30,6 +34,14 @@ const eventsProvider = {
     };
   },
 };
+
+/**
+ * Same-origin path to come back to after a sign-in is restored (a degraded
+ * workspace page sends its path to /workspaces as `from`). The value comes
+ * from the query string, so anything but an absolute path is ignored
+ */
+const restorePath = (from: string | undefined) =>
+  from?.startsWith("/") && !from.startsWith("//") ? from : undefined;
 
 export const Route = createFileRoute("/_app")({
   beforeLoad: async ({ params, context: { session, authDegraded } }) => {
@@ -68,15 +80,26 @@ export const Route = createFileRoute("/_app")({
 });
 
 function AppLayout() {
-  const { session, authDegraded, authBaseUrl } = Route.useRouteContext();
+  const router = useRouter();
+  const { session, authDegraded, authStatus, idpSessionHash, authBaseUrl } =
+    Route.useRouteContext();
+  const search = useSearch({ strict: false }) as {
+    mode?: string;
+    from?: string;
+  };
 
-  // Stay signed in as the same account as Omni: follow a switch or sign-out
-  // made in another app
-  useIdentitySync({
+  // Stay signed in as the same account as Omni (follow a switch or sign-out
+  // made in another app), and restore a sign-in Omni ended, once across every
+  // tab so tabs never race each other's sign-in
+  const { recovery, signInAgain } = useIdentitySync({
     authBaseUrl,
     subject: session?.user?.identityProviderId,
+    authStatus,
+    idpSessionHash,
     onSignedOut: followSignOut,
     onSwitched: followSwitch,
+    onRestore: () => followSwitch(restorePath(search.from)),
+    recheck: () => router.invalidate(),
   });
 
   const isAuthenticated = !!session?.user?.rowId;
@@ -87,7 +110,6 @@ function AppLayout() {
   useEffect(() => {
     if (isAuthenticated && !authDegraded) clearReauthAttempt();
   }, [isAuthenticated, authDegraded]);
-  const search = useSearch({ strict: false }) as { mode?: string };
   const isPublicPreview = search.mode === "public";
 
   const organizations = useMemo(
@@ -115,6 +137,27 @@ function AppLayout() {
       console.error("[handleSignIn] OAuth sign-in failed:", error);
     }
   };
+
+  // A sign-in that ended shows a short wait while it is restored, or a "Sign in
+  // again" prompt, never empty workspace pages
+  if (isAuthenticated && recovery !== "idle") {
+    return (
+      <div className="bg-background flex h-dvh flex-col items-center justify-center gap-4 p-6 text-center">
+        <Logo className="size-10" />
+        <SessionRecoveryNotice
+          recovery={recovery}
+          onSignIn={signInAgain}
+          className="flex flex-col items-center gap-3"
+          titleClassName="text-base-900 dark:text-base-100 text-xl font-semibold"
+          textClassName="text-base-600 dark:text-base-400 max-w-sm text-sm"
+          buttonClassName={buttonVariants({
+            className:
+              "bg-primary-500 text-base-950 hover:bg-primary-400 dark:bg-primary-500 dark:hover:bg-primary-400",
+          })}
+        />
+      </div>
+    );
+  }
 
   if (!isAuthenticated || isPublicPreview) {
     // Minimal header for unauthenticated or public preview access

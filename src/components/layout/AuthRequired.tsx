@@ -1,3 +1,4 @@
+import { startSignInOnce } from "@omnidotdev/providers/react";
 import { Loader2Icon } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
@@ -23,7 +24,9 @@ interface Props {
  * Sign-in is client-only (`authClient.signIn.social` performs the redirect), so
  * the handoff runs from an effect: on SSR and first paint this shows the
  * redirecting state, then the browser navigates to the identity provider. The
- * manual button covers the case where the automatic redirect fails.
+ * manual button covers the case where the automatic redirect fails. Only one
+ * tab starts the automatic sign-in; the others reload once it is done, so tabs
+ * never overwrite each other's sign-in.
  */
 const AuthRequired = ({ redirectTo }: Props) => {
   const [failed, setFailed] = useState(false);
@@ -41,7 +44,7 @@ const AuthRequired = ({ redirectTo }: Props) => {
   );
 
   useEffect(() => {
-    startSignIn();
+    startSignInOnce(startSignIn, { onWaitExpired: () => setFailed(true) });
   }, [startSignIn]);
 
   return (

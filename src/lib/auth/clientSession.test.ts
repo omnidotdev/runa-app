@@ -22,6 +22,7 @@ const authSession: GetAuthSession = {
     rowId: "row_1",
   },
   accessToken: "at_live",
+  authStatus: "active",
   organizations: [],
 };
 
