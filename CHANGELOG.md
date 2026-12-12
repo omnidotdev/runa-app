@@ -1,5 +1,11 @@
 # @omnidotdev/runa-app
 
+## 0.2.1
+
+### Patch Changes
+
+- [#173](https://github.com/omnidotdev/runa-app/pull/173) [`05cd2a1`](https://github.com/omnidotdev/runa-app/commit/05cd2a142611e98ea1b637e1a4cd69c19818aa55) Thanks [@coopbri](https://github.com/coopbri)! - Restore a sign-in that ended in Omni (signed out and in again elsewhere) instead of showing empty workspace pages. One tab signs in again and the others follow, so signing in again in several tabs no longer fails. If that does not work, the page offers a "Sign in again" button.
+
 ## 0.2.0
 
 ### Minor Changes
