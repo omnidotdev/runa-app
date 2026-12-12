@@ -23,6 +23,7 @@ import ThemeProvider from "@/providers/ThemeProvider";
 import { fetchSession } from "@/server/functions/auth";
 import { getTheme } from "@/server/functions/theme";
 
+import type { AuthStatus } from "@omnidotdev/providers/auth";
 import type { QueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import type { ClientSession } from "@/lib/auth/clientSession";
@@ -31,10 +32,13 @@ export const Route = createRootRouteWithContext<{
   queryClient: QueryClient;
   session: ClientSession | null;
   authDegraded: boolean;
+  authStatus?: AuthStatus;
+  idpSessionHash?: string;
 }>()({
   beforeLoad: async () => {
-    const { session, authDegraded, authBaseUrl } = await fetchSession();
-    return { session, authDegraded, authBaseUrl };
+    const { session, authDegraded, authStatus, idpSessionHash, authBaseUrl } =
+      await fetchSession();
+    return { session, authDegraded, authStatus, idpSessionHash, authBaseUrl };
   },
   loader: async () => {
     const theme = await getTheme();
