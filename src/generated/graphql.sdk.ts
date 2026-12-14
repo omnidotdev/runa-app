@@ -287,15 +287,6 @@ export enum AssigneeOrderBy {
   UserIdDesc = 'USER_ID_DESC'
 }
 
-/** Represents an update to a `Assignee`. Fields that are set will be updated. */
-export type AssigneePatch = {
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  deletedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  taskId?: InputMaybe<Scalars['UUID']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  userId?: InputMaybe<Scalars['UUID']['input']>;
-};
-
 export type Attachment = Node & {
   __typename?: 'Attachment';
   /** Reads a single `User` that is related to this `Attachment`. */
@@ -1230,8 +1221,6 @@ export type ColumnPatch = {
   icon?: InputMaybe<Scalars['String']['input']>;
   index?: InputMaybe<Scalars['String']['input']>;
   isDone?: InputMaybe<Scalars['Boolean']['input']>;
-  projectId?: InputMaybe<Scalars['UUID']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
 };
@@ -1525,39 +1514,6 @@ export type CreateProjectInput = {
   project: ProjectInput;
 };
 
-/** All input for the create `ProjectLabel` mutation. */
-export type CreateProjectLabelInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `ProjectLabel` to be created by this mutation. */
-  projectLabel: ProjectLabelInput;
-};
-
-/** The output of our create `ProjectLabel` mutation. */
-export type CreateProjectLabelPayload = {
-  __typename?: 'CreateProjectLabelPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `ProjectLabel` that was created by this mutation. */
-  projectLabel?: Maybe<ProjectLabel>;
-  /** An edge for our `ProjectLabel`. May be used by Relay 1. */
-  projectLabelEdge?: Maybe<ProjectLabelEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our create `ProjectLabel` mutation. */
-export type CreateProjectLabelPayloadProjectLabelEdgeArgs = {
-  orderBy?: Array<ProjectLabelOrderBy>;
-};
-
 /** All input for the create `ProjectLink` mutation. */
 export type CreateProjectLinkInput = {
   /**
@@ -1611,72 +1567,6 @@ export type CreateProjectPayload = {
 /** The output of our create `Project` mutation. */
 export type CreateProjectPayloadProjectEdgeArgs = {
   orderBy?: Array<ProjectOrderBy>;
-};
-
-/** All input for the create `ProjectProjectLabel` mutation. */
-export type CreateProjectProjectLabelInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `ProjectProjectLabel` to be created by this mutation. */
-  projectProjectLabel: ProjectProjectLabelInput;
-};
-
-/** The output of our create `ProjectProjectLabel` mutation. */
-export type CreateProjectProjectLabelPayload = {
-  __typename?: 'CreateProjectProjectLabelPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `ProjectProjectLabel` that was created by this mutation. */
-  projectProjectLabel?: Maybe<ProjectProjectLabel>;
-  /** An edge for our `ProjectProjectLabel`. May be used by Relay 1. */
-  projectProjectLabelEdge?: Maybe<ProjectProjectLabelEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our create `ProjectProjectLabel` mutation. */
-export type CreateProjectProjectLabelPayloadProjectProjectLabelEdgeArgs = {
-  orderBy?: Array<ProjectProjectLabelOrderBy>;
-};
-
-/** All input for the create `Setting` mutation. */
-export type CreateSettingInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `Setting` to be created by this mutation. */
-  setting: SettingInput;
-};
-
-/** The output of our create `Setting` mutation. */
-export type CreateSettingPayload = {
-  __typename?: 'CreateSettingPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `Setting` that was created by this mutation. */
-  setting?: Maybe<Setting>;
-  /** An edge for our `Setting`. May be used by Relay 1. */
-  settingEdge?: Maybe<SettingEdge>;
-};
-
-
-/** The output of our create `Setting` mutation. */
-export type CreateSettingPayloadSettingEdgeArgs = {
-  orderBy?: Array<SettingOrderBy>;
 };
 
 /** All input for the create `Task` mutation. */
@@ -1855,17 +1745,6 @@ export type DatetimeFilter = {
   notIn?: InputMaybe<Array<Scalars['Datetime']['input']>>;
 };
 
-/** All input for the `deleteAssigneeById` mutation. */
-export type DeleteAssigneeByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Assignee` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
 /** All input for the `deleteAssignee` mutation. */
 export type DeleteAssigneeInput = {
   /**
@@ -1898,17 +1777,6 @@ export type DeleteAssigneePayload = {
 /** The output of our delete `Assignee` mutation. */
 export type DeleteAssigneePayloadAssigneeEdgeArgs = {
   orderBy?: Array<AssigneeOrderBy>;
-};
-
-/** All input for the `deleteColumnById` mutation. */
-export type DeleteColumnByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Column` to be deleted. */
-  id: Scalars['ID']['input'];
 };
 
 /** All input for the `deleteColumn` mutation. */
@@ -1944,17 +1812,6 @@ export type DeleteColumnPayloadColumnEdgeArgs = {
   orderBy?: Array<ColumnOrderBy>;
 };
 
-/** All input for the `deleteEmojiById` mutation. */
-export type DeleteEmojiByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Emoji` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
 /** All input for the `deleteEmoji` mutation. */
 export type DeleteEmojiInput = {
   /**
@@ -1986,17 +1843,6 @@ export type DeleteEmojiPayload = {
 /** The output of our delete `Emoji` mutation. */
 export type DeleteEmojiPayloadEmojiEdgeArgs = {
   orderBy?: Array<EmojiOrderBy>;
-};
-
-/** All input for the `deleteLabelById` mutation. */
-export type DeleteLabelByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Label` to be deleted. */
-  id: Scalars['ID']['input'];
 };
 
 /** All input for the `deleteLabel` mutation. */
@@ -2032,17 +1878,6 @@ export type DeleteLabelPayloadLabelEdgeArgs = {
   orderBy?: Array<LabelOrderBy>;
 };
 
-/** All input for the `deleteNotificationPreferenceById` mutation. */
-export type DeleteNotificationPreferenceByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `NotificationPreference` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
 /** All input for the `deleteNotificationPreference` mutation. */
 export type DeleteNotificationPreferenceInput = {
   /**
@@ -2076,17 +1911,6 @@ export type DeleteNotificationPreferencePayloadNotificationPreferenceEdgeArgs = 
   orderBy?: Array<NotificationPreferenceOrderBy>;
 };
 
-/** All input for the `deletePostById` mutation. */
-export type DeletePostByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Post` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
 /** All input for the `deletePost` mutation. */
 export type DeletePostInput = {
   /**
@@ -2118,28 +1942,6 @@ export type DeletePostPayload = {
 /** The output of our delete `Post` mutation. */
 export type DeletePostPayloadPostEdgeArgs = {
   orderBy?: Array<PostOrderBy>;
-};
-
-/** All input for the `deleteProjectById` mutation. */
-export type DeleteProjectByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Project` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteProjectColumnById` mutation. */
-export type DeleteProjectColumnByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `ProjectColumn` to be deleted. */
-  id: Scalars['ID']['input'];
 };
 
 /** All input for the `deleteProjectColumn` mutation. */
@@ -2183,61 +1985,6 @@ export type DeleteProjectInput = {
    */
   clientMutationId?: InputMaybe<Scalars['String']['input']>;
   rowId: Scalars['UUID']['input'];
-};
-
-/** All input for the `deleteProjectLabelById` mutation. */
-export type DeleteProjectLabelByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `ProjectLabel` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteProjectLabel` mutation. */
-export type DeleteProjectLabelInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `ProjectLabel` mutation. */
-export type DeleteProjectLabelPayload = {
-  __typename?: 'DeleteProjectLabelPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedProjectLabelId?: Maybe<Scalars['ID']['output']>;
-  /** The `ProjectLabel` that was deleted by this mutation. */
-  projectLabel?: Maybe<ProjectLabel>;
-  /** An edge for our `ProjectLabel`. May be used by Relay 1. */
-  projectLabelEdge?: Maybe<ProjectLabelEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our delete `ProjectLabel` mutation. */
-export type DeleteProjectLabelPayloadProjectLabelEdgeArgs = {
-  orderBy?: Array<ProjectLabelOrderBy>;
-};
-
-/** All input for the `deleteProjectLinkById` mutation. */
-export type DeleteProjectLinkByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `ProjectLink` to be deleted. */
-  id: Scalars['ID']['input'];
 };
 
 /** All input for the `deleteProjectLink` mutation. */
@@ -2296,106 +2043,6 @@ export type DeleteProjectPayloadProjectEdgeArgs = {
   orderBy?: Array<ProjectOrderBy>;
 };
 
-/** All input for the `deleteProjectProjectLabelById` mutation. */
-export type DeleteProjectProjectLabelByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `ProjectProjectLabel` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteProjectProjectLabel` mutation. */
-export type DeleteProjectProjectLabelInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  projectId: Scalars['UUID']['input'];
-  projectLabelId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `ProjectProjectLabel` mutation. */
-export type DeleteProjectProjectLabelPayload = {
-  __typename?: 'DeleteProjectProjectLabelPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedProjectProjectLabelId?: Maybe<Scalars['ID']['output']>;
-  /** The `ProjectProjectLabel` that was deleted by this mutation. */
-  projectProjectLabel?: Maybe<ProjectProjectLabel>;
-  /** An edge for our `ProjectProjectLabel`. May be used by Relay 1. */
-  projectProjectLabelEdge?: Maybe<ProjectProjectLabelEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our delete `ProjectProjectLabel` mutation. */
-export type DeleteProjectProjectLabelPayloadProjectProjectLabelEdgeArgs = {
-  orderBy?: Array<ProjectProjectLabelOrderBy>;
-};
-
-/** All input for the `deleteSettingById` mutation. */
-export type DeleteSettingByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Setting` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteSetting` mutation. */
-export type DeleteSettingInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `Setting` mutation. */
-export type DeleteSettingPayload = {
-  __typename?: 'DeleteSettingPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedSettingId?: Maybe<Scalars['ID']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `Setting` that was deleted by this mutation. */
-  setting?: Maybe<Setting>;
-  /** An edge for our `Setting`. May be used by Relay 1. */
-  settingEdge?: Maybe<SettingEdge>;
-};
-
-
-/** The output of our delete `Setting` mutation. */
-export type DeleteSettingPayloadSettingEdgeArgs = {
-  orderBy?: Array<SettingOrderBy>;
-};
-
-/** All input for the `deleteTaskById` mutation. */
-export type DeleteTaskByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Task` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
 /** All input for the `deleteTask` mutation. */
 export type DeleteTaskInput = {
   /**
@@ -2404,17 +2051,6 @@ export type DeleteTaskInput = {
    */
   clientMutationId?: InputMaybe<Scalars['String']['input']>;
   rowId: Scalars['UUID']['input'];
-};
-
-/** All input for the `deleteTaskLabelById` mutation. */
-export type DeleteTaskLabelByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `TaskLabel` to be deleted. */
-  id: Scalars['ID']['input'];
 };
 
 /** All input for the `deleteTaskLabel` mutation. */
@@ -2474,17 +2110,6 @@ export type DeleteTaskPayloadTaskEdgeArgs = {
   orderBy?: Array<TaskOrderBy>;
 };
 
-/** All input for the `deleteUserById` mutation. */
-export type DeleteUserByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `User` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
 /** All input for the `deleteUser` mutation. */
 export type DeleteUserInput = {
   /**
@@ -2516,17 +2141,6 @@ export type DeleteUserPayload = {
 /** The output of our delete `User` mutation. */
 export type DeleteUserPayloadUserEdgeArgs = {
   orderBy?: Array<UserOrderBy>;
-};
-
-/** All input for the `deleteUserPreferenceById` mutation. */
-export type DeleteUserPreferenceByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `UserPreference` to be deleted. */
-  id: Scalars['ID']['input'];
 };
 
 /** All input for the `deleteUserPreference` mutation. */
@@ -2809,10 +2423,7 @@ export enum EmojiOrderBy {
 export type EmojiPatch = {
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
   emoji?: InputMaybe<Scalars['String']['input']>;
-  postId?: InputMaybe<Scalars['UUID']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  userId?: InputMaybe<Scalars['UUID']['input']>;
 };
 
 export type HavingDatetimeFilter = {
@@ -3148,9 +2759,6 @@ export type LabelPatch = {
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
   icon?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
-  organizationId?: InputMaybe<Scalars['String']['input']>;
-  projectId?: InputMaybe<Scalars['UUID']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
 };
 
@@ -3250,14 +2858,8 @@ export type Mutation = {
   createProject?: Maybe<CreateProjectPayload>;
   /** Creates a single `ProjectColumn`. */
   createProjectColumn?: Maybe<CreateProjectColumnPayload>;
-  /** Creates a single `ProjectLabel`. */
-  createProjectLabel?: Maybe<CreateProjectLabelPayload>;
   /** Creates a single `ProjectLink`. */
   createProjectLink?: Maybe<CreateProjectLinkPayload>;
-  /** Creates a single `ProjectProjectLabel`. */
-  createProjectProjectLabel?: Maybe<CreateProjectProjectLabelPayload>;
-  /** Creates a single `Setting`. */
-  createSetting?: Maybe<CreateSettingPayload>;
   /** Creates a single `Task`. */
   createTask?: Maybe<CreateTaskPayload>;
   /** Creates a single `TaskLabel`. */
@@ -3270,73 +2872,36 @@ export type Mutation = {
   createWebhookEndpoint?: Maybe<CreateWebhookEndpointPayload>;
   /** Deletes a single `Assignee` using a unique key. */
   deleteAssignee?: Maybe<DeleteAssigneePayload>;
-  /** Deletes a single `Assignee` using its globally unique id. */
-  deleteAssigneeById?: Maybe<DeleteAssigneePayload>;
   /** Deletes a single `Column` using a unique key. */
   deleteColumn?: Maybe<DeleteColumnPayload>;
-  /** Deletes a single `Column` using its globally unique id. */
-  deleteColumnById?: Maybe<DeleteColumnPayload>;
   /** Deletes a single `Emoji` using a unique key. */
   deleteEmoji?: Maybe<DeleteEmojiPayload>;
-  /** Deletes a single `Emoji` using its globally unique id. */
-  deleteEmojiById?: Maybe<DeleteEmojiPayload>;
   /** Deletes a single `Label` using a unique key. */
   deleteLabel?: Maybe<DeleteLabelPayload>;
-  /** Deletes a single `Label` using its globally unique id. */
-  deleteLabelById?: Maybe<DeleteLabelPayload>;
   /** Deletes a single `NotificationPreference` using a unique key. */
   deleteNotificationPreference?: Maybe<DeleteNotificationPreferencePayload>;
-  /** Deletes a single `NotificationPreference` using its globally unique id. */
-  deleteNotificationPreferenceById?: Maybe<DeleteNotificationPreferencePayload>;
   /** Deletes a single `Post` using a unique key. */
   deletePost?: Maybe<DeletePostPayload>;
-  /** Deletes a single `Post` using its globally unique id. */
-  deletePostById?: Maybe<DeletePostPayload>;
   /** Deletes a single `Project` using a unique key. */
   deleteProject?: Maybe<DeleteProjectPayload>;
-  /** Deletes a single `Project` using its globally unique id. */
-  deleteProjectById?: Maybe<DeleteProjectPayload>;
   /** Deletes a single `ProjectColumn` using a unique key. */
   deleteProjectColumn?: Maybe<DeleteProjectColumnPayload>;
-  /** Deletes a single `ProjectColumn` using its globally unique id. */
-  deleteProjectColumnById?: Maybe<DeleteProjectColumnPayload>;
-  /** Deletes a single `ProjectLabel` using a unique key. */
-  deleteProjectLabel?: Maybe<DeleteProjectLabelPayload>;
-  /** Deletes a single `ProjectLabel` using its globally unique id. */
-  deleteProjectLabelById?: Maybe<DeleteProjectLabelPayload>;
   /** Deletes a single `ProjectLink` using a unique key. */
   deleteProjectLink?: Maybe<DeleteProjectLinkPayload>;
-  /** Deletes a single `ProjectLink` using its globally unique id. */
-  deleteProjectLinkById?: Maybe<DeleteProjectLinkPayload>;
-  /** Deletes a single `ProjectProjectLabel` using a unique key. */
-  deleteProjectProjectLabel?: Maybe<DeleteProjectProjectLabelPayload>;
-  /** Deletes a single `ProjectProjectLabel` using its globally unique id. */
-  deleteProjectProjectLabelById?: Maybe<DeleteProjectProjectLabelPayload>;
-  /** Deletes a single `Setting` using a unique key. */
-  deleteSetting?: Maybe<DeleteSettingPayload>;
-  /** Deletes a single `Setting` using its globally unique id. */
-  deleteSettingById?: Maybe<DeleteSettingPayload>;
   /** Deletes a single `Task` using a unique key. */
   deleteTask?: Maybe<DeleteTaskPayload>;
-  /** Deletes a single `Task` using its globally unique id. */
-  deleteTaskById?: Maybe<DeleteTaskPayload>;
   /** Deletes a single `TaskLabel` using a unique key. */
   deleteTaskLabel?: Maybe<DeleteTaskLabelPayload>;
-  /** Deletes a single `TaskLabel` using its globally unique id. */
-  deleteTaskLabelById?: Maybe<DeleteTaskLabelPayload>;
   /** Deletes a single `User` using a unique key. */
   deleteUser?: Maybe<DeleteUserPayload>;
-  /** Deletes a single `User` using its globally unique id. */
-  deleteUserById?: Maybe<DeleteUserPayload>;
   /** Deletes a single `UserPreference` using a unique key. */
   deleteUserPreference?: Maybe<DeleteUserPreferencePayload>;
-  /** Deletes a single `UserPreference` using its globally unique id. */
-  deleteUserPreferenceById?: Maybe<DeleteUserPreferencePayload>;
   /** Delete an endpoint (requires workspace admin). */
   deleteWebhookEndpoint?: Maybe<DeleteWebhookEndpointPayload>;
   /**
    * Move a task to a column in another project within the same workspace.
-   * Requires editor permission on both the source and destination project.
+   * Requires member permission on both the source and destination project,
+   * plus authorship of the task or editor permission on both.
    */
   moveTask?: Maybe<MoveTaskPayload>;
   /** Revoke an API token (requires workspace admin). */
@@ -3349,70 +2914,30 @@ export type Mutation = {
   rotateWebhookEndpointSecret?: Maybe<RotateWebhookEndpointSecretPayload>;
   /** Enable or disable an endpoint (requires workspace admin). */
   setWebhookEndpointEnabled?: Maybe<WebhookEndpointInfo>;
-  /** Updates a single `Assignee` using a unique key and a patch. */
-  updateAssignee?: Maybe<UpdateAssigneePayload>;
-  /** Updates a single `Assignee` using its globally unique id and a patch. */
-  updateAssigneeById?: Maybe<UpdateAssigneePayload>;
   /** Updates a single `Column` using a unique key and a patch. */
   updateColumn?: Maybe<UpdateColumnPayload>;
-  /** Updates a single `Column` using its globally unique id and a patch. */
-  updateColumnById?: Maybe<UpdateColumnPayload>;
   /** Updates a single `Emoji` using a unique key and a patch. */
   updateEmoji?: Maybe<UpdateEmojiPayload>;
-  /** Updates a single `Emoji` using its globally unique id and a patch. */
-  updateEmojiById?: Maybe<UpdateEmojiPayload>;
   /** Updates a single `Label` using a unique key and a patch. */
   updateLabel?: Maybe<UpdateLabelPayload>;
-  /** Updates a single `Label` using its globally unique id and a patch. */
-  updateLabelById?: Maybe<UpdateLabelPayload>;
   /** Updates a single `NotificationPreference` using a unique key and a patch. */
   updateNotificationPreference?: Maybe<UpdateNotificationPreferencePayload>;
-  /** Updates a single `NotificationPreference` using its globally unique id and a patch. */
-  updateNotificationPreferenceById?: Maybe<UpdateNotificationPreferencePayload>;
   /** Updates a single `Post` using a unique key and a patch. */
   updatePost?: Maybe<UpdatePostPayload>;
-  /** Updates a single `Post` using its globally unique id and a patch. */
-  updatePostById?: Maybe<UpdatePostPayload>;
   /** Updates a single `Project` using a unique key and a patch. */
   updateProject?: Maybe<UpdateProjectPayload>;
-  /** Updates a single `Project` using its globally unique id and a patch. */
-  updateProjectById?: Maybe<UpdateProjectPayload>;
   /** Updates a single `ProjectColumn` using a unique key and a patch. */
   updateProjectColumn?: Maybe<UpdateProjectColumnPayload>;
-  /** Updates a single `ProjectColumn` using its globally unique id and a patch. */
-  updateProjectColumnById?: Maybe<UpdateProjectColumnPayload>;
-  /** Updates a single `ProjectLabel` using a unique key and a patch. */
-  updateProjectLabel?: Maybe<UpdateProjectLabelPayload>;
-  /** Updates a single `ProjectLabel` using its globally unique id and a patch. */
-  updateProjectLabelById?: Maybe<UpdateProjectLabelPayload>;
   /** Updates a single `ProjectLink` using a unique key and a patch. */
   updateProjectLink?: Maybe<UpdateProjectLinkPayload>;
-  /** Updates a single `ProjectLink` using its globally unique id and a patch. */
-  updateProjectLinkById?: Maybe<UpdateProjectLinkPayload>;
-  /** Updates a single `ProjectProjectLabel` using a unique key and a patch. */
-  updateProjectProjectLabel?: Maybe<UpdateProjectProjectLabelPayload>;
-  /** Updates a single `ProjectProjectLabel` using its globally unique id and a patch. */
-  updateProjectProjectLabelById?: Maybe<UpdateProjectProjectLabelPayload>;
   /** Updates a single `Setting` using a unique key and a patch. */
   updateSetting?: Maybe<UpdateSettingPayload>;
-  /** Updates a single `Setting` using its globally unique id and a patch. */
-  updateSettingById?: Maybe<UpdateSettingPayload>;
   /** Updates a single `Task` using a unique key and a patch. */
   updateTask?: Maybe<UpdateTaskPayload>;
-  /** Updates a single `Task` using its globally unique id and a patch. */
-  updateTaskById?: Maybe<UpdateTaskPayload>;
-  /** Updates a single `TaskLabel` using a unique key and a patch. */
-  updateTaskLabel?: Maybe<UpdateTaskLabelPayload>;
-  /** Updates a single `TaskLabel` using its globally unique id and a patch. */
-  updateTaskLabelById?: Maybe<UpdateTaskLabelPayload>;
   /** Updates a single `User` using a unique key and a patch. */
   updateUser?: Maybe<UpdateUserPayload>;
-  /** Updates a single `User` using its globally unique id and a patch. */
-  updateUserById?: Maybe<UpdateUserPayload>;
   /** Updates a single `UserPreference` using a unique key and a patch. */
   updateUserPreference?: Maybe<UpdateUserPreferencePayload>;
-  /** Updates a single `UserPreference` using its globally unique id and a patch. */
-  updateUserPreferenceById?: Maybe<UpdateUserPreferencePayload>;
 };
 
 
@@ -3483,26 +3008,8 @@ export type MutationCreateProjectColumnArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateProjectLabelArgs = {
-  input: CreateProjectLabelInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationCreateProjectLinkArgs = {
   input: CreateProjectLinkInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateProjectProjectLabelArgs = {
-  input: CreateProjectProjectLabelInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateSettingArgs = {
-  input: CreateSettingInput;
 };
 
 
@@ -3543,20 +3050,8 @@ export type MutationDeleteAssigneeArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteAssigneeByIdArgs = {
-  input: DeleteAssigneeByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationDeleteColumnArgs = {
   input: DeleteColumnInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteColumnByIdArgs = {
-  input: DeleteColumnByIdInput;
 };
 
 
@@ -3567,20 +3062,8 @@ export type MutationDeleteEmojiArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteEmojiByIdArgs = {
-  input: DeleteEmojiByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationDeleteLabelArgs = {
   input: DeleteLabelInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteLabelByIdArgs = {
-  input: DeleteLabelByIdInput;
 };
 
 
@@ -3591,20 +3074,8 @@ export type MutationDeleteNotificationPreferenceArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteNotificationPreferenceByIdArgs = {
-  input: DeleteNotificationPreferenceByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationDeletePostArgs = {
   input: DeletePostInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeletePostByIdArgs = {
-  input: DeletePostByIdInput;
 };
 
 
@@ -3615,32 +3086,8 @@ export type MutationDeleteProjectArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteProjectByIdArgs = {
-  input: DeleteProjectByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationDeleteProjectColumnArgs = {
   input: DeleteProjectColumnInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteProjectColumnByIdArgs = {
-  input: DeleteProjectColumnByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteProjectLabelArgs = {
-  input: DeleteProjectLabelInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteProjectLabelByIdArgs = {
-  input: DeleteProjectLabelByIdInput;
 };
 
 
@@ -3651,44 +3098,8 @@ export type MutationDeleteProjectLinkArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteProjectLinkByIdArgs = {
-  input: DeleteProjectLinkByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteProjectProjectLabelArgs = {
-  input: DeleteProjectProjectLabelInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteProjectProjectLabelByIdArgs = {
-  input: DeleteProjectProjectLabelByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteSettingArgs = {
-  input: DeleteSettingInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteSettingByIdArgs = {
-  input: DeleteSettingByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationDeleteTaskArgs = {
   input: DeleteTaskInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteTaskByIdArgs = {
-  input: DeleteTaskByIdInput;
 };
 
 
@@ -3699,32 +3110,14 @@ export type MutationDeleteTaskLabelArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteTaskLabelByIdArgs = {
-  input: DeleteTaskLabelByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationDeleteUserArgs = {
   input: DeleteUserInput;
 };
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteUserByIdArgs = {
-  input: DeleteUserByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationDeleteUserPreferenceArgs = {
   input: DeleteUserPreferenceInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteUserPreferenceByIdArgs = {
-  input: DeleteUserPreferenceByIdInput;
 };
 
 
@@ -3771,26 +3164,8 @@ export type MutationSetWebhookEndpointEnabledArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateAssigneeArgs = {
-  input: UpdateAssigneeInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateAssigneeByIdArgs = {
-  input: UpdateAssigneeByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdateColumnArgs = {
   input: UpdateColumnInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateColumnByIdArgs = {
-  input: UpdateColumnByIdInput;
 };
 
 
@@ -3801,20 +3176,8 @@ export type MutationUpdateEmojiArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateEmojiByIdArgs = {
-  input: UpdateEmojiByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdateLabelArgs = {
   input: UpdateLabelInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateLabelByIdArgs = {
-  input: UpdateLabelByIdInput;
 };
 
 
@@ -3825,20 +3188,8 @@ export type MutationUpdateNotificationPreferenceArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateNotificationPreferenceByIdArgs = {
-  input: UpdateNotificationPreferenceByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdatePostArgs = {
   input: UpdatePostInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdatePostByIdArgs = {
-  input: UpdatePostByIdInput;
 };
 
 
@@ -3849,32 +3200,8 @@ export type MutationUpdateProjectArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateProjectByIdArgs = {
-  input: UpdateProjectByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdateProjectColumnArgs = {
   input: UpdateProjectColumnInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateProjectColumnByIdArgs = {
-  input: UpdateProjectColumnByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateProjectLabelArgs = {
-  input: UpdateProjectLabelInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateProjectLabelByIdArgs = {
-  input: UpdateProjectLabelByIdInput;
 };
 
 
@@ -3885,32 +3212,8 @@ export type MutationUpdateProjectLinkArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateProjectLinkByIdArgs = {
-  input: UpdateProjectLinkByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateProjectProjectLabelArgs = {
-  input: UpdateProjectProjectLabelInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateProjectProjectLabelByIdArgs = {
-  input: UpdateProjectProjectLabelByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdateSettingArgs = {
   input: UpdateSettingInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateSettingByIdArgs = {
-  input: UpdateSettingByIdInput;
 };
 
 
@@ -3921,44 +3224,14 @@ export type MutationUpdateTaskArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateTaskByIdArgs = {
-  input: UpdateTaskByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateTaskLabelArgs = {
-  input: UpdateTaskLabelInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateTaskLabelByIdArgs = {
-  input: UpdateTaskLabelByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdateUserArgs = {
   input: UpdateUserInput;
 };
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateUserByIdArgs = {
-  input: UpdateUserByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdateUserPreferenceArgs = {
   input: UpdateUserPreferenceInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateUserPreferenceByIdArgs = {
-  input: UpdateUserPreferenceByIdInput;
 };
 
 export type MyCalendarFeedInput = {
@@ -4234,10 +3507,8 @@ export type NotificationPreferencePatch = {
   emailTaskComment?: InputMaybe<Scalars['Boolean']['input']>;
   emailTaskMention?: InputMaybe<Scalars['Boolean']['input']>;
   emailTaskMoved?: InputMaybe<Scalars['Boolean']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
   taskAssignedCadence?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  userId?: InputMaybe<Scalars['UUID']['input']>;
 };
 
 /** The currently authenticated user. */
@@ -4643,11 +3914,8 @@ export enum PostOrderBy {
 
 /** Represents an update to a `Post`. Fields that are set will be updated. */
 export type PostPatch = {
-  authorId?: InputMaybe<Scalars['UUID']['input']>;
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  taskId?: InputMaybe<Scalars['UUID']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
 };
@@ -5136,8 +4404,6 @@ export type ProjectColumnPatch = {
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
   icon?: InputMaybe<Scalars['String']['input']>;
   index?: InputMaybe<Scalars['String']['input']>;
-  organizationId?: InputMaybe<Scalars['String']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
 };
@@ -5662,17 +4928,6 @@ export type ProjectLabelHavingVarianceSampleInput = {
   updatedAt?: InputMaybe<HavingDatetimeFilter>;
 };
 
-/** An input for mutations affecting `ProjectLabel` */
-export type ProjectLabelInput = {
-  color: Scalars['String']['input'];
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  icon?: InputMaybe<Scalars['String']['input']>;
-  name: Scalars['String']['input'];
-  organizationId: Scalars['String']['input'];
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-};
-
 /** Methods to use when ordering `ProjectLabel`. */
 export enum ProjectLabelOrderBy {
   ColorAsc = 'COLOR_ASC',
@@ -5701,17 +4956,6 @@ export enum ProjectLabelOrderBy {
   UpdatedAtAsc = 'UPDATED_AT_ASC',
   UpdatedAtDesc = 'UPDATED_AT_DESC'
 }
-
-/** Represents an update to a `ProjectLabel`. Fields that are set will be updated. */
-export type ProjectLabelPatch = {
-  color?: InputMaybe<Scalars['String']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  icon?: InputMaybe<Scalars['String']['input']>;
-  name?: InputMaybe<Scalars['String']['input']>;
-  organizationId?: InputMaybe<Scalars['String']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-};
 
 /** A filter to be used against many `ProjectProjectLabel` object types. All fields are combined with a logical ‘and.’ */
 export type ProjectLabelToManyProjectProjectLabelFilter = {
@@ -6044,8 +5288,6 @@ export enum ProjectLinkOrderBy {
 export type ProjectLinkPatch = {
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
   order?: InputMaybe<Scalars['Int']['input']>;
-  projectId?: InputMaybe<Scalars['UUID']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
   url?: InputMaybe<Scalars['String']['input']>;
@@ -6324,10 +5566,8 @@ export type ProjectPatch = {
   isPublic?: InputMaybe<Scalars['Boolean']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
   nextTaskNumber?: InputMaybe<Scalars['Int']['input']>;
-  organizationId?: InputMaybe<Scalars['String']['input']>;
   prefix?: InputMaybe<Scalars['String']['input']>;
   projectColumnId?: InputMaybe<Scalars['UUID']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
   slug?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
 };
@@ -6502,13 +5742,6 @@ export type ProjectProjectLabelHavingVarianceSampleInput = {
   createdAt?: InputMaybe<HavingDatetimeFilter>;
 };
 
-/** An input for mutations affecting `ProjectProjectLabel` */
-export type ProjectProjectLabelInput = {
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  projectId: Scalars['UUID']['input'];
-  projectLabelId: Scalars['UUID']['input'];
-};
-
 /** Methods to use when ordering `ProjectProjectLabel`. */
 export enum ProjectProjectLabelOrderBy {
   CreatedAtAsc = 'CREATED_AT_ASC',
@@ -6521,13 +5754,6 @@ export enum ProjectProjectLabelOrderBy {
   ProjectLabelIdAsc = 'PROJECT_LABEL_ID_ASC',
   ProjectLabelIdDesc = 'PROJECT_LABEL_ID_DESC'
 }
-
-/** Represents an update to a `ProjectProjectLabel`. Fields that are set will be updated. */
-export type ProjectProjectLabelPatch = {
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  projectId?: InputMaybe<Scalars['UUID']['input']>;
-  projectLabelId?: InputMaybe<Scalars['UUID']['input']>;
-};
 
 export type ProjectStddevPopulationAggregateFilter = {
   nextTaskNumber?: InputMaybe<BigFloatFilter>;
@@ -7603,19 +6829,6 @@ export type SettingHavingVarianceSampleInput = {
   updatedAt?: InputMaybe<HavingDatetimeFilter>;
 };
 
-/** An input for mutations affecting `Setting` */
-export type SettingInput = {
-  billingAccountId?: InputMaybe<Scalars['String']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  deletedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  deletionReason?: InputMaybe<Scalars['String']['input']>;
-  organizationId: Scalars['String']['input'];
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  subscriptionId?: InputMaybe<Scalars['String']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  viewMode?: InputMaybe<Scalars['String']['input']>;
-};
-
 /** Methods to use when ordering `Setting`. */
 export enum SettingOrderBy {
   BillingAccountIdAsc = 'BILLING_ACCOUNT_ID_ASC',
@@ -7643,13 +6856,7 @@ export enum SettingOrderBy {
 
 /** Represents an update to a `Setting`. Fields that are set will be updated. */
 export type SettingPatch = {
-  billingAccountId?: InputMaybe<Scalars['String']['input']>;
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  deletedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  deletionReason?: InputMaybe<Scalars['String']['input']>;
-  organizationId?: InputMaybe<Scalars['String']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  subscriptionId?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
   viewMode?: InputMaybe<Scalars['String']['input']>;
 };
@@ -8428,14 +7635,6 @@ export enum TaskLabelOrderBy {
   UpdatedAtDesc = 'UPDATED_AT_DESC'
 }
 
-/** Represents an update to a `TaskLabel`. Fields that are set will be updated. */
-export type TaskLabelPatch = {
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  labelId?: InputMaybe<Scalars['UUID']['input']>;
-  taskId?: InputMaybe<Scalars['UUID']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-};
-
 export type TaskMaxAggregateFilter = {
   number?: InputMaybe<IntFilter>;
 };
@@ -8611,7 +7810,6 @@ export enum TaskOrderBy {
 
 /** Represents an update to a `Task`. Fields that are set will be updated. */
 export type TaskPatch = {
-  authorId?: InputMaybe<Scalars['UUID']['input']>;
   columnId?: InputMaybe<Scalars['UUID']['input']>;
   columnIndex?: InputMaybe<Scalars['String']['input']>;
   content?: InputMaybe<Scalars['String']['input']>;
@@ -8622,7 +7820,6 @@ export type TaskPatch = {
   number?: InputMaybe<Scalars['Int']['input']>;
   priority?: InputMaybe<Scalars['String']['input']>;
   projectId?: InputMaybe<Scalars['UUID']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
 };
 
@@ -8750,67 +7947,6 @@ export type UuidFilter = {
   notIn?: InputMaybe<Array<Scalars['UUID']['input']>>;
 };
 
-/** All input for the `updateAssigneeById` mutation. */
-export type UpdateAssigneeByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Assignee` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `Assignee` being updated. */
-  patch: AssigneePatch;
-};
-
-/** All input for the `updateAssignee` mutation. */
-export type UpdateAssigneeInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `Assignee` being updated. */
-  patch: AssigneePatch;
-  taskId: Scalars['UUID']['input'];
-  userId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `Assignee` mutation. */
-export type UpdateAssigneePayload = {
-  __typename?: 'UpdateAssigneePayload';
-  /** The `Assignee` that was updated by this mutation. */
-  assignee?: Maybe<Assignee>;
-  /** An edge for our `Assignee`. May be used by Relay 1. */
-  assigneeEdge?: Maybe<AssigneeEdge>;
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our update `Assignee` mutation. */
-export type UpdateAssigneePayloadAssigneeEdgeArgs = {
-  orderBy?: Array<AssigneeOrderBy>;
-};
-
-/** All input for the `updateColumnById` mutation. */
-export type UpdateColumnByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Column` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `Column` being updated. */
-  patch: ColumnPatch;
-};
-
 /** All input for the `updateColumn` mutation. */
 export type UpdateColumnInput = {
   /**
@@ -8843,19 +7979,6 @@ export type UpdateColumnPayload = {
 /** The output of our update `Column` mutation. */
 export type UpdateColumnPayloadColumnEdgeArgs = {
   orderBy?: Array<ColumnOrderBy>;
-};
-
-/** All input for the `updateEmojiById` mutation. */
-export type UpdateEmojiByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Emoji` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `Emoji` being updated. */
-  patch: EmojiPatch;
 };
 
 /** All input for the `updateEmoji` mutation. */
@@ -8892,19 +8015,6 @@ export type UpdateEmojiPayloadEmojiEdgeArgs = {
   orderBy?: Array<EmojiOrderBy>;
 };
 
-/** All input for the `updateLabelById` mutation. */
-export type UpdateLabelByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Label` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `Label` being updated. */
-  patch: LabelPatch;
-};
-
 /** All input for the `updateLabel` mutation. */
 export type UpdateLabelInput = {
   /**
@@ -8937,19 +8047,6 @@ export type UpdateLabelPayload = {
 /** The output of our update `Label` mutation. */
 export type UpdateLabelPayloadLabelEdgeArgs = {
   orderBy?: Array<LabelOrderBy>;
-};
-
-/** All input for the `updateNotificationPreferenceById` mutation. */
-export type UpdateNotificationPreferenceByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `NotificationPreference` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `NotificationPreference` being updated. */
-  patch: NotificationPreferencePatch;
 };
 
 /** All input for the `updateNotificationPreference` mutation. */
@@ -8986,19 +8083,6 @@ export type UpdateNotificationPreferencePayloadNotificationPreferenceEdgeArgs = 
   orderBy?: Array<NotificationPreferenceOrderBy>;
 };
 
-/** All input for the `updatePostById` mutation. */
-export type UpdatePostByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Post` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `Post` being updated. */
-  patch: PostPatch;
-};
-
 /** All input for the `updatePost` mutation. */
 export type UpdatePostInput = {
   /**
@@ -9031,32 +8115,6 @@ export type UpdatePostPayload = {
 /** The output of our update `Post` mutation. */
 export type UpdatePostPayloadPostEdgeArgs = {
   orderBy?: Array<PostOrderBy>;
-};
-
-/** All input for the `updateProjectById` mutation. */
-export type UpdateProjectByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Project` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `Project` being updated. */
-  patch: ProjectPatch;
-};
-
-/** All input for the `updateProjectColumnById` mutation. */
-export type UpdateProjectColumnByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `ProjectColumn` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `ProjectColumn` being updated. */
-  patch: ProjectColumnPatch;
 };
 
 /** All input for the `updateProjectColumn` mutation. */
@@ -9103,66 +8161,6 @@ export type UpdateProjectInput = {
   /** An object where the defined keys will be set on the `Project` being updated. */
   patch: ProjectPatch;
   rowId: Scalars['UUID']['input'];
-};
-
-/** All input for the `updateProjectLabelById` mutation. */
-export type UpdateProjectLabelByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `ProjectLabel` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `ProjectLabel` being updated. */
-  patch: ProjectLabelPatch;
-};
-
-/** All input for the `updateProjectLabel` mutation. */
-export type UpdateProjectLabelInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `ProjectLabel` being updated. */
-  patch: ProjectLabelPatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `ProjectLabel` mutation. */
-export type UpdateProjectLabelPayload = {
-  __typename?: 'UpdateProjectLabelPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `ProjectLabel` that was updated by this mutation. */
-  projectLabel?: Maybe<ProjectLabel>;
-  /** An edge for our `ProjectLabel`. May be used by Relay 1. */
-  projectLabelEdge?: Maybe<ProjectLabelEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our update `ProjectLabel` mutation. */
-export type UpdateProjectLabelPayloadProjectLabelEdgeArgs = {
-  orderBy?: Array<ProjectLabelOrderBy>;
-};
-
-/** All input for the `updateProjectLinkById` mutation. */
-export type UpdateProjectLinkByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `ProjectLink` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `ProjectLink` being updated. */
-  patch: ProjectLinkPatch;
 };
 
 /** All input for the `updateProjectLink` mutation. */
@@ -9221,67 +8219,6 @@ export type UpdateProjectPayloadProjectEdgeArgs = {
   orderBy?: Array<ProjectOrderBy>;
 };
 
-/** All input for the `updateProjectProjectLabelById` mutation. */
-export type UpdateProjectProjectLabelByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `ProjectProjectLabel` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `ProjectProjectLabel` being updated. */
-  patch: ProjectProjectLabelPatch;
-};
-
-/** All input for the `updateProjectProjectLabel` mutation. */
-export type UpdateProjectProjectLabelInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `ProjectProjectLabel` being updated. */
-  patch: ProjectProjectLabelPatch;
-  projectId: Scalars['UUID']['input'];
-  projectLabelId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `ProjectProjectLabel` mutation. */
-export type UpdateProjectProjectLabelPayload = {
-  __typename?: 'UpdateProjectProjectLabelPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `ProjectProjectLabel` that was updated by this mutation. */
-  projectProjectLabel?: Maybe<ProjectProjectLabel>;
-  /** An edge for our `ProjectProjectLabel`. May be used by Relay 1. */
-  projectProjectLabelEdge?: Maybe<ProjectProjectLabelEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our update `ProjectProjectLabel` mutation. */
-export type UpdateProjectProjectLabelPayloadProjectProjectLabelEdgeArgs = {
-  orderBy?: Array<ProjectProjectLabelOrderBy>;
-};
-
-/** All input for the `updateSettingById` mutation. */
-export type UpdateSettingByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Setting` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `Setting` being updated. */
-  patch: SettingPatch;
-};
-
 /** All input for the `updateSetting` mutation. */
 export type UpdateSettingInput = {
   /**
@@ -9316,19 +8253,6 @@ export type UpdateSettingPayloadSettingEdgeArgs = {
   orderBy?: Array<SettingOrderBy>;
 };
 
-/** All input for the `updateTaskById` mutation. */
-export type UpdateTaskByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Task` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `Task` being updated. */
-  patch: TaskPatch;
-};
-
 /** All input for the `updateTask` mutation. */
 export type UpdateTaskInput = {
   /**
@@ -9339,54 +8263,6 @@ export type UpdateTaskInput = {
   /** An object where the defined keys will be set on the `Task` being updated. */
   patch: TaskPatch;
   rowId: Scalars['UUID']['input'];
-};
-
-/** All input for the `updateTaskLabelById` mutation. */
-export type UpdateTaskLabelByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `TaskLabel` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `TaskLabel` being updated. */
-  patch: TaskLabelPatch;
-};
-
-/** All input for the `updateTaskLabel` mutation. */
-export type UpdateTaskLabelInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  labelId: Scalars['UUID']['input'];
-  /** An object where the defined keys will be set on the `TaskLabel` being updated. */
-  patch: TaskLabelPatch;
-  taskId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `TaskLabel` mutation. */
-export type UpdateTaskLabelPayload = {
-  __typename?: 'UpdateTaskLabelPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `TaskLabel` that was updated by this mutation. */
-  taskLabel?: Maybe<TaskLabel>;
-  /** An edge for our `TaskLabel`. May be used by Relay 1. */
-  taskLabelEdge?: Maybe<TaskLabelEdge>;
-};
-
-
-/** The output of our update `TaskLabel` mutation. */
-export type UpdateTaskLabelPayloadTaskLabelEdgeArgs = {
-  orderBy?: Array<TaskLabelOrderBy>;
 };
 
 /** The output of our update `Task` mutation. */
@@ -9409,19 +8285,6 @@ export type UpdateTaskPayload = {
 /** The output of our update `Task` mutation. */
 export type UpdateTaskPayloadTaskEdgeArgs = {
   orderBy?: Array<TaskOrderBy>;
-};
-
-/** All input for the `updateUserById` mutation. */
-export type UpdateUserByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `User` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `User` being updated. */
-  patch: UserPatch;
 };
 
 /** All input for the `updateUser` mutation. */
@@ -9456,19 +8319,6 @@ export type UpdateUserPayload = {
 /** The output of our update `User` mutation. */
 export type UpdateUserPayloadUserEdgeArgs = {
   orderBy?: Array<UserOrderBy>;
-};
-
-/** All input for the `updateUserPreferenceById` mutation. */
-export type UpdateUserPreferenceByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `UserPreference` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `UserPreference` being updated. */
-  patch: UserPreferencePatch;
 };
 
 /** All input for the `updateUserPreference` mutation. */
@@ -10032,9 +8882,7 @@ export enum UserOrderBy {
 export type UserPatch = {
   avatarUrl?: InputMaybe<Scalars['String']['input']>;
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  identityProviderId?: InputMaybe<Scalars['UUID']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
 };
 
@@ -10370,10 +9218,7 @@ export type UserPreferencePatch = {
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
   hiddenColumnIds?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   pinOrder?: InputMaybe<Scalars['Int']['input']>;
-  projectId?: InputMaybe<Scalars['UUID']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  userId?: InputMaybe<Scalars['UUID']['input']>;
   viewMode?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -10537,7 +9382,7 @@ export type ProjectColumnFragment = { __typename?: 'ProjectColumn', title: strin
 
 export type ProjectFragment = { __typename?: 'Project', rowId: string, name: string, slug: string, description?: string | null, prefix?: string | null, isPublic: boolean, projectColumnId: string, columnIndex: string, color?: string | null, background?: any | null, updatedAt: Date, createdAt: Date, allTasks: { __typename?: 'TaskConnection', totalCount: number }, completedTasks: { __typename?: 'TaskConnection', totalCount: number }, projectLinks: { __typename?: 'ProjectLinkConnection', nodes: Array<{ __typename?: 'ProjectLink', rowId: string, url: string, title?: string | null, order: number }> } };
 
-export type TaskFragment = { __typename?: 'Task', rowId: string, number?: number | null, columnId: string, columnIndex: string, content: string, description: string, priority: string, dueDate?: Date | null, dueHasTime: boolean, column?: { __typename?: 'Column', isDone: boolean } | null, taskLabels: { __typename?: 'TaskLabelConnection', nodes: Array<{ __typename?: 'TaskLabel', label?: { __typename?: 'Label', color: string, icon?: string | null, name: string, rowId: string, projectId?: string | null, organizationId?: string | null } | null }> }, assignees: { __typename?: 'AssigneeConnection', nodes: Array<{ __typename?: 'Assignee', taskId: string, userId: string, user?: { __typename?: 'User', rowId: string, identityProviderId: string, name: string, avatarUrl?: string | null } | null }> }, posts: { __typename?: 'PostConnection', totalCount: number }, attachments: { __typename?: 'AttachmentConnection', totalCount: number } };
+export type TaskFragment = { __typename?: 'Task', rowId: string, number?: number | null, authorId?: string | null, columnId: string, columnIndex: string, content: string, description: string, priority: string, dueDate?: Date | null, dueHasTime: boolean, column?: { __typename?: 'Column', isDone: boolean } | null, taskLabels: { __typename?: 'TaskLabelConnection', nodes: Array<{ __typename?: 'TaskLabel', label?: { __typename?: 'Label', color: string, icon?: string | null, name: string, rowId: string, projectId?: string | null, organizationId?: string | null } | null }> }, assignees: { __typename?: 'AssigneeConnection', nodes: Array<{ __typename?: 'Assignee', taskId: string, userId: string, user?: { __typename?: 'User', rowId: string, identityProviderId: string, name: string, avatarUrl?: string | null } | null }> }, posts: { __typename?: 'PostConnection', totalCount: number }, attachments: { __typename?: 'AttachmentConnection', totalCount: number } };
 
 export type CreateAssigneeMutationVariables = Exact<{
   input: CreateAssigneeInput;
@@ -10875,7 +9720,7 @@ export type TaskAttachmentsQueryVariables = Exact<{
 }>;
 
 
-export type TaskAttachmentsQuery = { __typename?: 'Query', attachments?: { __typename?: 'AttachmentConnection', nodes: Array<{ __typename?: 'Attachment', rowId: string, taskId: string, postId?: string | null, kind: string, filename: string, mimeType: string, fileSize: number, url: string, width?: number | null, height?: number | null, metadata?: any | null, createdAt: Date, author?: { __typename?: 'User', rowId: string, name: string, avatarUrl?: string | null } | null }> } | null };
+export type TaskAttachmentsQuery = { __typename?: 'Query', attachments?: { __typename?: 'AttachmentConnection', nodes: Array<{ __typename?: 'Attachment', rowId: string, taskId: string, postId?: string | null, authorId?: string | null, kind: string, filename: string, mimeType: string, fileSize: number, url: string, width?: number | null, height?: number | null, metadata?: any | null, createdAt: Date, author?: { __typename?: 'User', rowId: string, name: string, avatarUrl?: string | null } | null }> } | null };
 
 export type CalendarFeedQueryVariables = Exact<{
   projectId: Scalars['UUID']['input'];
@@ -10897,7 +9742,7 @@ export type MyCalendarTasksQueryVariables = Exact<{
 }>;
 
 
-export type MyCalendarTasksQuery = { __typename?: 'Query', tasks?: { __typename?: 'TaskConnection', nodes: Array<{ __typename?: 'Task', rowId: string, number?: number | null, content: string, dueDate?: Date | null, dueHasTime: boolean, priority: string, column?: { __typename?: 'Column', isDone: boolean } | null, project?: { __typename?: 'Project', slug: string, prefix?: string | null, name: string } | null, taskLabels: { __typename?: 'TaskLabelConnection', nodes: Array<{ __typename?: 'TaskLabel', label?: { __typename?: 'Label', color: string } | null }> }, assignees: { __typename?: 'AssigneeConnection', nodes: Array<{ __typename?: 'Assignee', taskId: string, userId: string, user?: { __typename?: 'User', rowId: string, identityProviderId: string, name: string, avatarUrl?: string | null } | null }> } }> } | null };
+export type MyCalendarTasksQuery = { __typename?: 'Query', tasks?: { __typename?: 'TaskConnection', nodes: Array<{ __typename?: 'Task', rowId: string, number?: number | null, authorId?: string | null, content: string, dueDate?: Date | null, dueHasTime: boolean, priority: string, column?: { __typename?: 'Column', isDone: boolean } | null, project?: { __typename?: 'Project', slug: string, prefix?: string | null, name: string } | null, taskLabels: { __typename?: 'TaskLabelConnection', nodes: Array<{ __typename?: 'TaskLabel', label?: { __typename?: 'Label', color: string } | null }> }, assignees: { __typename?: 'AssigneeConnection', nodes: Array<{ __typename?: 'Assignee', taskId: string, userId: string, user?: { __typename?: 'User', rowId: string, identityProviderId: string, name: string, avatarUrl?: string | null } | null }> } }> } | null };
 
 export type ColumnsQueryVariables = Exact<{
   projectId: Scalars['UUID']['input'];
@@ -11002,7 +9847,7 @@ export type TaskQueryVariables = Exact<{
 }>;
 
 
-export type TaskQuery = { __typename?: 'Query', task?: { __typename?: 'Task', rowId: string, number?: number | null, projectId: string, columnId: string, columnIndex: string, content: string, description: string, priority: string, createdAt: Date, updatedAt: Date, dueDate?: Date | null, dueHasTime: boolean, taskLabels: { __typename?: 'TaskLabelConnection', nodes: Array<{ __typename?: 'TaskLabel', taskId: string, labelId: string, label?: { __typename?: 'Label', color: string, icon?: string | null, name: string, rowId: string, projectId?: string | null, organizationId?: string | null } | null }> }, posts: { __typename?: 'PostConnection', totalCount: number, nodes: Array<{ __typename?: 'Post', rowId: string, title?: string | null, description?: string | null, createdAt: Date, authorId?: string | null, author?: { __typename?: 'User', name: string, avatarUrl?: string | null, rowId: string, id: string } | null }> }, column?: { __typename?: 'Column', title: string, icon?: string | null } | null, author?: { __typename?: 'User', name: string, avatarUrl?: string | null, rowId: string } | null, assignees: { __typename?: 'AssigneeConnection', nodes: Array<{ __typename?: 'Assignee', taskId: string, userId: string, user?: { __typename?: 'User', rowId: string, identityProviderId: string, name: string, avatarUrl?: string | null } | null }> } } | null };
+export type TaskQuery = { __typename?: 'Query', task?: { __typename?: 'Task', rowId: string, number?: number | null, projectId: string, authorId?: string | null, columnId: string, columnIndex: string, content: string, description: string, priority: string, createdAt: Date, updatedAt: Date, dueDate?: Date | null, dueHasTime: boolean, taskLabels: { __typename?: 'TaskLabelConnection', nodes: Array<{ __typename?: 'TaskLabel', taskId: string, labelId: string, label?: { __typename?: 'Label', color: string, icon?: string | null, name: string, rowId: string, projectId?: string | null, organizationId?: string | null } | null }> }, posts: { __typename?: 'PostConnection', totalCount: number, nodes: Array<{ __typename?: 'Post', rowId: string, title?: string | null, description?: string | null, createdAt: Date, authorId?: string | null, author?: { __typename?: 'User', name: string, avatarUrl?: string | null, rowId: string, id: string } | null }> }, column?: { __typename?: 'Column', title: string, icon?: string | null } | null, author?: { __typename?: 'User', name: string, avatarUrl?: string | null, rowId: string } | null, assignees: { __typename?: 'AssigneeConnection', nodes: Array<{ __typename?: 'Assignee', taskId: string, userId: string, user?: { __typename?: 'User', rowId: string, identityProviderId: string, name: string, avatarUrl?: string | null } | null }> } } | null };
 
 export type TaskActivityQueryVariables = Exact<{
   taskId: Scalars['UUID']['input'];
@@ -11030,7 +9875,7 @@ export type TasksQueryVariables = Exact<{
 }>;
 
 
-export type TasksQuery = { __typename?: 'Query', tasks?: { __typename?: 'TaskConnection', pageInfo: { __typename?: 'PageInfo', hasNextPage: boolean, endCursor?: string | null }, nodes: Array<{ __typename?: 'Task', rowId: string, number?: number | null, columnId: string, columnIndex: string, content: string, description: string, priority: string, dueDate?: Date | null, dueHasTime: boolean, column?: { __typename?: 'Column', isDone: boolean } | null, taskLabels: { __typename?: 'TaskLabelConnection', nodes: Array<{ __typename?: 'TaskLabel', label?: { __typename?: 'Label', color: string, icon?: string | null, name: string, rowId: string, projectId?: string | null, organizationId?: string | null } | null }> }, assignees: { __typename?: 'AssigneeConnection', nodes: Array<{ __typename?: 'Assignee', taskId: string, userId: string, user?: { __typename?: 'User', rowId: string, identityProviderId: string, name: string, avatarUrl?: string | null } | null }> }, posts: { __typename?: 'PostConnection', totalCount: number }, attachments: { __typename?: 'AttachmentConnection', totalCount: number } }> } | null };
+export type TasksQuery = { __typename?: 'Query', tasks?: { __typename?: 'TaskConnection', pageInfo: { __typename?: 'PageInfo', hasNextPage: boolean, endCursor?: string | null }, nodes: Array<{ __typename?: 'Task', rowId: string, number?: number | null, authorId?: string | null, columnId: string, columnIndex: string, content: string, description: string, priority: string, dueDate?: Date | null, dueHasTime: boolean, column?: { __typename?: 'Column', isDone: boolean } | null, taskLabels: { __typename?: 'TaskLabelConnection', nodes: Array<{ __typename?: 'TaskLabel', label?: { __typename?: 'Label', color: string, icon?: string | null, name: string, rowId: string, projectId?: string | null, organizationId?: string | null } | null }> }, assignees: { __typename?: 'AssigneeConnection', nodes: Array<{ __typename?: 'Assignee', taskId: string, userId: string, user?: { __typename?: 'User', rowId: string, identityProviderId: string, name: string, avatarUrl?: string | null } | null }> }, posts: { __typename?: 'PostConnection', totalCount: number }, attachments: { __typename?: 'AttachmentConnection', totalCount: number } }> } | null };
 
 export type ApiTokensQueryVariables = Exact<{
   organizationId: Scalars['String']['input'];
@@ -11139,6 +9984,7 @@ export const TaskFragmentDoc = gql`
     fragment Task on Task {
   rowId
   number
+  authorId
   columnId
   columnIndex
   column {
@@ -11604,6 +10450,7 @@ export const TaskAttachmentsDocument = gql`
       rowId
       taskId
       postId
+      authorId
       kind
       filename
       mimeType
@@ -11649,6 +10496,7 @@ export const MyCalendarTasksDocument = gql`
     nodes {
       rowId
       number
+      authorId
       content
       dueDate
       dueHasTime
@@ -11894,6 +10742,7 @@ export const TaskDocument = gql`
     rowId
     number
     projectId
+    authorId
     columnId
     columnIndex
     content

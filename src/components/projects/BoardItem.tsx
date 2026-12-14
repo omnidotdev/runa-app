@@ -8,10 +8,18 @@ import {
 } from "lucide-react";
 import { useRef, useState } from "react";
 
-import { Assignees, Label, RichTextEditor, Tooltip } from "@/components/core";
+import {
+  ActionHint,
+  Assignees,
+  Label,
+  RichTextEditor,
+  Tooltip,
+} from "@/components/core";
 import useDialogStore, { DialogType } from "@/lib/hooks/store/useDialogStore";
 import useDragStore from "@/lib/hooks/store/useDragStore";
 import useTaskStore from "@/lib/hooks/store/useTaskStore";
+import useViewer from "@/lib/hooks/useViewer";
+import { canAssignTask, canEditTask } from "@/lib/permissions";
 import { formatDueDate } from "@/lib/util/dueDate";
 import { buildTaskKey } from "@/lib/util/taskUrl";
 import TaskContextMenu from "../tasks/TaskContextMenu";
@@ -52,6 +60,12 @@ const BoardItem = ({ task, index, displayId, prefix }: Props) => {
     isUpdateAssigneesDialogOpen ||
     isUpdateDueDateDialogOpen ||
     isUpdateTaskLabelsDialogOpen;
+
+  // UX only, the API refuses the same writes: the author or a workspace admin
+  // edits, moves, and deletes a task, and any workspace member assigns it
+  const viewer = useViewer();
+  const canEdit = canEditTask(viewer, task.authorId);
+  const canAssign = canAssignTask(viewer);
 
   const handleSetTaskId = () => {
     if (timeoutRef.current) {
@@ -96,12 +110,17 @@ const BoardItem = ({ task, index, displayId, prefix }: Props) => {
   };
 
   return (
-    <TaskContextMenu taskRowId={task.rowId}>
+    <TaskContextMenu
+      taskRowId={task.rowId}
+      canEdit={canEdit}
+      canAssign={canAssign}
+    >
       <BoardItemBase
         draggableId={task.rowId}
         index={index}
         displayId={displayId}
         priority={task.priority}
+        isDragDisabled={!canEdit}
         onMouseEnter={handleSetTaskId}
         onMouseLeave={handleClearTaskId}
         onFocus={handleSetTaskId}
@@ -122,40 +141,40 @@ const BoardItem = ({ task, index, displayId, prefix }: Props) => {
         }
         assignees={
           task.assignees.nodes.length > 0 ? (
-            <Tooltip
+            <ActionHint
+              enabled={canAssign}
               positioning={{ placement: "bottom-end", gutter: -4 }}
               tooltip="Update Assignees"
               shortcut="A"
-              trigger={
-                <Assignees
-                  assignees={task.assignees.nodes.map(
-                    (assignee) => assignee.user?.identityProviderId!,
-                  )}
-                  className="flex w-fit items-center"
-                />
-              }
-            />
+            >
+              <Assignees
+                assignees={task.assignees.nodes.map(
+                  (assignee) => assignee.user?.identityProviderId!,
+                )}
+                className="flex w-fit items-center"
+              />
+            </ActionHint>
           ) : undefined
         }
         labels={
           task.taskLabels.nodes.length > 0 ? (
-            <Tooltip
+            <ActionHint
+              enabled={canEdit}
               positioning={{ placement: "top-start", shift: -6 }}
               tooltip="Update Labels"
               shortcut="L"
-              trigger={
-                <div className="flex max-h-6 flex-wrap gap-1 overflow-hidden">
-                  {task.taskLabels.nodes.slice(0, 3).map(({ label }) => (
-                    <Label key={label?.rowId} label={label as LabelFragment} />
-                  ))}
-                  {task.taskLabels.nodes.length > 3 && (
-                    <Badge variant="outline" className="border-border text-xs">
-                      +{task.taskLabels.nodes.length - 3}
-                    </Badge>
-                  )}
-                </div>
-              }
-            />
+            >
+              <div className="flex max-h-6 flex-wrap gap-1 overflow-hidden">
+                {task.taskLabels.nodes.slice(0, 3).map(({ label }) => (
+                  <Label key={label?.rowId} label={label as LabelFragment} />
+                ))}
+                {task.taskLabels.nodes.length > 3 && (
+                  <Badge variant="outline" className="border-border text-xs">
+                    +{task.taskLabels.nodes.length - 3}
+                  </Badge>
+                )}
+              </div>
+            </ActionHint>
           ) : undefined
         }
         footer={
@@ -199,17 +218,17 @@ const BoardItem = ({ task, index, displayId, prefix }: Props) => {
             )}
 
             {task.dueDate && (
-              <Tooltip
+              <ActionHint
+                enabled={canEdit}
                 positioning={{ placement: "top-end", shift: -8 }}
                 tooltip="Update Due Date"
                 shortcut="D"
-                trigger={
-                  <div className="flex items-center gap-1">
-                    <CalendarIcon className="size-3" />
-                    <span>{formatDueDate(task.dueDate, task.dueHasTime)}</span>
-                  </div>
-                }
-              />
+              >
+                <div className="flex items-center gap-1">
+                  <CalendarIcon className="size-3" />
+                  <span>{formatDueDate(task.dueDate, task.dueHasTime)}</span>
+                </div>
+              </ActionHint>
             )}
           </div>
         }

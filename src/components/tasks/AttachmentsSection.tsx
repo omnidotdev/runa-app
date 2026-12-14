@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { Image } from "@/components/core/Image";
+import ConfirmDialog from "@/components/ui/confirm-dialog";
 import { useTaskActivityQuery } from "@/generated/graphql";
 import useTier from "@/lib/hooks/useTier";
 import { formatFileSize, validateFile } from "@/lib/media/mediaConfig";
@@ -27,20 +28,30 @@ interface Props {
   taskId: string;
   /** Workspace that owns the task, used to resolve the tier attachment cap */
   organizationId?: string;
-  /** When false, the uploader and delete actions are hidden */
-  editable?: boolean;
+  /** Whether the viewer may upload files to the task (hides the uploader when false) */
+  canUpload: boolean;
+  /** Whether the viewer may remove an attachment, given who uploaded it */
+  canDelete: (uploaderId: string | null | undefined) => boolean;
 }
 
 const AttachmentsSection = ({
   taskId,
   organizationId,
-  editable = true,
+  canUpload,
+  canDelete,
 }: Props) => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  // the target outlives the dialog so its name stays put while it animates closed
+  const [attachmentToDelete, setAttachmentToDelete] = useState<{
+    id: string;
+    filename: string;
+  } | null>(null);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const tier = useTier(organizationId);
   const maxAttachmentBytes = getMaxAttachmentBytes(tier);
@@ -97,17 +108,26 @@ const AttachmentsSection = ({
     }
   };
 
-  const handleDelete = async (id: string, filename: string) => {
+  const handleDelete = async () => {
+    if (!attachmentToDelete) return;
+
+    const { id, filename } = attachmentToDelete;
+
+    setIsDeleting(true);
     try {
       await deleteAttachment(id);
       await invalidate();
       toast.success(`Deleted ${filename}`);
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to delete");
+    } catch {
+      // generic on purpose, a refusal included: the server's reason stays server-side
+      toast.error(`Couldn't delete ${filename}. Please try again.`);
+    } finally {
+      setIsDeleting(false);
+      setIsDeleteDialogOpen(false);
     }
   };
 
-  if (!editable && attachments.length === 0) return null;
+  if (!canUpload && attachments.length === 0) return null;
 
   return (
     <CardRoot className="p-0 shadow-none">
@@ -176,10 +196,13 @@ const AttachmentsSection = ({
                       >
                         <DownloadIcon className="text-base-500 size-3.5" />
                       </a>
-                      {editable && (
+                      {canDelete(attachment?.authorId) && (
                         <button
                           type="button"
-                          onClick={() => handleDelete(id, filename)}
+                          onClick={() => {
+                            setAttachmentToDelete({ id, filename });
+                            setIsDeleteDialogOpen(true);
+                          }}
                           className="hover:bg-base-200 dark:hover:bg-base-700 rounded p-1"
                           aria-label="Delete"
                         >
@@ -194,7 +217,7 @@ const AttachmentsSection = ({
           </div>
         )}
 
-        {editable && (
+        {canUpload && (
           <>
             <button
               type="button"
@@ -234,6 +257,16 @@ const AttachmentsSection = ({
           </>
         )}
       </CardContent>
+
+      <ConfirmDialog
+        open={isDeleteDialogOpen}
+        onOpenChange={setIsDeleteDialogOpen}
+        title={`Delete "${attachmentToDelete?.filename ?? "this file"}"?`}
+        description="The file is removed from this task for everyone. This action cannot be undone."
+        confirmLabel="Delete"
+        isPending={isDeleting}
+        onConfirm={handleDelete}
+      />
     </CardRoot>
   );
 };

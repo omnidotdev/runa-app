@@ -5,8 +5,10 @@ import CalendarView from "@/components/calendar/CalendarView";
 import MyCalendarFeedButton from "@/components/calendar/MyCalendarFeedButton";
 import { useMyCalendarTasksQuery } from "@/generated/graphql";
 import { BASE_URL } from "@/lib/config/env.config";
+import { useCurrentUserRole } from "@/lib/hooks/useCurrentUserRole";
 import useRescheduleTask from "@/lib/hooks/useRescheduleTask";
 import useToday from "@/lib/hooks/useToday";
+import { canEditTask } from "@/lib/permissions";
 import createMetaTags from "@/lib/util/createMetaTags";
 import { rescheduledDueDate } from "@/lib/util/dueDate";
 import isTaskOverdue from "@/lib/util/isTaskOverdue";
@@ -44,6 +46,10 @@ function MyCalendarPage() {
   const reschedule = useRescheduleTask();
   const today = useToday();
 
+  // these are tasks assigned to the viewer, but only the author or a workspace
+  // admin may reschedule one (UX only, the API refuses the rest)
+  const role = useCurrentUserRole(organizationId);
+
   const calendarTasks = useMemo(
     () =>
       taskNodes.map((task) => ({
@@ -70,8 +76,9 @@ function MyCalendarPage() {
           task.column?.isDone ?? false,
           today,
         ),
+        readOnly: !canEditTask({ userId, role }, task.authorId),
       })),
-    [taskNodes, today],
+    [taskNodes, today, userId, role],
   );
 
   // Clicking a task opens it in its own project (this view spans all of them).

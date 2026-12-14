@@ -24,7 +24,7 @@ import { useCurrentUserRole } from "@/lib/hooks/useCurrentUserRole";
 import labelsOptions from "@/lib/options/labels.options";
 import taskOptions from "@/lib/options/task.options";
 import workspaceLabelsOptions from "@/lib/options/workspaceLabels.options";
-import { Role, isAdminOrOwner } from "@/lib/permissions";
+import { isAdminOrOwner } from "@/lib/permissions";
 import getQueryKeyPrefix from "@/lib/util/getQueryKeyPrefix";
 import { cn } from "@/lib/utils";
 import { PropertyTrigger, PropertyValue } from "./propertyRow";
@@ -77,7 +77,9 @@ const LabelsEditor = ({
     from: "/_app/@{$workspaceSlug}",
   });
   const role = useCurrentUserRole(organizationId);
-  const canCreate = role !== Role.Member;
+  // Board labels need a workspace admin or owner too, so a viewer outside the
+  // workspace (no role) never sees the creator either
+  const canCreate = role ? isAdminOrOwner(role) : false;
   // Workspace-shared labels require org admin (also enforced server-side)
   const canCreateWorkspace = role ? isAdminOrOwner(role) : false;
 
@@ -120,19 +122,34 @@ const LabelsEditor = ({
     });
   };
 
-  const { mutateAsync: createLabel } = useCreateLabelMutation();
-  const { mutateAsync: createTaskLabel } = useCreateTaskLabelMutation();
-  const { mutateAsync: deleteTaskLabel } = useDeleteTaskLabelMutation();
+  // a failed write toasts through the mutation cache, then `invalidate`
+  // reconciles the pickers with the server
+  const meta = {
+    errorMessage: "Couldn't update the labels. Please try again.",
+  };
+
+  const { mutateAsync: createLabel } = useCreateLabelMutation({ meta });
+  const { mutateAsync: createTaskLabel } = useCreateTaskLabelMutation({
+    meta,
+  });
+  const { mutateAsync: deleteTaskLabel } = useDeleteTaskLabelMutation({
+    meta,
+  });
 
   const selected = taskLabels.map((taskLabel) => taskLabel.labelId);
 
   const handleToggle = async (labelId: string) => {
-    if (selected.includes(labelId)) {
-      await deleteTaskLabel({ taskId, labelId });
-    } else {
-      await createTaskLabel({ input: { taskLabel: { taskId, labelId } } });
+    try {
+      if (selected.includes(labelId)) {
+        await deleteTaskLabel({ taskId, labelId });
+      } else {
+        await createTaskLabel({ input: { taskLabel: { taskId, labelId } } });
+      }
+    } catch {
+      // already toasted
+    } finally {
+      await invalidate();
     }
-    await invalidate();
   };
 
   const handleCreate = async () => {
@@ -143,19 +160,24 @@ const LabelsEditor = ({
       newLabel.scope === "workspace" && canCreateWorkspace;
     const scopeFields = useWorkspaceScope ? { organizationId } : { projectId };
 
-    const result = await createLabel({
-      input: {
-        label: { name: newLabel.name, color: newLabel.color, ...scopeFields },
-      },
-    });
-    const created = result.createLabel?.label;
-    if (created) {
-      await createTaskLabel({
-        input: { taskLabel: { taskId, labelId: created.rowId } },
+    try {
+      const result = await createLabel({
+        input: {
+          label: { name: newLabel.name, color: newLabel.color, ...scopeFields },
+        },
       });
+      const created = result.createLabel?.label;
+      if (created) {
+        await createTaskLabel({
+          input: { taskLabel: { taskId, labelId: created.rowId } },
+        });
+      }
+      setNewLabel((prev) => ({ name: "", color: "blue", scope: prev.scope }));
+    } catch {
+      // already toasted
+    } finally {
+      await invalidate();
     }
-    setNewLabel((prev) => ({ name: "", color: "blue", scope: prev.scope }));
-    await invalidate();
   };
 
   return (

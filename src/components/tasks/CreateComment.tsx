@@ -24,6 +24,8 @@ import type { TaskQuery } from "@/generated/graphql";
 interface CreateCommentProps {
   /** Shared editor handle so siblings can focus the composer */
   editorApi?: RefObject<EditorApi | null>;
+  /** Whether pasted or dropped images upload to the task (the API asks for task edit rights) */
+  allowImageUpload?: boolean;
 }
 
 /**
@@ -40,6 +42,7 @@ const getModKey = () =>
 
 const CreateComment = ({
   editorApi: externalEditorApi,
+  allowImageUpload = false,
 }: CreateCommentProps) => {
   const internalEditorApi = useRef<EditorApi | null>(null);
   const editorApi = externalEditorApi ?? internalEditorApi;
@@ -65,6 +68,8 @@ const CreateComment = ({
   const { mutate: addComment } = useCreatePostMutation({
     meta: {
       invalidates: [taskQueryKey],
+      // the settled refetch drops the optimistic row of a refused comment
+      errorMessage: "Couldn't post your comment. Please try again.",
     },
     // Optimistically append the comment so it appears the instant the composer
     // clears; the refetch swaps the temp row for the persisted one
@@ -160,7 +165,7 @@ const CreateComment = ({
               onFocus={() => setIsFocused(true)}
               onBlur={() => setIsFocused(false)}
               hideToolbar={!isExpanded}
-              imageUpload={{ taskId }}
+              imageUpload={allowImageUpload ? { taskId } : undefined}
               placeholder="Leave a comment..."
               className="focus-within:ring-ring focus-within:ring-offset-background w-full rounded-lg transition-[color,box-shadow] focus-within:ring-2 focus-within:ring-offset-1"
               editorClassName={cn(

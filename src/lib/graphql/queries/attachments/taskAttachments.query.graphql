@@ -4,6 +4,7 @@ query TaskAttachments($taskId: UUID!) {
       rowId
       taskId
       postId
+      authorId
       kind
       filename
       mimeType

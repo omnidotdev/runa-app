@@ -48,6 +48,8 @@ export interface CalendarTask {
   isDone?: boolean;
   /** Past due and not done (a danger ring, distinct from the priority tint). */
   isOverdue?: boolean;
+  /** The viewer may not reschedule the task, so its chip opens but never drags. */
+  readOnly?: boolean;
 }
 
 interface CalendarViewProps {
@@ -158,6 +160,7 @@ const DraggableTaskChip = ({
       draggableId={task.id}
       index={index}
       disableInteractiveElementBlocking
+      isDragDisabled={task.readOnly}
     >
       {(dragProvided, dragSnapshot) => {
         const node = (

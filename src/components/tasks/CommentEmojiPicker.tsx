@@ -45,6 +45,7 @@ const CommentEmojiPicker = ({ postId }: Props) => {
         getQueryKeyPrefix(usePostEmojisQuery),
         getQueryKeyPrefix(useUserEmojisQuery),
       ],
+      errorMessage: "Couldn't add your reaction. Please try again.",
     },
   });
 

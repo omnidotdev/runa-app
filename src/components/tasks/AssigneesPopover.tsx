@@ -259,12 +259,15 @@ const AssigneesEditor = ({
     );
   };
 
+  // a failed write toasts and the settled refetch puts the real assignees back
+  const errorMessage = "Couldn't update the assignees. Please try again.";
+
   const { mutateAsync: removeAssignee } = useDeleteAssigneeMutation({
-    meta: { invalidates },
+    meta: { invalidates, errorMessage },
     onMutate: (variables) => optimisticallyRemoveAssignee(variables.userId),
   });
   const { mutateAsync: addAssignee } = useCreateAssigneeMutation({
-    meta: { invalidates },
+    meta: { invalidates, errorMessage },
     onMutate: (variables) =>
       optimisticallyAddAssignee(variables.input.assignee.userId),
   });
@@ -277,7 +280,7 @@ const AssigneesEditor = ({
     .filter((id): id is string => Boolean(id));
   const atLimit = selected.length >= maxAssignees;
 
-  const handleToggle = async (userId: string) => {
+  const toggleAssignee = async (userId: string) => {
     if (selected.includes(userId)) {
       await removeAssignee({ taskId, userId });
       return;
@@ -294,6 +297,14 @@ const AssigneesEditor = ({
 
     if (!atLimit) {
       await addAssignee({ input: { assignee: { taskId, userId } } });
+    }
+  };
+
+  const handleToggle = async (userId: string) => {
+    try {
+      await toggleAssignee(userId);
+    } catch {
+      // the mutation cache already toasted the failure
     }
   };
 

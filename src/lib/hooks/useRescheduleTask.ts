@@ -86,6 +86,7 @@ const useRescheduleTask = () => {
         getQueryKeyPrefix(useTasksQuery),
         getQueryKeyPrefix(useTaskQuery),
       ],
+      errorMessage: "Couldn't reschedule the task. Please try again.",
     },
   });
 

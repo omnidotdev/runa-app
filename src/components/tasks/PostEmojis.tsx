@@ -51,12 +51,15 @@ const PostEmojis = ({ postId }: Props) => {
   // double-toggling the same one before the refetch reconciles)
   const [pendingEmoji, setPendingEmoji] = useState<string | null>(null);
 
+  // the toggle only ever adds or removes the viewer's own reaction, which the
+  // API allows any member; a failure still toasts a generic message
   const emojiMutationMeta = {
     meta: {
       invalidates: [
         getQueryKeyPrefix(usePostEmojisQuery),
         getQueryKeyPrefix(useUserEmojisQuery),
       ],
+      errorMessage: "Couldn't update your reaction. Please try again.",
     },
   };
 

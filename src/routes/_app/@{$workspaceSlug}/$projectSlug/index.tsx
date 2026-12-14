@@ -60,6 +60,7 @@ import useTaskStore from "@/lib/hooks/store/useTaskStore";
 import useMaxTasksReached from "@/lib/hooks/useMaxTasksReached";
 import useRescheduleTask from "@/lib/hooks/useRescheduleTask";
 import useToday from "@/lib/hooks/useToday";
+import useViewer from "@/lib/hooks/useViewer";
 import loadOgVersion from "@/lib/og/loadOgVersion";
 import ogImageUrl from "@/lib/og/ogImageUrl";
 import projectOptions from "@/lib/options/project.options";
@@ -67,6 +68,7 @@ import projectBySlugOptions from "@/lib/options/projectBySlug.options";
 import settingByOrganizationIdOptions from "@/lib/options/settingByOrganizationId.options";
 import tasksOptions from "@/lib/options/tasks.options";
 import userPreferencesOptions from "@/lib/options/userPreferences.options";
+import { canEditTask } from "@/lib/permissions";
 import createMetaTags from "@/lib/util/createMetaTags";
 import { rescheduledDueDate } from "@/lib/util/dueDate";
 import { compareKeys, reorderKey } from "@/lib/util/fractionalKey";
@@ -447,6 +449,8 @@ function AuthenticatedProjectPage() {
         getQueryKeyPrefix(useTaskQuery),
         getQueryKeyPrefix(useTasksQuery),
       ],
+      // the settled refetch puts a refused move back where it was
+      errorMessage: "Couldn't move the task. Please try again.",
     },
   });
 
@@ -466,6 +470,10 @@ function AuthenticatedProjectPage() {
   // the board hides the viewer's hidden columns, so the calendar does too
   const hiddenColumnIds = userPreferences?.hiddenColumnIds;
   const today = useToday();
+
+  // only the author or a workspace admin may reschedule a task (UX only, the
+  // API refuses the rest)
+  const { userId: viewerId, role: viewerRole } = useViewer();
 
   const calendarTasks = useMemo(
     () =>
@@ -495,8 +503,12 @@ function AuthenticatedProjectPage() {
             task.column?.isDone ?? false,
             today,
           ),
+          readOnly: !canEditTask(
+            { userId: viewerId, role: viewerRole },
+            task.authorId,
+          ),
         })),
-    [tasks, hiddenColumnIds, today],
+    [tasks, hiddenColumnIds, today, viewerId, viewerRole],
   );
 
   const handleSelectCalendarTask = (taskId: string) => {
@@ -612,10 +624,14 @@ function AuthenticatedProjectPage() {
             .sort((a, b) => compareKeys(a.columnIndex, b.columnIndex)),
         );
 
-        await updateTask({
-          rowId: currentTask.rowId,
-          patch: { columnIndex: newKey },
-        });
+        try {
+          await updateTask({
+            rowId: currentTask.rowId,
+            patch: { columnIndex: newKey },
+          });
+        } catch {
+          // already toasted
+        }
       } else {
         // Cross-column move: destinationColumnTasks already excludes the
         // moved task (it is in the source column).
@@ -639,13 +655,17 @@ function AuthenticatedProjectPage() {
             .sort((a, b) => compareKeys(a.columnIndex, b.columnIndex)),
         );
 
-        await updateTask({
-          rowId: currentTask.rowId,
-          patch: {
-            columnIndex: newKey,
-            columnId: destination.droppableId,
-          },
-        });
+        try {
+          await updateTask({
+            rowId: currentTask.rowId,
+            patch: {
+              columnIndex: newKey,
+              columnId: destination.droppableId,
+            },
+          });
+        } catch {
+          // already toasted
+        }
       }
 
       setDraggableId(null);

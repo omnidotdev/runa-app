@@ -5,7 +5,7 @@ import {
 } from "@omnidotdev/thornberry/avatar";
 import { CardContent, CardHeader, CardRoot } from "@omnidotdev/thornberry/card";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { useLoaderData, useRouteContext } from "@tanstack/react-router";
+import { useLoaderData } from "@tanstack/react-router";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import { MoreHorizontalIcon, PenLineIcon, Trash2Icon } from "lucide-react";
@@ -13,15 +13,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 
 import { LinkPreviews, RichTextEditor, Tooltip } from "@/components/core";
 import { Button } from "@/components/ui/button";
-import {
-  DialogBackdrop,
-  DialogCloseTrigger,
-  DialogContent,
-  DialogDescription,
-  DialogPositioner,
-  DialogRoot,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import ConfirmDialog from "@/components/ui/confirm-dialog";
 import {
   MenuContent,
   MenuItem,
@@ -31,7 +23,9 @@ import {
 } from "@/components/ui/menu";
 import { useDeletePostMutation } from "@/generated/graphql";
 import useDialogStore, { DialogType } from "@/lib/hooks/store/useDialogStore";
+import useViewer from "@/lib/hooks/useViewer";
 import taskOptions from "@/lib/options/task.options";
+import { canEditTask, canManageComment, isAuthor } from "@/lib/permissions";
 import { cn } from "@/lib/utils";
 import CommentEmojiPicker from "./CommentEmojiPicker";
 import CreateComment from "./CreateComment";
@@ -43,22 +37,36 @@ import type { TaskQuery } from "@/generated/graphql";
 
 dayjs.extend(relativeTime);
 
+/** Marks a control a workspace admin sees on someone else's comment */
+const AdminTag = () => (
+  <span className="bg-base-100 text-base-500 dark:bg-base-800 ml-auto rounded px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase">
+    Admin
+  </span>
+);
+
+interface CommentToDelete {
+  rowId: string;
+  /** Author's name, or null when the viewer wrote the comment */
+  authorName: string | null;
+}
+
 const Comments = () => {
   const { taskId } = useLoaderData({
     from: "/_app/@{$workspaceSlug}/$projectSlug/$taskId",
   });
 
-  const { session } = useRouteContext({
-    from: "/_app/@{$workspaceSlug}/$projectSlug/$taskId",
-  });
-
   const [activePostId, setActivePostId] = useState<string | null>(null);
-  const [commentToDelete, setCommentToDelete] = useState<string | null>(null);
+  const [commentToDelete, setCommentToDelete] =
+    useState<CommentToDelete | null>(null);
 
   const { data: task } = useSuspenseQuery({
     ...taskOptions({ rowId: taskId }),
     select: (data) => data?.task,
   });
+
+  // UX only, the API refuses the same writes: a comment is edited or deleted by
+  // its author or a workspace admin
+  const viewer = useViewer();
 
   const endRef = useRef<HTMLDivElement | null>(null);
   const prevLengthRef = useRef<number>(task?.posts?.nodes?.length ?? 0);
@@ -72,28 +80,31 @@ const Comments = () => {
 
   const queryClient = useQueryClient();
 
-  const { mutate: deletePost } = useDeletePostMutation({
-    meta: {
-      invalidates: [taskQueryKey],
-    },
-    // Optimistically remove the comment so it disappears immediately
-    onMutate: (variables) => {
-      queryClient.setQueryData<TaskQuery>(taskQueryKey, (old) => {
-        if (!old?.task) return old;
-        const { posts } = old.task;
-        const nodes = posts.nodes.filter(
-          (post) => post.rowId !== variables.rowId,
-        );
-        return {
-          ...old,
-          task: {
-            ...old.task,
-            posts: { ...posts, totalCount: nodes.length, nodes },
-          },
-        };
-      });
-    },
-  });
+  const { mutate: deletePost, isPending: isDeletingPost } =
+    useDeletePostMutation({
+      meta: {
+        invalidates: [taskQueryKey],
+        // the settled refetch brings a refused comment back
+        errorMessage: "Couldn't delete the comment. Please try again.",
+      },
+      // Optimistically remove the comment so it disappears immediately
+      onMutate: (variables) => {
+        queryClient.setQueryData<TaskQuery>(taskQueryKey, (old) => {
+          if (!old?.task) return old;
+          const { posts } = old.task;
+          const nodes = posts.nodes.filter(
+            (post) => post.rowId !== variables.rowId,
+          );
+          return {
+            ...old,
+            task: {
+              ...old.task,
+              posts: { ...posts, totalCount: nodes.length, nodes },
+            },
+          };
+        });
+      },
+    });
 
   const {
     isOpen: isDeleteCommentDialogOpen,
@@ -132,7 +143,8 @@ const Comments = () => {
           {commentCount ? (
             <div className="grid gap-0">
               {task?.posts?.nodes?.map((post, index) => {
-                const isUsersPost = post.authorId === session?.user?.rowId;
+                const isOwnPost = isAuthor(viewer, post.authorId);
+                const canManage = canManageComment(viewer, post.authorId);
 
                 return (
                   <div
@@ -171,7 +183,7 @@ const Comments = () => {
                         />
 
                         <div className="ml-auto flex items-center gap-2">
-                          {isUsersPost && (
+                          {canManage && (
                             <MenuRoot
                               positioning={{
                                 strategy: "fixed",
@@ -196,19 +208,26 @@ const Comments = () => {
                                     onClick={() => setActivePostId(post.rowId!)}
                                   >
                                     <PenLineIcon />
-                                    <span> Edit</span>
+                                    <span>Edit</span>
+                                    {!isOwnPost && <AdminTag />}
                                   </MenuItem>
 
                                   <MenuItem
                                     value="delete"
                                     variant="destructive"
                                     onClick={() => {
-                                      setCommentToDelete?.(post.rowId!);
+                                      setCommentToDelete({
+                                        rowId: post.rowId!,
+                                        authorName: isOwnPost
+                                          ? null
+                                          : (post.author?.name ?? "Anonymous"),
+                                      });
                                       setIsDeleteCommentDialogOpen(true);
                                     }}
                                   >
                                     <Trash2Icon />
-                                    <span> Delete </span>
+                                    <span>Delete</span>
+                                    {!isOwnPost && <AdminTag />}
                                   </MenuItem>
                                 </MenuContent>
                               </MenuPositioner>
@@ -217,10 +236,9 @@ const Comments = () => {
                         </div>
                       </div>
 
-                      {isUsersPost ? (
+                      {canManage ? (
                         <UpdateCommentForm
                           post={{
-                            authorId: post.authorId!,
                             description: post.description!,
                             rowId: post.rowId,
                           }}
@@ -259,41 +277,35 @@ const Comments = () => {
         </CardContent>
 
         <div className="border-t p-3">
-          <CreateComment editorApi={commentEditorApi} />
+          <CreateComment
+            editorApi={commentEditorApi}
+            // a pasted image is filed on the task before the comment exists,
+            // which the API takes only from the task's author or an admin
+            allowImageUpload={canEditTask(viewer, task?.authorId)}
+          />
         </div>
       </CardRoot>
 
-      <DialogRoot
+      <ConfirmDialog
         open={isDeleteCommentDialogOpen}
-        onOpenChange={(details) => {
-          setIsDeleteCommentDialogOpen(details.open);
+        onOpenChange={setIsDeleteCommentDialogOpen}
+        title={
+          commentToDelete?.authorName
+            ? `Delete ${commentToDelete.authorName}'s comment?`
+            : "Delete your comment?"
+        }
+        description="The comment and its reactions are removed for everyone. This action cannot be undone."
+        confirmLabel="Delete"
+        isPending={isDeletingPost}
+        onConfirm={() => {
+          if (!commentToDelete) return;
+
+          deletePost(
+            { rowId: commentToDelete.rowId },
+            { onSettled: () => setIsDeleteCommentDialogOpen(false) },
+          );
         }}
-      >
-        <DialogBackdrop />
-        <DialogPositioner>
-          <DialogContent className="bg-background w-full max-w-md rounded-lg">
-            <DialogCloseTrigger />
-
-            <div className="mb-4 flex flex-col gap-4">
-              <DialogTitle>Danger Zone</DialogTitle>
-              <DialogDescription>
-                This will delete your comment. This action cannot be undone.
-              </DialogDescription>
-            </div>
-
-            <Button
-              type="submit"
-              variant="destructive"
-              onClick={() => {
-                deletePost({ rowId: commentToDelete! });
-                setIsDeleteCommentDialogOpen(false);
-              }}
-            >
-              Delete
-            </Button>
-          </DialogContent>
-        </DialogPositioner>
-      </DialogRoot>
+      />
     </>
   );
 };

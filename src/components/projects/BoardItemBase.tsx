@@ -16,6 +16,8 @@ interface Props {
   labels?: ReactNode;
   footer?: ReactNode;
   isFirst?: boolean;
+  /** Keep the card in place, e.g. for a viewer who may not move the task */
+  isDragDisabled?: boolean;
   onClick?: () => void;
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
@@ -37,6 +39,7 @@ const BoardItemBase = ({
   labels,
   footer,
   isFirst,
+  isDragDisabled,
   onClick,
   onMouseEnter,
   onMouseLeave,
@@ -44,7 +47,11 @@ const BoardItemBase = ({
   onBlur,
   onKeyDown,
 }: Props) => (
-  <Draggable draggableId={draggableId} index={index}>
+  <Draggable
+    draggableId={draggableId}
+    index={index}
+    isDragDisabled={isDragDisabled}
+  >
     {(provided, snapshot) => (
       <div
         ref={provided.innerRef}

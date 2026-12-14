@@ -23,9 +23,11 @@ import { taskFormDefaults } from "@/lib/constants/taskFormDefaults";
 import useDialogStore, { DialogType } from "@/lib/hooks/store/useDialogStore";
 import useTaskStore from "@/lib/hooks/store/useTaskStore";
 import useForm from "@/lib/hooks/useForm";
+import useViewer from "@/lib/hooks/useViewer";
 import pricesOptions from "@/lib/options/prices.options";
 import subscriptionOptions from "@/lib/options/subscription.options";
 import taskOptions from "@/lib/options/task.options";
+import { canAssignTask } from "@/lib/permissions";
 import { getMaxAssignees, getTierFromSubscription } from "@/lib/types/tier";
 import getQueryKeyPrefix from "@/lib/util/getQueryKeyPrefix";
 import { parseTaskParam } from "@/lib/util/taskUrl";
@@ -49,6 +51,9 @@ export default function UpdateAssigneesDialog() {
   const { isOpen, setIsOpen } = useDialogStore({
     type: DialogType.UpdateAssignees,
   });
+
+  // any workspace member may assign a task (UX only, the API decides)
+  const canAssign = canAssignTask(useViewer());
 
   const taskQueryKey = taskOptions({ rowId: taskId! }).queryKey;
 
@@ -83,6 +88,7 @@ export default function UpdateAssigneesDialog() {
   const mutationOptions = {
     meta: {
       invalidates: [taskQueryKey, getQueryKeyPrefix(useTasksQuery)],
+      errorMessage: "Couldn't update the assignees. Please try again.",
     },
   };
 
@@ -146,7 +152,7 @@ export default function UpdateAssigneesDialog() {
   useHotkeys(
     Hotkeys.UpdateAssignees,
     () => setIsOpen(!isOpen),
-    { description: "Create/Update Assignees" },
+    { description: "Create/Update Assignees", enabled: canAssign },
     [isOpen],
   );
 
@@ -160,7 +166,7 @@ export default function UpdateAssigneesDialog() {
     }
   }, [isOpen, taskId, task]);
 
-  if (!taskId) return null;
+  if (!taskId || !canAssign) return null;
 
   return (
     <DialogRoot

@@ -1,8 +1,10 @@
 import { MutationCache, QueryClient, matchQuery } from "@tanstack/react-query";
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
+import { toast } from "sonner";
 
 import { DefaultCatchBoundary, NotFound } from "@/components/layout";
+import { getMutationErrorToast } from "@/lib/graphql/getMutationErrorMessage";
 import { routeTree } from "./routeTree.gen";
 
 import type { QueryKey } from "@tanstack/react-query";
@@ -11,6 +13,11 @@ declare module "@tanstack/react-query" {
   interface Register {
     mutationMeta: {
       invalidates?: Array<QueryKey>;
+      /**
+       * Generic message toasted when the mutation fails, a refusal by the API
+       * included. Leave unset when the mutation reports its own errors
+       */
+      errorMessage?: string;
     };
   }
 }
@@ -27,6 +34,12 @@ export function getRouter() {
       },
     },
     mutationCache: new MutationCache({
+      onError: (error, _variables, _context, mutation) => {
+        const message = getMutationErrorToast(error, mutation.meta);
+
+        // keyed by the message, so a batch of failed writes shows one toast
+        if (message) toast.error(message, { id: message });
+      },
       onSettled: (_data, _error, _variables, _context, mutation) => {
         const invalidates = mutation.meta?.invalidates;
 

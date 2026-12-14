@@ -21,6 +21,9 @@ import {
 import { Hotkeys } from "@/lib/constants/hotkeys";
 import { taskFormDefaults } from "@/lib/constants/taskFormDefaults";
 import { withForm } from "@/lib/hooks/useForm";
+import useViewer from "@/lib/hooks/useViewer";
+import { isAdminOrOwner } from "@/lib/permissions";
+import { cn } from "@/lib/utils";
 
 const CreateTaskLabels = withForm({
   defaultValues: taskFormDefaults,
@@ -39,6 +42,11 @@ const CreateTaskLabels = withForm({
     });
 
     const field = useField({ form, name: "labels" });
+
+    // members may create tasks, but a new label needs a workspace admin or
+    // owner, and a refused label would sink the whole create
+    const { role } = useViewer();
+    const canCreateLabel = role ? isAdminOrOwner(role) : false;
 
     // TODO: Fix issue adding a space in the label name in the create task dialog.
     const addNewLabel = () => {
@@ -131,7 +139,12 @@ const CreateTaskLabels = withForm({
                   {(field) => {
                     return (
                       <div className="flex flex-col gap-0 pt-1">
-                        <div className="-mt-1 flex h-fit w-full items-center gap-2 divide-x">
+                        <div
+                          className={cn(
+                            "-mt-1 flex h-fit w-full items-center gap-2 divide-x",
+                            !canCreateLabel && "hidden",
+                          )}
+                        >
                           <ColorSelector
                             showChannelInput={false}
                             positioning={{

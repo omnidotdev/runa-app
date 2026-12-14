@@ -62,7 +62,14 @@ export const uploadAttachment = async (
     const body = (await response.json().catch(() => null)) as {
       error?: string;
     } | null;
-    throw new Error(body?.error ?? `Upload failed (${response.status})`);
+    // A refusal reads as a generic failure; plan limits and moderation keep
+    // their own wording, which tells the user what to change
+    const isRefused = response.status === 401 || response.status === 403;
+    throw new Error(
+      isRefused || !body?.error
+        ? `Couldn't upload ${file.name}. Please try again.`
+        : body.error,
+    );
   }
 
   return response.json() as Promise<AttachmentRecord>;

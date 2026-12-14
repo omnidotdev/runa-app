@@ -1,6 +1,7 @@
 fragment Task on Task {
   rowId
   number
+  authorId
   columnId
   columnIndex
   column {

@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { taskFormDefaults } from "@/lib/constants/taskFormDefaults";
 import { useCurrentUserRole } from "@/lib/hooks/useCurrentUserRole";
 import { withForm } from "@/lib/hooks/useForm";
-import { Role } from "@/lib/permissions";
+import { isAdminOrOwner } from "@/lib/permissions";
 import { cn } from "@/lib/utils";
 
 const TaskLabelsForm = withForm({
@@ -26,7 +26,8 @@ const TaskLabelsForm = withForm({
     });
 
     const role = useCurrentUserRole(organizationId);
-    const isMember = role === Role.Member;
+    // a new label needs a workspace admin or owner (enforced server-side)
+    const canCreateLabel = role ? isAdminOrOwner(role) : false;
 
     const field = useField({ form, name: "labels" });
 
@@ -51,7 +52,7 @@ const TaskLabelsForm = withForm({
               <div
                 className={cn(
                   "flex h-fit w-full items-center gap-2 divide-x",
-                  isMember && "hidden",
+                  !canCreateLabel && "hidden",
                 )}
               >
                 <ColorSelector
