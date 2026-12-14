@@ -44,7 +44,11 @@ const restorePath = (from: string | undefined) =>
   from?.startsWith("/") && !from.startsWith("//") ? from : undefined;
 
 export const Route = createFileRoute("/_app")({
-  beforeLoad: async ({ params, context: { session, authDegraded } }) => {
+  beforeLoad: async ({
+    params,
+    context: { session, authDegraded },
+    location,
+  }) => {
     const { workspaceSlug, projectSlug } = params as {
       workspaceSlug?: string;
       projectSlug?: string;
@@ -58,6 +62,12 @@ export const Route = createFileRoute("/_app")({
         return { isPublicAccess: true };
       }
 
+      // keep the page asked for (an email link, say) through sign-in
+      if (!session?.user) {
+        throw redirect({ to: "/signin", search: { redirect: location.href } });
+      }
+
+      // A session with no rowId was never provisioned here: clear it
       const { signOutAndRedirect } = await import("@/server/functions/auth");
       await signOutAndRedirect();
     }
