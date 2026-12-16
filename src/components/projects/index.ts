@@ -5,6 +5,7 @@ export { default as ProjectBackgroundPicker } from "./ProjectBackgroundPicker";
 export { default as ProjectCalendarFeed } from "./ProjectCalendarFeed";
 export { default as ProjectColorPicker } from "./ProjectColorPicker";
 export { default as ProjectColumnsForm } from "./ProjectColumnsForm";
+export { default as ProjectConnectedProducts } from "./ProjectConnectedProducts";
 export { default as ProjectDangerZone } from "./ProjectDangerZone";
 export { default as ProjectDataSection } from "./ProjectDataSection";
 export { default as ProjectGeneralForm } from "./ProjectGeneralForm";

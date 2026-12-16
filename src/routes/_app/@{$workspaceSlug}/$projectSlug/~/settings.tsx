@@ -7,6 +7,7 @@ import { NotFound } from "@/components/layout";
 import {
   ProjectCalendarFeed,
   ProjectColumnsForm,
+  ProjectConnectedProducts,
   ProjectDangerZone,
   ProjectDataSection,
   ProjectGeneralForm,
@@ -129,6 +130,8 @@ function ProjectSettingsPage() {
         <ProjectColumnsForm />
 
         <ProjectCalendarFeed />
+
+        <ProjectConnectedProducts />
 
         <ProjectDataSection />
 

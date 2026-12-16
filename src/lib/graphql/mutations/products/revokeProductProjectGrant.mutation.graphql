@@ -1,0 +1,6 @@
+mutation RevokeProductProjectGrant($id: UUID!) {
+  revokeProductProjectGrant(input: { id: $id }) {
+    id
+    revoked
+  }
+}
