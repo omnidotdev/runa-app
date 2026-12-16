@@ -1,4 +1,5 @@
 import { useSessionRefresh } from "@omnidotdev/providers/react";
+import { jsonLdScript } from "@omnidotdev/providers/seo";
 import { AppUpdateNotice } from "@omnidotdev/thornberry/app-update";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
@@ -52,16 +53,13 @@ export const Route = createRootRouteWithContext<{
         // Inject runtime env vars for client-side access
         children: `window.__ENV__=${JSON.stringify(loaderData?.clientEnv ?? {})};`,
       },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: app.name,
-          url: BASE_URL,
-          description: app.description,
-        }),
-      },
+      jsonLdScript({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: app.name,
+        url: BASE_URL,
+        description: app.description,
+      }),
     ],
     meta: [
       {
