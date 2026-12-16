@@ -18,37 +18,47 @@ import {
 
 const { AUTH_SECRET } = process.env;
 
+type OAuthConfig = Parameters<typeof genericOAuth>[0]["config"][number];
+
+/**
+ * Omni (Gatekeeper) sign-in provider. It forces no `prompt`, so a live Omni
+ * session signs the user straight in. Switching accounts uses
+ * `prompt=select_account`, and sign-out ends the Omni session too, so another
+ * account can sign in afterwards
+ */
+export const omniOAuthConfig = (
+  credentials: Parameters<typeof createOmniOAuthConfig>[0],
+): OAuthConfig => ({
+  ...createOmniOAuthConfig(credentials),
+  // Replace the helper's function-valued params, which better-auth 1.7 no
+  // longer accepts
+  authorizationUrlParams: undefined,
+  // better-auth 1.7 tightened the mapped-user return type; the IDP's custom
+  // `email_verified`/`picture` claims arrive untyped, so coerce them
+  mapProfileToUser: (profile) => ({
+    name: profile.name,
+    email: profile.email,
+    emailVerified:
+      typeof profile.email_verified === "boolean"
+        ? profile.email_verified
+        : undefined,
+    image: typeof profile.picture === "string" ? profile.picture : undefined,
+  }),
+});
+
 // Build genericOAuth config array based on available credentials
-const oauthConfigs: Parameters<typeof genericOAuth>[0]["config"] = [];
+const oauthConfigs: OAuthConfig[] = [];
 
 // Omni/Gatekeeper OAuth
 if (AUTH_CLIENT_ID && AUTH_CLIENT_SECRET && AUTH_BASE_URL) {
-  oauthConfigs.push({
-    ...createOmniOAuthConfig({
+  oauthConfigs.push(
+    omniOAuthConfig({
       clientId: AUTH_CLIENT_ID,
       clientSecret: AUTH_CLIENT_SECRET,
       authBaseUrl: AUTH_BASE_URL,
       authInternalUrl: AUTH_INTERNAL_URL ?? AUTH_BASE_URL,
     }),
-    // Force the Gatekeeper login screen on every sign-in instead of silently
-    // reusing an existing IdP session. Sign-out clears Runa's session but the
-    // IdP session can linger, which otherwise re-logs the user straight back
-    // into the same account; prompt=login lets them re-authenticate as a
-    // different account. Also replaces the helper's function-valued params,
-    // which better-auth 1.7 no longer accepts
-    authorizationUrlParams: { prompt: "login" },
-    // better-auth 1.7 tightened the mapped-user return type; the IDP's custom
-    // `email_verified`/`picture` claims arrive untyped, so coerce them
-    mapProfileToUser: (profile) => ({
-      name: profile.name,
-      email: profile.email,
-      emailVerified:
-        typeof profile.email_verified === "boolean"
-          ? profile.email_verified
-          : undefined,
-      image: typeof profile.picture === "string" ? profile.picture : undefined,
-    }),
-  });
+  );
 }
 
 // Build plugins array
