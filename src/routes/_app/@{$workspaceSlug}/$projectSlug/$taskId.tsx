@@ -35,7 +35,7 @@ import {
 import { useTasksQuery, useUpdateTaskMutation } from "@/generated/graphql";
 import useDialogStore, { DialogType } from "@/lib/hooks/store/useDialogStore";
 import useTaskStore from "@/lib/hooks/store/useTaskStore";
-import { useCurrentUserRole } from "@/lib/hooks/useCurrentUserRole";
+import useViewer from "@/lib/hooks/useViewer";
 import useViewportSize, { Breakpoint } from "@/lib/hooks/useViewportSize";
 import loadOgVersion from "@/lib/og/loadOgVersion";
 import ogImageUrl from "@/lib/og/ogImageUrl";
@@ -43,7 +43,11 @@ import projectOptions from "@/lib/options/project.options";
 import projectBySlugOptions from "@/lib/options/projectBySlug.options";
 import taskOptions from "@/lib/options/task.options";
 import taskByNumberOptions from "@/lib/options/taskByNumber.options";
-import { Role } from "@/lib/permissions";
+import {
+  canAssignTask,
+  canDeleteAttachment,
+  canEditTask,
+} from "@/lib/permissions";
 import createMetaTags from "@/lib/util/createMetaTags";
 import getQueryKeyPrefix from "@/lib/util/getQueryKeyPrefix";
 import signInHref from "@/lib/util/signInHref";
@@ -252,6 +256,7 @@ function PublicTaskView() {
                 task={task}
                 projectId={projectId}
                 editable={false}
+                canAssign={false}
                 onPatch={() => {}}
               />
             )}
@@ -264,7 +269,6 @@ function PublicTaskView() {
 
 function AuthenticatedTaskPage() {
   const { projectId, organizationId, taskId } = Route.useLoaderData();
-  const { session } = Route.useRouteContext();
   const { workspaceSlug, projectSlug } = Route.useParams();
 
   // keep the shared task store pointed at the resolved rowId so dialogs opened
@@ -277,16 +281,16 @@ function AuthenticatedTaskPage() {
   const matches = useViewportSize({ breakpoint: Breakpoint.Large });
   const [isTaskSidebarOpen, setIsTaskSidebarOpen] = useState(false);
 
-  // Get role from IDP organization claims
-  const role = useCurrentUserRole(organizationId);
-  const isMember = role === Role.Member;
-
   const { data: task } = useSuspenseQuery({
     ...taskOptions({ rowId: taskId }),
     select: (data) => data?.task,
   });
 
-  const isAuthor = task?.author?.rowId === session?.user?.rowId;
+  // UX only, the API refuses the same writes: a task is edited by its author
+  // or a workspace admin, and assigned by any workspace member
+  const viewer = useViewer();
+  const canEdit = canEditTask(viewer, task?.authorId);
+  const canAssign = canAssignTask(viewer);
 
   const { data: project } = useSuspenseQuery({
     ...projectOptions({ rowId: projectId }),
@@ -328,6 +332,7 @@ function AuthenticatedTaskPage() {
         taskQueryKey,
         getQueryKeyPrefix(useTasksQuery),
       ],
+      errorMessage: "Couldn't update the task. Please try again.",
     },
   });
 
@@ -346,8 +351,6 @@ function AuthenticatedTaskPage() {
       setIsTaskSidebarOpen(false);
     }
   }, [matches, isTaskSidebarOpen]);
-
-  const canEdit = isAuthor || !isMember;
 
   const copyLink = async () => {
     try {
@@ -398,6 +401,7 @@ function AuthenticatedTaskPage() {
                     task={task}
                     projectId={projectId}
                     editable={canEdit}
+                    canAssign={canAssign}
                     onPatch={(patch) => updateTask({ rowId: taskId, patch })}
                   />
                 )}
@@ -502,7 +506,13 @@ function AuthenticatedTaskPage() {
           <AttachmentsSection
             taskId={taskId}
             organizationId={organizationId}
-            editable={canEdit}
+            canUpload={canEdit}
+            canDelete={(uploaderId) =>
+              canDeleteAttachment(viewer, {
+                uploaderId,
+                taskAuthorId: task?.authorId,
+              })
+            }
           />
           <Comments />
           <TaskActivity />
@@ -515,6 +525,7 @@ function AuthenticatedTaskPage() {
                 task={task}
                 projectId={projectId}
                 editable={canEdit}
+                canAssign={canAssign}
                 onPatch={(patch) => updateTask({ rowId: taskId, patch })}
               />
             )}

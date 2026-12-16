@@ -23,7 +23,9 @@ import { taskFormDefaults } from "@/lib/constants/taskFormDefaults";
 import useDialogStore, { DialogType } from "@/lib/hooks/store/useDialogStore";
 import useTaskStore from "@/lib/hooks/store/useTaskStore";
 import useForm from "@/lib/hooks/useForm";
+import useViewer from "@/lib/hooks/useViewer";
 import taskOptions from "@/lib/options/task.options";
+import { canEditTask } from "@/lib/permissions";
 import {
   allDayDueDate,
   dueDayKey,
@@ -63,10 +65,16 @@ const UpdateDueDateDialog = () => {
     ...taskOptions({ rowId: taskId! }),
     enabled: !!taskId,
     select: (data) => ({
+      authorId: data?.task?.authorId,
       dueDate: data?.task?.dueDate,
       dueHasTime: data?.task?.dueHasTime,
     }),
   });
+
+  // only the author or a workspace admin may change the due date (UX only, the
+  // API refuses the rest), so the hotkey stays inert until the task says so
+  const canEdit = canEditTask(useViewer(), currentDue?.authorId);
+
   // the form edits the due day; a timed task keeps its time-of-day on save
   // unless the typed phrase set one (`HH:mm`) or named only a day (`""`, which
   // makes it all-day). `null` means no phrase override: keep the current time
@@ -96,6 +104,7 @@ const UpdateDueDateDialog = () => {
     },
     meta: {
       invalidates: [taskQueryKey, getQueryKeyPrefix(useTasksQuery)],
+      errorMessage: "Couldn't update the due date. Please try again.",
     },
   });
 
@@ -128,10 +137,12 @@ const UpdateDueDateDialog = () => {
     },
   });
 
-  useHotkeys(Hotkeys.UpdateDueDate, () => setIsOpen(!isOpen), [
-    isOpen,
-    setIsOpen,
-  ]);
+  useHotkeys(
+    Hotkeys.UpdateDueDate,
+    () => setIsOpen(!isOpen),
+    { enabled: canEdit },
+    [isOpen, setIsOpen],
+  );
 
   // Re-sync the form to the current task whenever the dialog opens or the target
   // task changes. The hotkey toggles `isOpen` directly, so `onOpenChange` never
@@ -147,7 +158,7 @@ const UpdateDueDateDialog = () => {
     }
   }, [isOpen, taskId, defaultDueDay]);
 
-  if (!taskId) return null;
+  if (!taskId || !canEdit) return null;
 
   return (
     <DialogRoot

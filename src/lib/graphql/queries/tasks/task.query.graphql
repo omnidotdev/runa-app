@@ -3,6 +3,7 @@ query Task($rowId: UUID!) {
     rowId
     number
     projectId
+    authorId
     columnId
     columnIndex
     content

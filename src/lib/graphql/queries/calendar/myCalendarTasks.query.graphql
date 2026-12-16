@@ -9,6 +9,7 @@ query MyCalendarTasks($organizationId: String!, $userId: UUID!) {
     nodes {
       rowId
       number
+      authorId
       content
       dueDate
       dueHasTime

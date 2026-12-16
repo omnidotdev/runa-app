@@ -18,9 +18,22 @@ import type { PropsWithChildren } from "react";
 
 type Props = {
   taskRowId: string;
+  /** Whether the viewer may edit the task (its author, or a workspace admin or owner) */
+  canEdit: boolean;
+  /** Whether the viewer may change the assignees (any workspace member) */
+  canAssign: boolean;
 };
 
-const TaskContextMenu = ({ taskRowId, children }: PropsWithChildren<Props>) => {
+/**
+ * Right-click menu for a task card. Lists only the actions the viewer may take;
+ * the API refuses the rest regardless.
+ */
+const TaskContextMenu = ({
+  taskRowId,
+  canEdit,
+  canAssign,
+  children,
+}: PropsWithChildren<Props>) => {
   const navigate = useNavigate();
   const { workspaceSlug, projectSlug } = useParams({
     from: "/_app/@{$workspaceSlug}/$projectSlug/",
@@ -87,32 +100,38 @@ const TaskContextMenu = ({ taskRowId, children }: PropsWithChildren<Props>) => {
               View Task Details
             </MenuItem>
 
-            <MenuItem value="assignees" onSelect={handleOpenAssigneesDialog}>
-              Update Assignees
-              <Shortcut>{Hotkeys.UpdateAssignees}</Shortcut>
-            </MenuItem>
+            {canAssign && (
+              <MenuItem value="assignees" onSelect={handleOpenAssigneesDialog}>
+                Update Assignees
+                <Shortcut>{Hotkeys.UpdateAssignees}</Shortcut>
+              </MenuItem>
+            )}
 
-            <MenuItem value="date" onSelect={handleOpenDueDateDialog}>
-              Update Date
-              <Shortcut>{Hotkeys.UpdateDueDate}</Shortcut>
-            </MenuItem>
+            {canEdit && (
+              <>
+                <MenuItem value="date" onSelect={handleOpenDueDateDialog}>
+                  Update Date
+                  <Shortcut>{Hotkeys.UpdateDueDate}</Shortcut>
+                </MenuItem>
 
-            <MenuItem value="labels" onSelect={handleOpenTaskLabelsDialog}>
-              Update Labels
-              <Shortcut>{Hotkeys.UpdateTaskLabels}</Shortcut>
-            </MenuItem>
+                <MenuItem value="labels" onSelect={handleOpenTaskLabelsDialog}>
+                  Update Labels
+                  <Shortcut>{Hotkeys.UpdateTaskLabels}</Shortcut>
+                </MenuItem>
 
-            <MenuItem value="move" onSelect={handleOpenMoveTaskDialog}>
-              Move to Project
-            </MenuItem>
+                <MenuItem value="move" onSelect={handleOpenMoveTaskDialog}>
+                  Move to Project
+                </MenuItem>
 
-            <MenuItem
-              value="delete"
-              variant="destructive"
-              onSelect={handleOpenDeleteTaskDialog}
-            >
-              <Trash2Icon /> <span>Delete</span>
-            </MenuItem>
+                <MenuItem
+                  value="delete"
+                  variant="destructive"
+                  onSelect={handleOpenDeleteTaskDialog}
+                >
+                  <Trash2Icon /> <span>Delete</span>
+                </MenuItem>
+              </>
+            )}
           </MenuContent>
         </MenuPositioner>
       </Portal>

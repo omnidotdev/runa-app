@@ -28,8 +28,10 @@ import { taskFormDefaults } from "@/lib/constants/taskFormDefaults";
 import useDialogStore, { DialogType } from "@/lib/hooks/store/useDialogStore";
 import useTaskStore from "@/lib/hooks/store/useTaskStore";
 import useForm from "@/lib/hooks/useForm";
+import useViewer from "@/lib/hooks/useViewer";
 import labelsOptions from "@/lib/options/labels.options";
 import taskOptions from "@/lib/options/task.options";
+import { canEditTask } from "@/lib/permissions";
 import getQueryKeyPrefix from "@/lib/util/getQueryKeyPrefix";
 import { parseTaskParam } from "@/lib/util/taskUrl";
 import TaskLabelsForm from "./TaskLabelsForm";
@@ -57,16 +59,22 @@ const UpdateTaskLabelsDialog = () => {
     type: DialogType.UpdateTaskLabels,
   });
 
-  useHotkeys(Hotkeys.UpdateTaskLabels, () => setIsOpen(!isOpen), [
-    isOpen,
-    setIsOpen,
-  ]);
-
   const { data: task } = useQuery({
     ...taskOptions({ rowId: taskId! }),
     enabled: !!taskId,
     select: (data) => data?.task,
   });
+
+  // only the author or a workspace admin may relabel a task (UX only, the API
+  // refuses the rest), so the hotkey stays inert until the task says so
+  const canEdit = canEditTask(useViewer(), task?.authorId);
+
+  useHotkeys(
+    Hotkeys.UpdateTaskLabels,
+    () => setIsOpen(!isOpen),
+    { enabled: canEdit },
+    [isOpen, setIsOpen],
+  );
 
   const projectId = task?.projectId;
 
@@ -259,7 +267,7 @@ const UpdateTaskLabelsDialog = () => {
     }
   }, [isOpen, taskId, task, labels]);
 
-  if (!taskId) return null;
+  if (!taskId || !canEdit) return null;
 
   return (
     <DialogRoot

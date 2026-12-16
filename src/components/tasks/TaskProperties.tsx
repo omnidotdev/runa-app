@@ -23,12 +23,21 @@ type Task = NonNullable<TaskQuery["task"]>;
 interface Props {
   task: Task;
   projectId: string;
+  /** Whether the viewer may edit the task (its author, or a workspace admin or owner) */
   editable: boolean;
+  /** Whether the viewer may change the assignees (any workspace member) */
+  canAssign: boolean;
   /** Apply a direct patch (status/priority). No-op in the read-only view. */
   onPatch: (patch: TaskPatch) => void;
 }
 
-const TaskProperties = ({ task, projectId, editable, onPatch }: Props) => (
+const TaskProperties = ({
+  task,
+  projectId,
+  editable,
+  canAssign,
+  onPatch,
+}: Props) => (
   <div className="flex w-full flex-col gap-1">
     <PropertyRow label="Status">
       {editable ? (
@@ -86,7 +95,7 @@ const TaskProperties = ({ task, projectId, editable, onPatch }: Props) => (
       <AssigneesPopover
         taskId={task.rowId}
         assignees={task.assignees?.nodes ?? []}
-        editable={editable}
+        editable={canAssign}
       />
     </PropertyRow>
 

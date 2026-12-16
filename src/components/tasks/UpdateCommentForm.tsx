@@ -1,6 +1,6 @@
 import { useForm } from "@tanstack/react-form";
 import { useQueryClient } from "@tanstack/react-query";
-import { useLoaderData, useRouteContext } from "@tanstack/react-router";
+import { useLoaderData } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 
 import { RichTextEditor } from "@/components/core";
@@ -13,7 +13,6 @@ import type { EditorApi } from "@/components/core";
 
 interface Props {
   post: {
-    authorId: string;
     description: string;
     rowId: string;
   };
@@ -21,14 +20,14 @@ interface Props {
   onSetActive: (rowId: string | null) => void;
 }
 
+/**
+ * Inline editor for a comment. Render it only for a viewer who may edit the
+ * comment (its author or a workspace admin); the API refuses anyone else.
+ */
 const UpdateCommentForm = ({ post, isActive, onSetActive }: Props) => {
   const editorApi = useRef<EditorApi | null>(null);
 
   const { taskId } = useLoaderData({
-    from: "/_app/@{$workspaceSlug}/$projectSlug/$taskId",
-  });
-
-  const { session } = useRouteContext({
     from: "/_app/@{$workspaceSlug}/$projectSlug/$taskId",
   });
 
@@ -38,6 +37,8 @@ const UpdateCommentForm = ({ post, isActive, onSetActive }: Props) => {
   const { mutateAsync: updateComment } = useUpdatePostMutation({
     meta: {
       invalidates: [taskQueryKey],
+      // the settled refetch restores a refused edit
+      errorMessage: "Couldn't update the comment. Please try again.",
     },
     onMutate: (variables) => {
       queryClient.setQueryData(
@@ -74,16 +75,18 @@ const UpdateCommentForm = ({ post, isActive, onSetActive }: Props) => {
       comment: post.description,
     },
     onSubmit: async ({ value }) => {
-      if (post.authorId !== session?.user?.rowId) return;
-
-      await updateComment({
-        input: {
-          rowId: post.rowId!,
-          patch: {
-            description: value.comment,
+      try {
+        await updateComment({
+          input: {
+            rowId: post.rowId!,
+            patch: {
+              description: value.comment,
+            },
           },
-        },
-      });
+        });
+      } catch {
+        // already toasted
+      }
     },
   });
 

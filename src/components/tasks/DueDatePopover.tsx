@@ -97,6 +97,7 @@ const DueDateEditor = ({
     },
     meta: {
       invalidates: [taskQueryKey, getQueryKeyPrefix(useTasksQuery)],
+      errorMessage: "Couldn't update the due date. Please try again.",
     },
   });
 

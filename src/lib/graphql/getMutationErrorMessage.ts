@@ -29,3 +29,15 @@ export const getMutationErrorMessage = (
 
   return fallback;
 };
+
+/**
+ * Resolve the toast for a failed mutation that declares a generic
+ * `errorMessage` in its meta, or null when the mutation reports its own errors.
+ * A refusal from the API reads as the same generic message, so no server
+ * detail reaches the user.
+ */
+export const getMutationErrorToast = (
+  error: unknown,
+  meta: { errorMessage?: string } | undefined,
+): string | null =>
+  meta?.errorMessage ? getMutationErrorMessage(error, meta.errorMessage) : null;

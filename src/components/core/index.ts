@@ -1,3 +1,4 @@
+export { default as ActionHint } from "./ActionHint";
 export { default as AppSidebar } from "./AppSidebar";
 export { default as Assignees } from "./Assignees";
 export { default as ColorSelector } from "./ColorSelector";
