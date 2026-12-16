@@ -1,0 +1,9 @@
+query ProjectProductGrants($projectId: UUID!) {
+  projectProductGrants(projectId: $projectId) {
+    id
+    product
+    productName
+    columnTitle
+    createdAt
+  }
+}

@@ -448,6 +448,28 @@ export const mockUpdatePostMutation = (resolver: GraphQLResponseResolver<Types.U
  * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
  * @see https://mswjs.io/docs/basics/response-resolver
  * @example
+ * mockRevokeProductProjectGrantMutation(
+ *   ({ query, variables }) => {
+ *     const { id } = variables;
+ *     return HttpResponse.json({
+ *       data: { revokeProductProjectGrant }
+ *     })
+ *   },
+ *   requestOptions
+ * )
+ */
+export const mockRevokeProductProjectGrantMutation = (resolver: GraphQLResponseResolver<Types.RevokeProductProjectGrantMutation, Types.RevokeProductProjectGrantMutationVariables>, options?: RequestHandlerOptions) =>
+  graphql.mutation<Types.RevokeProductProjectGrantMutation, Types.RevokeProductProjectGrantMutationVariables>(
+    'RevokeProductProjectGrant',
+    resolver,
+    options
+  )
+
+/**
+ * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
+ * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
+ * @see https://mswjs.io/docs/basics/response-resolver
+ * @example
  * mockCreateProjectColumnMutation(
  *   ({ query, variables }) => {
  *     const { input } = variables;
@@ -1231,6 +1253,28 @@ export const mockLinkPreviewQuery = (resolver: GraphQLResponseResolver<Types.Lin
 export const mockNotificationPreferenceQuery = (resolver: GraphQLResponseResolver<Types.NotificationPreferenceQuery, Types.NotificationPreferenceQueryVariables>, options?: RequestHandlerOptions) =>
   graphql.query<Types.NotificationPreferenceQuery, Types.NotificationPreferenceQueryVariables>(
     'NotificationPreference',
+    resolver,
+    options
+  )
+
+/**
+ * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
+ * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
+ * @see https://mswjs.io/docs/basics/response-resolver
+ * @example
+ * mockProjectProductGrantsQuery(
+ *   ({ query, variables }) => {
+ *     const { projectId } = variables;
+ *     return HttpResponse.json({
+ *       data: { projectProductGrants }
+ *     })
+ *   },
+ *   requestOptions
+ * )
+ */
+export const mockProjectProductGrantsQuery = (resolver: GraphQLResponseResolver<Types.ProjectProductGrantsQuery, Types.ProjectProductGrantsQueryVariables>, options?: RequestHandlerOptions) =>
+  graphql.query<Types.ProjectProductGrantsQuery, Types.ProjectProductGrantsQueryVariables>(
+    'ProjectProductGrants',
     resolver,
     options
   )
