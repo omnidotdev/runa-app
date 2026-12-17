@@ -1,5 +1,21 @@
 # @omnidotdev/runa-app
 
+## 0.3.0
+
+### Minor Changes
+
+- [#182](https://github.com/omnidotdev/runa-app/pull/182) [`b328cf5`](https://github.com/omnidotdev/runa-app/commit/b328cf5ec39511681690d52f829adad892518308) Thanks [@coopbri](https://github.com/coopbri)! - Project settings list the Omni products connected to a project, starting with Halcyon (coming soon), and let an admin disconnect one after confirming.
+
+### Patch Changes
+
+- [#181](https://github.com/omnidotdev/runa-app/pull/181) [`270ad08`](https://github.com/omnidotdev/runa-app/commit/270ad08afd69268cca9eb03df776843f09dec62e) Thanks [@coopbri](https://github.com/coopbri)! - The app now serves its own robots.txt and sitemap.xml, so search engines find its public pages at their current address. The structured data in each page's head is now escaped safely.
+
+- [#178](https://github.com/omnidotdev/runa-app/pull/178) [`5a67776`](https://github.com/omnidotdev/runa-app/commit/5a67776924e17518a0f4a6fe45824fef0810424c) Thanks [@coopbri](https://github.com/coopbri)! - Opening a Runa workspace link while signed out (workspace settings or the workspaces list, say) now goes straight to sign-in and returns to that page afterwards, instead of landing on the home page.
+
+- [#183](https://github.com/omnidotdev/runa-app/pull/183) [`2eeec13`](https://github.com/omnidotdev/runa-app/commit/2eeec139dfdc2f3e23b5eb782d632f34211951fe) Thanks [@coopbri](https://github.com/coopbri)! - Signing in now uses your existing Omni session instead of asking for your password again. Use "Switch account" or sign out to sign in as someone else.
+
+- [#184](https://github.com/omnidotdev/runa-app/pull/184) [`ee6556b`](https://github.com/omnidotdev/runa-app/commit/ee6556b30807f135e62c70a0ab9f9185d495b481) Thanks [@coopbri](https://github.com/coopbri)! - Stay signed in when you sign in to another Omni app.
+
 ## 0.2.1
 
 ### Patch Changes
