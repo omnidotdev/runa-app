@@ -33,6 +33,7 @@ import {
   MenuTrigger,
 } from "@/components/ui/menu";
 import { useTasksQuery, useUpdateTaskMutation } from "@/generated/graphql";
+import { getMutationErrorMessage } from "@/lib/graphql/getMutationErrorMessage";
 import useDialogStore, { DialogType } from "@/lib/hooks/store/useDialogStore";
 import useTaskStore from "@/lib/hooks/store/useTaskStore";
 import { useCurrentUserRole } from "@/lib/hooks/useCurrentUserRole";
@@ -316,11 +317,18 @@ function AuthenticatedTaskPage() {
       // return context with the previous value
       return { previousTask };
     },
-    onError: (_err, _variables, context) => {
+    onError: (error, _variables, context) => {
       // rollback on error
       if (context?.previousTask) {
         queryClient.setQueryData(taskQueryKey, context.previousTask);
       }
+
+      toast.error(
+        getMutationErrorMessage(
+          error,
+          "Could not update task. Please try again.",
+        ),
+      );
     },
     meta: {
       invalidates: [
