@@ -7,12 +7,12 @@ import { getMutationErrorMessage } from "@/lib/graphql/getMutationErrorMessage";
 const FALLBACK = "Failed to create task. Please try again.";
 
 /** Build a ClientError whose response carries the given error extension codes. */
-const clientError = (codes: (string | undefined)[]) =>
+const clientError = (codes: (string | undefined)[], message = "rejected") =>
   new ClientError(
     {
       status: 200,
       errors: codes.map((code) => ({
-        message: "rejected",
+        message,
         extensions: code ? { code } : {},
       })),
       // biome-ignore lint/suspicious/noExplicitAny: minimal response for the test
@@ -38,6 +38,24 @@ describe("getMutationErrorMessage", () => {
       FALLBACK,
     );
     expect(message).toContain("inappropriate language");
+  });
+
+  it("returns the server message for a CONTENT_REFUSED error", () => {
+    const refused =
+      "This doesn't meet our content guidelines. Edit it and try again.";
+
+    expect(
+      getMutationErrorMessage(
+        clientError(["CONTENT_REFUSED"], refused),
+        FALLBACK,
+      ),
+    ).toBe(refused);
+  });
+
+  it("returns the moderation copy for a CONTENT_REFUSED error with no message", () => {
+    expect(
+      getMutationErrorMessage(clientError(["CONTENT_REFUSED"], ""), FALLBACK),
+    ).toContain("inappropriate language");
   });
 
   it("returns the fallback for a different error code", () => {

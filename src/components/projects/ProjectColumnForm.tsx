@@ -38,6 +38,7 @@ import {
   useUpdateUserPreferenceMutation,
   useUserPreferencesQuery,
 } from "@/generated/graphql";
+import { getMutationErrorMessage } from "@/lib/graphql/getMutationErrorMessage";
 import { useCurrentUserRole } from "@/lib/hooks/useCurrentUserRole";
 import useForm from "@/lib/hooks/useForm";
 import userPreferencesOptions from "@/lib/options/userPreferences.options";
@@ -112,6 +113,14 @@ const ColumnForm = ({
           getQueryKeyPrefix(useProjectQuery),
         ],
       },
+      onError: (error) => {
+        toast.error(
+          getMutationErrorMessage(
+            error,
+            "Could not update column. Please try again.",
+          ),
+        );
+      },
     }),
     { mutate: updateUserPreferences } = useUpdateUserPreferenceMutation({
       meta: {
@@ -146,7 +155,13 @@ const ColumnForm = ({
         message: "You've reached your plan's column limit for this project.",
         onUpgrade: () => navigate({ to: "/pricing" }),
       });
-      if (!handled) toast.error("Could not create column. Please try again.");
+      if (!handled)
+        toast.error(
+          getMutationErrorMessage(
+            error,
+            "Could not create column. Please try again.",
+          ),
+        );
     },
     onSuccess: (data) => {
       const newColumn = data?.createColumn?.column;

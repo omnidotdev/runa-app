@@ -7,11 +7,13 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useLoaderData, useRouteContext } from "@tanstack/react-router";
 import { SendIcon } from "lucide-react";
 import { useRef, useState } from "react";
+import { toast } from "sonner";
 
 import { RichTextEditor } from "@/components/core";
 import Shortcut from "@/components/core/Shortcut";
 import { Button } from "@/components/ui/button";
 import { useCreatePostMutation } from "@/generated/graphql";
+import { getMutationErrorMessage } from "@/lib/graphql/getMutationErrorMessage";
 import useForm from "@/lib/hooks/useForm";
 import taskOptions from "@/lib/options/task.options";
 import { submitOnModEnter } from "@/lib/util/submitOnEnter";
@@ -104,6 +106,15 @@ const CreateComment = ({
           },
         };
       });
+    },
+    // The refetch on settle drops the optimistic row; say why it went away
+    onError: (error) => {
+      toast.error(
+        getMutationErrorMessage(
+          error,
+          "Could not add comment. Please try again.",
+        ),
+      );
     },
   });
 
