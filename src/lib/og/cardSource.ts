@@ -53,7 +53,8 @@ const OG_TASK_QUERY = `
  */
 const resolveOrganizationId = async (slug: string): Promise<string | null> => {
   try {
-    const org = await gatekeeperOrg.fetchOrganizationBySlug(slug);
+    // handles are stored lowercase
+    const org = await gatekeeperOrg.fetchOrganizationBySlug(slug.toLowerCase());
     return org?.id ?? null;
   } catch {
     return null;

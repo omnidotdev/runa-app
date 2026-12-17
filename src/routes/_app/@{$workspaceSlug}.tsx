@@ -1,3 +1,4 @@
+import { createLowercaseRedirect } from "@omnidotdev/providers/seo";
 import {
   Outlet,
   createFileRoute,
@@ -14,6 +15,12 @@ import {
 } from "@/server/functions/organizations";
 
 /**
+ * Handles are stored lowercase, so `/@Acme/web` moves to `/@acme/web` for
+ * good. Project slugs and task keys keep their case
+ */
+const toLowercase = createLowercaseRedirect({ redirect });
+
+/**
  * Workspace-scoped layout. Owns the `$workspaceSlug` URL segment so its
  * route match identity varies per workspace. The parent `_app.tsx` cannot
  * resolve `organizationId` itself: its match has no parameter of its own
@@ -28,6 +35,8 @@ export const Route = createFileRoute("/_app/@{$workspaceSlug}")({
     location,
     context: { session, isPublicAccess, authDegraded },
   }) => {
+    toLowercase({ location });
+
     if (isPublicAccess) {
       const fetchedOrg = await fetchOrganizationBySlug({
         data: { slug: workspaceSlug },

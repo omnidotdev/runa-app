@@ -10,7 +10,11 @@ import { authMiddleware } from "@/server/middleware";
 // Only the read paths below remain, used to resolve a workspace by slug.
 
 const getOrganizationBySlugSchema = z.object({
-  slug: z.string().min(1),
+  // handles are stored lowercase
+  slug: z
+    .string()
+    .min(1)
+    .transform((slug) => slug.toLowerCase()),
 });
 
 /**
