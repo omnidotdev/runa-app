@@ -139,8 +139,8 @@ function HomePage() {
 
             <p className="text-base-600 dark:text-base-400 mx-auto mb-10 max-w-2xl text-base">
               Beautiful Kanban boards, seamless collaboration, and powerful
-              workflows. Everything your team needs to ship faster, completely
-              free and open source.
+              workflows. Everything your team needs to ship faster, free to
+              start and open source.
             </p>
 
             {/* CTAs */}
@@ -461,7 +461,7 @@ function HomePage() {
             </div>
 
             <p className="text-base-500 mt-6 text-sm">
-              No credit card required. Free and open source.
+              No credit card required. Free to start and open source.
             </p>
           </div>
         </div>
