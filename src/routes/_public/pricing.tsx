@@ -108,6 +108,7 @@ function PricingPage() {
 
             <TabsTrigger value="year" className="relative rounded-lg">
               Yearly{" "}
+              {/* catalog-snapshot: runa monthlyPrice yearlyPrice (omni-api planConfigs.ts) */}
               <Badge className="absolute -top-4 -right-4 rotate-12 px-1">
                 save 17%
               </Badge>

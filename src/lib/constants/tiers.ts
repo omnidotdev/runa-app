@@ -5,6 +5,7 @@ import type { Price } from "@/lib/providers/billing";
  * FALLBACK ONLY -- source of truth is Omni API plan_feature
  */
 export const FREE_PRICE: Price = {
+  // catalog-snapshot: runa name description features (omni-api planConfigs.ts)
   id: "free",
   active: true,
   currency: "usd",

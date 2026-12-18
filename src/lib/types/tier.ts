@@ -69,6 +69,7 @@ interface TierLimits {
 }
 
 const TIER_LIMITS: Record<Tier.Free | Tier.Pro | Tier.Team, TierLimits> = {
+  // catalog-snapshot: runa max_projects max_tasks max_columns max_labels max_assignees max_members max_admins max_attachment_bytes max_storage_bytes (omni-api planConfigs.ts)
   [Tier.Free]: {
     maxProjects: 5,
     maxTasks: 1500,
