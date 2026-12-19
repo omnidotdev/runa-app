@@ -1,5 +1,15 @@
 # @omnidotdev/runa-app
 
+## 0.3.1
+
+### Patch Changes
+
+- [#189](https://github.com/omnidotdev/runa-app/pull/189) [`f71828d`](https://github.com/omnidotdev/runa-app/commit/f71828d667f39cbf0f8b9dcc6d75462f9f9ad0d0) Thanks [@coopbri](https://github.com/coopbri)! - The landing page now says Runa is free to start, since Pro and Team are paid plans.
+
+- [#187](https://github.com/omnidotdev/runa-app/pull/187) [`017bbd9`](https://github.com/omnidotdev/runa-app/commit/017bbd968365385a96022e9b06e43d5251a08616) Thanks [@coopbri](https://github.com/coopbri)! - A workspace address typed with capital letters, like /@Acme, now opens the workspace at its lowercase address.
+
+- [#185](https://github.com/omnidotdev/runa-app/pull/185) [`98f99c1`](https://github.com/omnidotdev/runa-app/commit/98f99c1bde59745f088c722d4c0d09cf5ee2f175) Thanks [@coopbri](https://github.com/coopbri)! - When text is not allowed, saving a project, column, task, or comment now says so instead of showing a generic error or nothing.
+
 ## 0.3.0
 
 ### Minor Changes
