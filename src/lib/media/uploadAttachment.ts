@@ -7,6 +7,7 @@
 
 import { API_BASE_URL } from "@/lib/config/env.config";
 import { fetchSession } from "@/server/functions/auth";
+import { uploadError } from "./uploadError";
 
 /** Server-returned attachment record (mirrors the `attachment` table) */
 export interface AttachmentRecord {
@@ -59,10 +60,7 @@ export const uploadAttachment = async (
   });
 
   if (!response.ok) {
-    const body = (await response.json().catch(() => null)) as {
-      error?: string;
-    } | null;
-    throw new Error(body?.error ?? `Upload failed (${response.status})`);
+    throw await uploadError(response, "Upload failed");
   }
 
   return response.json() as Promise<AttachmentRecord>;
@@ -76,9 +74,6 @@ export const deleteAttachment = async (id: string): Promise<void> => {
   });
 
   if (!response.ok) {
-    const body = (await response.json().catch(() => null)) as {
-      error?: string;
-    } | null;
-    throw new Error(body?.error ?? `Delete failed (${response.status})`);
+    throw await uploadError(response, "Delete failed");
   }
 };

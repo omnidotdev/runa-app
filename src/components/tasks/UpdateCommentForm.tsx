@@ -2,12 +2,11 @@ import { useForm } from "@tanstack/react-form";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLoaderData, useRouteContext } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { toast } from "sonner";
 
 import { RichTextEditor } from "@/components/core";
 import { Button } from "@/components/ui/button";
 import { useUpdatePostMutation } from "@/generated/graphql";
-import { getMutationErrorMessage } from "@/lib/graphql/getMutationErrorMessage";
+import { toastMutationError } from "@/lib/contentCheck/contentCheckToast";
 import taskOptions from "@/lib/options/task.options";
 import { cn } from "@/lib/utils";
 
@@ -67,12 +66,7 @@ const UpdateCommentForm = ({ post, isActive, onSetActive }: Props) => {
     },
     // The refetch on settle restores the saved comment; say why
     onError: (error) => {
-      toast.error(
-        getMutationErrorMessage(
-          error,
-          "Could not update comment. Please try again.",
-        ),
-      );
+      toastMutationError(error, "Could not update comment. Please try again.");
     },
     onSettled: () => {
       onSetActive(null);

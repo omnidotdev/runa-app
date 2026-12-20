@@ -38,7 +38,7 @@ import {
   useUpdateUserPreferenceMutation,
   useUserPreferencesQuery,
 } from "@/generated/graphql";
-import { getMutationErrorMessage } from "@/lib/graphql/getMutationErrorMessage";
+import { toastMutationError } from "@/lib/contentCheck/contentCheckToast";
 import { useCurrentUserRole } from "@/lib/hooks/useCurrentUserRole";
 import useForm from "@/lib/hooks/useForm";
 import userPreferencesOptions from "@/lib/options/userPreferences.options";
@@ -114,12 +114,7 @@ const ColumnForm = ({
         ],
       },
       onError: (error) => {
-        toast.error(
-          getMutationErrorMessage(
-            error,
-            "Could not update column. Please try again.",
-          ),
-        );
+        toastMutationError(error, "Could not update column. Please try again.");
       },
     }),
     { mutate: updateUserPreferences } = useUpdateUserPreferenceMutation({
@@ -156,12 +151,7 @@ const ColumnForm = ({
         onUpgrade: () => navigate({ to: "/pricing" }),
       });
       if (!handled)
-        toast.error(
-          getMutationErrorMessage(
-            error,
-            "Could not create column. Please try again.",
-          ),
-        );
+        toastMutationError(error, "Could not create column. Please try again.");
     },
     onSuccess: (data) => {
       const newColumn = data?.createColumn?.column;

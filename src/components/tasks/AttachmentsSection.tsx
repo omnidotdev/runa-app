@@ -1,3 +1,4 @@
+import { contentCheckCodeOf } from "@omnidotdev/providers/content-check";
 import { CardContent, CardHeader, CardRoot } from "@omnidotdev/thornberry/card";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
@@ -7,6 +8,7 @@ import { toast } from "sonner";
 
 import { Image } from "@/components/core/Image";
 import { useTaskActivityQuery } from "@/generated/graphql";
+import { showContentCheckToast } from "@/lib/contentCheck/contentCheckToast";
 import useTier from "@/lib/hooks/useTier";
 import { formatFileSize, validateFile } from "@/lib/media/mediaConfig";
 import {
@@ -84,11 +86,14 @@ const AttachmentsSection = ({
         try {
           await uploadAttachment(file, taskId);
         } catch (error) {
-          toast.error(
-            error instanceof Error
-              ? error.message
-              : `Failed to upload ${file.name}`,
-          );
+          const contentCheck = contentCheckCodeOf(error);
+          if (contentCheck) showContentCheckToast(contentCheck, "image");
+          else
+            toast.error(
+              error instanceof Error
+                ? error.message
+                : `Failed to upload ${file.name}`,
+            );
         }
       }
       await invalidate();

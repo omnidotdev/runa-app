@@ -22,7 +22,7 @@ import {
   useProjectsSidebarQuery,
 } from "@/generated/graphql";
 import { Hotkeys } from "@/lib/constants/hotkeys";
-import { getMutationErrorMessage } from "@/lib/graphql/getMutationErrorMessage";
+import { mutationErrorToast } from "@/lib/contentCheck/contentCheckToast";
 import useDialogStore, { DialogType } from "@/lib/hooks/store/useDialogStore";
 import useProjectStore from "@/lib/hooks/store/useProjectStore";
 import { useCurrentUserRole } from "@/lib/hooks/useCurrentUserRole";
@@ -176,7 +176,7 @@ const CreateProjectDialog = () => {
           loading: "Creating Project...",
           success: "Project created successfully!",
           error: (error) =>
-            getMutationErrorMessage(
+            mutationErrorToast(
               error,
               "Something went wrong! Please try again.",
             ),

@@ -7,6 +7,7 @@
 
 import { API_BASE_URL } from "@/lib/config/env.config";
 import { fetchSession } from "@/server/functions/auth";
+import { uploadError } from "./uploadError";
 
 const authHeaders = async (): Promise<Record<string, string>> => {
   const { session } = await fetchSession();
@@ -36,10 +37,7 @@ export const uploadProjectImage = async (
   });
 
   if (!response.ok) {
-    const body = (await response.json().catch(() => null)) as {
-      error?: string;
-    } | null;
-    throw new Error(body?.error ?? `Upload failed (${response.status})`);
+    throw await uploadError(response, "Upload failed");
   }
 
   return response.json() as Promise<{ url: string; lqip?: string | null }>;

@@ -1,34 +1,47 @@
+import {
+  CONTENT_REFUSED,
+  contentCheckCodeOf,
+  contentCheckMessage,
+} from "@omnidotdev/providers/content-check";
 import { ClientError } from "graphql-request";
 
-/**
- * Message shown when a mutation is rejected by content moderation with the
- * `CONTENT_MODERATED` code, which runa-api sends today. Kept client-side so the
- * copy is consistent across every create/update surface
- */
-const CONTENT_MODERATED_MESSAGE =
-  "Your text was flagged as inappropriate language. Please edit it and try again.";
+import type { ContentCheckCode } from "@omnidotdev/providers/content-check";
+
+/** A refusal code runa-api sent before the shared content check codes */
+const LEGACY_REFUSED_CODE = "CONTENT_MODERATED";
 
 /**
- * Resolve a user-facing message for a failed mutation, special-casing content
- * moderation rejections (which a generic "try again" would misdescribe, since
- * retrying the same text always fails). The fleet-standard `CONTENT_REFUSED`
- * code carries a safe server message, shown as is; `CONTENT_MODERATED` gets the
- * client copy above. Any other error falls back to the caller's generic message
- * so we never leak server detail
+ * The content check outcome of a failed write, or null when it failed for
+ * another reason. Reads the shared codes (and the older ones) wherever the
+ * error carries them
+ */
+export const mutationContentCheckCode = (
+  error: unknown,
+): ContentCheckCode | null => {
+  const code = contentCheckCodeOf(error);
+  if (code) return code;
+
+  const legacy =
+    error instanceof ClientError &&
+    error.response.errors?.some(
+      (err) => err.extensions?.code === LEGACY_REFUSED_CODE,
+    );
+
+  return legacy ? CONTENT_REFUSED : null;
+};
+
+/**
+ * Resolve a user-facing message for a failed mutation. Text that didn't pass
+ * the content check, or couldn't be checked right now, gets the shared
+ * content check message (a generic "try again" would misdescribe a refusal,
+ * since retrying the same text always fails). Any other error falls back to
+ * the caller's generic message so server detail never leaks
  */
 export const getMutationErrorMessage = (
   error: unknown,
   fallback: string,
 ): string => {
-  if (!(error instanceof ClientError)) return fallback;
+  const code = mutationContentCheckCode(error);
 
-  for (const err of error.response.errors ?? []) {
-    const code = err.extensions?.code;
-
-    if (code === "CONTENT_REFUSED" && err.message) return err.message;
-    if (code === "CONTENT_REFUSED" || code === "CONTENT_MODERATED")
-      return CONTENT_MODERATED_MESSAGE;
-  }
-
-  return fallback;
+  return code ? contentCheckMessage(code, { kind: "text" }) : fallback;
 };
