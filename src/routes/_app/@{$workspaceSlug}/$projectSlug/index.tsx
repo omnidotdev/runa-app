@@ -186,8 +186,10 @@ export const Route = createFileRoute("/_app/@{$workspaceSlug}/$projectSlug/")({
             assignees: assignees.length
               ? { some: { user: { identityProviderId: { in: assignees } } } }
               : undefined,
+            // filter on the link's own `labelId`: the API does not filter
+            // through a task label to the label row
             labels: labels.length
-              ? { some: { label: { rowId: { in: labels } } } }
+              ? { some: { labelId: { in: labels } } }
               : undefined,
             priorities: priorities.length ? priorities : undefined,
           }),
@@ -276,9 +278,9 @@ function AuthenticatedProjectPage() {
       assignees: assignees.length
         ? { some: { user: { identityProviderId: { in: assignees } } } }
         : undefined,
-      labels: labels.length
-        ? { some: { label: { rowId: { in: labels } } } }
-        : undefined,
+      // the filter's `labels` are label row ids, matched on the task label's
+      // own `labelId`
+      labels: labels.length ? { some: { labelId: { in: labels } } } : undefined,
       priorities: priorities.length ? priorities : undefined,
     }),
     [projectId, search, assignees, labels, priorities],
