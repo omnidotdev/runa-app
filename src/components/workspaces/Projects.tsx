@@ -35,6 +35,7 @@ import useMaxProjectsReached from "@/lib/hooks/useMaxProjectsReached";
 import projectColumnsOptions from "@/lib/options/projectColumns.options";
 import projectsOptions from "@/lib/options/projects.options";
 import { isAdminOrOwner } from "@/lib/permissions";
+import countCompletedTasks from "@/lib/util/countCompletedTasks";
 import getQueryKeyPrefix from "@/lib/util/getQueryKeyPrefix";
 import { cn } from "@/lib/utils";
 import { useWorkspace } from "@/providers/WorkspaceProvider";
@@ -143,7 +144,7 @@ const Projects = () => {
         {projects.length ? (
           <div className="flex flex-col divide-y border-y">
             {projects.map((project) => {
-              const completedTasks = project.completedTasks?.totalCount ?? 0;
+              const completedTasks = countCompletedTasks(project);
               const totalTasks = project.allTasks?.totalCount ?? 0;
 
               return (

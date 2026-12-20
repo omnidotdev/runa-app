@@ -14,8 +14,21 @@ fragment Project on Project {
   allTasks: tasks {
     totalCount
   }
-  completedTasks: tasks(filter: { column: { title: { equalTo: "Done" } } }) {
-    totalCount
+  # completed tasks are counted from the project's own done columns and its own
+  # tasks per column (see countCompletedTasks), never by filtering through a
+  # task's column
+  doneColumns: columns(condition: { title: "Done" }) {
+    nodes {
+      rowId
+    }
+  }
+  tasksByColumn: tasks {
+    groupedAggregates(groupBy: [COLUMN_ID]) {
+      keys
+      distinctCount {
+        rowId
+      }
+    }
   }
   projectLinks(orderBy: ORDER_ASC) {
     nodes {

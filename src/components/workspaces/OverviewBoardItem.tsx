@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "@tanstack/react-router";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 
+import countCompletedTasks from "@/lib/util/countCompletedTasks";
 import CircularProgress from "../core/CircularProgress";
 
 import type { ProjectsQuery } from "@/generated/graphql";
@@ -24,7 +25,7 @@ const OverviewBoardItem = ({ project }: Props) => {
 
   const navigate = useNavigate();
 
-  const completedTasks = project.completedTasks?.totalCount ?? 0;
+  const completedTasks = countCompletedTasks(project);
   const totalTasks = project.allTasks?.totalCount ?? 0;
   const progressPercentage =
     totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
