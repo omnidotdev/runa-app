@@ -21,41 +21,42 @@ const clientError = (codes: (string | undefined)[], message = "rejected") =>
     {} as any,
   );
 
+const REFUSED =
+  "This text didn't pass Omni's content check. Try different wording. If you think this is a mistake, contact support@omni.dev.";
+
 describe("getMutationErrorMessage", () => {
-  it("returns the moderation message for a CONTENT_MODERATED error", () => {
+  it("returns the shared content check message for a CONTENT_REFUSED error", () => {
+    expect(
+      getMutationErrorMessage(
+        clientError(["CONTENT_REFUSED"], "older server copy"),
+        FALLBACK,
+      ),
+    ).toBe(REFUSED);
+  });
+
+  it("detects a refusal among multiple errors", () => {
+    expect(
+      getMutationErrorMessage(
+        clientError(["SOMETHING_ELSE", "CONTENT_REFUSED"]),
+        FALLBACK,
+      ),
+    ).toBe(REFUSED);
+  });
+
+  it("reads the older CONTENT_MODERATED code as a refusal, naming no reason", () => {
     const message = getMutationErrorMessage(
       clientError(["CONTENT_MODERATED"]),
       FALLBACK,
     );
-    expect(message).toBe(
-      "Your text was flagged as inappropriate language. Please edit it and try again.",
-    );
+
+    expect(message).toBe(REFUSED);
+    expect(message).not.toContain("inappropriate");
   });
 
-  it("detects CONTENT_MODERATED among multiple errors", () => {
-    const message = getMutationErrorMessage(
-      clientError(["SOMETHING_ELSE", "CONTENT_MODERATED"]),
-      FALLBACK,
-    );
-    expect(message).toContain("inappropriate language");
-  });
-
-  it("returns the server message for a CONTENT_REFUSED error", () => {
-    const refused =
-      "This doesn't meet our content guidelines. Edit it and try again.";
-
+  it("tells an unavailable check apart from a refusal", () => {
     expect(
-      getMutationErrorMessage(
-        clientError(["CONTENT_REFUSED"], refused),
-        FALLBACK,
-      ),
-    ).toBe(refused);
-  });
-
-  it("returns the moderation copy for a CONTENT_REFUSED error with no message", () => {
-    expect(
-      getMutationErrorMessage(clientError(["CONTENT_REFUSED"], ""), FALLBACK),
-    ).toContain("inappropriate language");
+      getMutationErrorMessage(clientError(["SCREENING_UNAVAILABLE"]), FALLBACK),
+    ).toBe("This text couldn't be checked right now. Try again in a moment.");
   });
 
   it("returns the fallback for a different error code", () => {

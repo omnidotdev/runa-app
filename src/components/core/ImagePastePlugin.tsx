@@ -1,4 +1,5 @@
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
+import { contentCheckCodeOf } from "@omnidotdev/providers/content-check";
 import {
   $insertNodes,
   COMMAND_PRIORITY_HIGH,
@@ -8,6 +9,7 @@ import {
 import { useEffect } from "react";
 import { toast } from "sonner";
 
+import { showContentCheckToast } from "@/lib/contentCheck/contentCheckToast";
 import { IMAGE_MIME_TYPES } from "@/lib/media/mediaConfig";
 import { uploadAttachment } from "@/lib/media/uploadAttachment";
 import { $createImageNode } from "./nodes/ImageNode";
@@ -40,9 +42,12 @@ const ImagePastePlugin = ({ taskId, postId }: Props) => {
             ]);
           });
         } catch (error) {
-          toast.error(
-            error instanceof Error ? error.message : "Image upload failed",
-          );
+          const contentCheck = contentCheckCodeOf(error);
+          if (contentCheck) showContentCheckToast(contentCheck, "image");
+          else
+            toast.error(
+              error instanceof Error ? error.message : "Image upload failed",
+            );
         }
       }
     };

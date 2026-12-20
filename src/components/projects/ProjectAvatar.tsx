@@ -1,3 +1,4 @@
+import { contentCheckCodeOf } from "@omnidotdev/providers/content-check";
 import {
   AvatarFallback,
   AvatarImage,
@@ -14,6 +15,7 @@ import {
   useProjectsQuery,
   useUpdateProjectMutation,
 } from "@/generated/graphql";
+import { showContentCheckToast } from "@/lib/contentCheck/contentCheckToast";
 import {
   IMAGE_MIME_TYPES,
   MAX_PROJECT_IMAGE_BYTES,
@@ -82,8 +84,10 @@ const ProjectAvatar = ({
       const { url, lqip } = await uploadProjectImage(file, projectId);
       await persist(url, lqip ?? null);
       toast.success("Avatar updated");
-    } catch {
-      toast.error("Could not upload avatar");
+    } catch (error) {
+      const contentCheck = contentCheckCodeOf(error);
+      if (contentCheck) showContentCheckToast(contentCheck, "image");
+      else toast.error("Could not upload avatar");
     } finally {
       setIsBusy(false);
     }

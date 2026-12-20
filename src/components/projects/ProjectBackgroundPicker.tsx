@@ -1,3 +1,4 @@
+import { contentCheckCodeOf } from "@omnidotdev/providers/content-check";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useLoaderData } from "@tanstack/react-router";
 import { BanIcon, CheckIcon, ImagePlus, Trash2 } from "lucide-react";
@@ -16,6 +17,7 @@ import {
   backgroundPresets,
   resolveBackgroundStyle,
 } from "@/lib/constants/backgrounds";
+import { showContentCheckToast } from "@/lib/contentCheck/contentCheckToast";
 import {
   IMAGE_MIME_TYPES,
   MAX_PROJECT_IMAGE_BYTES,
@@ -91,8 +93,10 @@ const ProjectBackgroundPicker = ({ disabled }: Props) => {
       const { assetId, lqip } = await uploadProjectBackground(file, projectId);
       save({ kind: "image", assetId, ...(lqip ? { lqip } : {}) });
       toast.success("Background updated");
-    } catch {
-      toast.error("Could not upload background");
+    } catch (error) {
+      const contentCheck = contentCheckCodeOf(error);
+      if (contentCheck) showContentCheckToast(contentCheck, "image");
+      else toast.error("Could not upload background");
     } finally {
       setIsBusy(false);
     }

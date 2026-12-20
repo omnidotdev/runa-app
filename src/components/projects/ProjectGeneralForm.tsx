@@ -26,7 +26,7 @@ import {
   useUpdateProjectMutation,
 } from "@/generated/graphql";
 import { BASE_URL } from "@/lib/config/env.config";
-import { getMutationErrorMessage } from "@/lib/graphql/getMutationErrorMessage";
+import { toastMutationError } from "@/lib/contentCheck/contentCheckToast";
 import getSdk from "@/lib/graphql/getSdk";
 import { useCurrentUserRole } from "@/lib/hooks/useCurrentUserRole";
 import useForm from "@/lib/hooks/useForm";
@@ -65,12 +65,7 @@ export default function ProjectGeneralForm() {
       ],
     },
     onError: (error) => {
-      toast.error(
-        getMutationErrorMessage(
-          error,
-          "Could not update project. Please try again.",
-        ),
-      );
+      toastMutationError(error, "Could not update project. Please try again.");
     },
     onSuccess: (_data, variables) => {
       if (variables.patch.slug && variables.patch.slug !== projectSlug) {

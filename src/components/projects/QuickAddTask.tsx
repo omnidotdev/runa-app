@@ -8,7 +8,7 @@ import {
   useProjectQuery,
   useTasksQuery,
 } from "@/generated/graphql";
-import { getMutationErrorMessage } from "@/lib/graphql/getMutationErrorMessage";
+import { mutationErrorToast } from "@/lib/contentCheck/contentCheckToast";
 import useDialogStore, { DialogType } from "@/lib/hooks/store/useDialogStore";
 import useTaskStore from "@/lib/hooks/store/useTaskStore";
 import { keyBetween } from "@/lib/util/fractionalKey";
@@ -108,10 +108,7 @@ const QuickAddTask = ({
         loading: "Creating task...",
         success: "Task created successfully!",
         error: (error) =>
-          getMutationErrorMessage(
-            error,
-            "Failed to create task. Please try again.",
-          ),
+          mutationErrorToast(error, "Failed to create task. Please try again."),
       });
 
       // Clear optimistically so the row is immediately ready for the next entry
