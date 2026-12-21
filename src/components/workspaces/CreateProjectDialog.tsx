@@ -1,7 +1,7 @@
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "@tanstack/react-router";
 import { useRef } from "react";
-import { useHotkeys } from "react-hotkeys-hook";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -79,11 +79,10 @@ const CreateProjectDialog = () => {
       type: DialogType.CreateProject,
     });
 
-  useHotkeys(
+  useHotkey(
     Hotkeys.CreateProject,
     () => setIsCreateProjectOpen(!isCreateProjectOpen),
     { enabled: !!workspaceSlug },
-    [setIsCreateProjectOpen, isCreateProjectOpen, workspaceSlug],
   );
 
   const { mutateAsync: createNewProject } = useCreateProjectMutation({

@@ -1,4 +1,4 @@
-import { useHotkeys } from "react-hotkeys-hook";
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 
 import { Sidebar, SidebarRail, useSidebar } from "@/components/ui/sidebar";
 import { Hotkeys } from "@/lib/constants/hotkeys";
@@ -11,7 +11,7 @@ import type { ComponentProps } from "react";
 const AppSidebar = ({ ...props }: ComponentProps<typeof Sidebar>) => {
   const { toggleSidebar } = useSidebar();
 
-  useHotkeys(Hotkeys.ToggleSidebar, toggleSidebar, [toggleSidebar]);
+  useHotkey(Hotkeys.ToggleSidebar, toggleSidebar);
 
   return (
     <Sidebar collapsible="icon" {...props}>

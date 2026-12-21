@@ -8,6 +8,7 @@ import {
   CollapsibleRoot,
   CollapsibleTrigger,
 } from "@omnidotdev/thornberry/collapsible";
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { Link, useRouteContext } from "@tanstack/react-router";
 import {
   BookOpenIcon,
@@ -19,7 +20,6 @@ import {
   TagIcon,
 } from "lucide-react";
 import { useCallback, useId, useState } from "react";
-import { useHotkeys } from "react-hotkeys-hook";
 import { RiDiscordLine as DiscordIcon } from "react-icons/ri";
 
 import {
@@ -77,10 +77,8 @@ const AppSidebarFooter = () => {
 
   const toggleSidebarOptions = () => setOpen(!isOptionsOpen);
 
-  useHotkeys(Hotkeys.ToggleTheme, toggleTheme, [toggleTheme]);
-  useHotkeys(Hotkeys.ToggleSidebarOptions, toggleSidebarOptions, [
-    isOptionsOpen,
-  ]);
+  useHotkey(Hotkeys.ToggleTheme, toggleTheme);
+  useHotkey(Hotkeys.ToggleSidebarOptions, toggleSidebarOptions);
 
   return (
     <SidebarFooter className="flex justify-center">

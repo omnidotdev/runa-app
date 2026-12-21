@@ -1,5 +1,4 @@
-import { hotkeyLabel } from "@omnidotdev/thornberry/use-hotkeys";
-import { useHotkeys } from "react-hotkeys-hook";
+import { hotkeyLabel, useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 
 import Shortcut from "@/components/core/Shortcut";
 import {
@@ -28,10 +27,6 @@ interface ShortcutGroup {
   hint?: string;
   shortcuts: ShortcutItem[];
 }
-
-// NB: `?` is `shift+/`; hotkeyLabel renders it literally, so show the glyph.
-const displayLabel = (keys: Hotkeys) =>
-  keys === Hotkeys.ShowShortcuts ? "?" : hotkeyLabel(keys);
 
 const SHORTCUT_GROUPS: ShortcutGroup[] = [
   {
@@ -77,12 +72,10 @@ const KeyboardShortcutsDialog = () => {
     type: DialogType.KeyboardShortcuts,
   });
 
-  useHotkeys(
-    Hotkeys.ShowShortcuts,
-    () => setIsOpen(!isOpen),
-    { description: "Show keyboard shortcuts" },
-    [isOpen],
-  );
+  useHotkey(Hotkeys.ShowShortcuts, () => setIsOpen(!isOpen), {
+    meta: { description: "Show keyboard shortcuts" },
+    preventDefault: false,
+  });
 
   return (
     <DialogRoot
@@ -127,7 +120,7 @@ const KeyboardShortcutsDialog = () => {
                         {shortcut.label}
                       </span>
                       <Shortcut className="ml-0">
-                        {displayLabel(shortcut.keys)}
+                        {hotkeyLabel(shortcut.keys)}
                       </Shortcut>
                     </li>
                   ))}

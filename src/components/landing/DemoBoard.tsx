@@ -125,9 +125,9 @@ const DemoBoard = () => {
         return;
       }
 
-      if (e.key === Hotkeys.ToggleViewMode) {
+      if (e.key === Hotkeys.ToggleViewMode.toLowerCase()) {
         toggleViewMode();
-      } else if (e.key === Hotkeys.ToggleTheme) {
+      } else if (e.key === Hotkeys.ToggleTheme.toLowerCase()) {
         toggleTheme();
       }
     };
@@ -274,7 +274,7 @@ const DemoBoard = () => {
         <Tooltip
           positioning={{ placement: "bottom" }}
           tooltip={theme === "dark" ? "Light Mode" : "Dark Mode"}
-          shortcut={Hotkeys.ToggleTheme.toUpperCase()}
+          shortcut={Hotkeys.ToggleTheme}
           trigger={
             <Button
               variant="ghost"
@@ -287,7 +287,7 @@ const DemoBoard = () => {
               ) : (
                 <SunIcon className="size-4" />
               )}
-              <Shortcut>{Hotkeys.ToggleTheme.toUpperCase()}</Shortcut>
+              <Shortcut>{Hotkeys.ToggleTheme}</Shortcut>
             </Button>
           }
         />

@@ -1,8 +1,8 @@
 import { parseColor } from "@omnidotdev/thornberry/color-picker";
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { useField, useStore } from "@tanstack/react-form";
 import { PlusIcon, TagIcon } from "lucide-react";
 import { useId, useState } from "react";
-import { useHotkeys } from "react-hotkeys-hook";
 
 import { ColorSelector, Shortcut, Tooltip } from "@/components/core";
 import { Button } from "@/components/ui/button";
@@ -54,11 +54,7 @@ const CreateTaskLabels = withForm({
       setNewLabel({ name: "", color: "blue" });
     };
 
-    useHotkeys(
-      Hotkeys.UpdateTaskLabels,
-      () => setIsPopoverOpen(!isPopoverOpen),
-      [isPopoverOpen, setIsPopoverOpen],
-    );
+    useHotkey(Hotkeys.UpdateTaskLabels, () => setIsPopoverOpen(!isPopoverOpen));
 
     return (
       <form.Field name="labels" mode="array">

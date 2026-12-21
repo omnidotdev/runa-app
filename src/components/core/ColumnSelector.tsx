@@ -10,9 +10,9 @@ import {
   SelectTrigger,
   createListCollection,
 } from "@omnidotdev/thornberry/select";
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { useHotkeys } from "react-hotkeys-hook";
 
 import { Button } from "@/components/ui/button";
 import { Hotkeys } from "@/lib/constants/hotkeys";
@@ -55,10 +55,8 @@ const ColumnSelector = ({
 
   const [isColumnSelectorOpen, setIsColumnSelectorOpen] = useState(false);
 
-  useHotkeys(
-    Hotkeys.UpdateTaskStatus,
-    () => setIsColumnSelectorOpen(!isColumnSelectorOpen),
-    [isColumnSelectorOpen, setIsColumnSelectorOpen],
+  useHotkey(Hotkeys.UpdateTaskStatus, () =>
+    setIsColumnSelectorOpen(!isColumnSelectorOpen),
   );
 
   return (

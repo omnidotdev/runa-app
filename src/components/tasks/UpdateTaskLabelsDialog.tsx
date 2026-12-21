@@ -1,8 +1,8 @@
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams } from "@tanstack/react-router";
 import { all } from "better-all";
 import { useEffect } from "react";
-import { useHotkeys } from "react-hotkeys-hook";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -57,10 +57,7 @@ const UpdateTaskLabelsDialog = () => {
     type: DialogType.UpdateTaskLabels,
   });
 
-  useHotkeys(Hotkeys.UpdateTaskLabels, () => setIsOpen(!isOpen), [
-    isOpen,
-    setIsOpen,
-  ]);
+  useHotkey(Hotkeys.UpdateTaskLabels, () => setIsOpen(!isOpen));
 
   const { data: task } = useQuery({
     ...taskOptions({ rowId: taskId! }),

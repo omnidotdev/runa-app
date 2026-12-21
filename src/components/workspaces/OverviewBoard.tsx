@@ -99,7 +99,7 @@ const OverviewBoard = ({ projects }: Props) => {
                     ? "Upgrade workspace to create more projects"
                     : "Create Project",
                   shortcut: !maxProjectsReached
-                    ? Hotkeys.CreateProject.toUpperCase()
+                    ? Hotkeys.CreateProject
                     : undefined,
                 }}
                 icon={column.icon}

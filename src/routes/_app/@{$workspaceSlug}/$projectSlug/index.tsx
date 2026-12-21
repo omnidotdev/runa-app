@@ -1,5 +1,6 @@
 import { DragDropContext } from "@hello-pangea/dnd";
 import { Badge } from "@omnidotdev/thornberry/badge";
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import {
   createFileRoute,
@@ -17,7 +18,6 @@ import {
   Settings2,
 } from "lucide-react";
 import { Suspense, useCallback, useMemo, useState } from "react";
-import { useHotkeys } from "react-hotkeys-hook";
 import { useDebounceCallback } from "usehooks-ts";
 import { z } from "zod";
 
@@ -669,16 +669,13 @@ function AuthenticatedProjectPage() {
   );
 
   // Hotkey cycles board -> list -> calendar from whatever view is active
-  useHotkeys(
-    Hotkeys.ToggleViewMode,
-    () =>
-      setViewMode(
-        resolveViewModeToggle({
-          viewMode: activeViewMode,
-          rowId: userPreferences?.rowId,
-        }).viewMode,
-      ),
-    [activeViewMode, userPreferences?.rowId],
+  useHotkey(Hotkeys.ToggleViewMode, () =>
+    setViewMode(
+      resolveViewModeToggle({
+        viewMode: activeViewMode,
+        rowId: userPreferences?.rowId,
+      }).viewMode,
+    ),
   );
 
   const { focusedColumnId, hoveredColumnId, setColumnId } = useTaskStore();
@@ -689,7 +686,7 @@ function AuthenticatedProjectPage() {
 
   const maxTasksReached = useMaxTasksReached(organizationId);
 
-  useHotkeys(
+  useHotkey(
     Hotkeys.CreateTask,
     () => {
       // Open the full create dialog (not an inline row). Pre-select the column
@@ -704,7 +701,6 @@ function AuthenticatedProjectPage() {
       setIsCreateTaskOpen(true);
     },
     { enabled: !maxTasksReached },
-    [focusedColumnId, hoveredColumnId, project, maxTasksReached],
   );
 
   return (

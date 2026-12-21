@@ -121,7 +121,7 @@ const Projects = () => {
           <Tooltip
             positioning={{ placement: "left" }}
             tooltip="Create Project"
-            shortcut={Hotkeys.CreateProject.toUpperCase()}
+            shortcut={Hotkeys.CreateProject}
             trigger={
               <Button
                 variant="ghost"

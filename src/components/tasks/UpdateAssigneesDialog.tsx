@@ -1,7 +1,7 @@
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { useQuery } from "@tanstack/react-query";
 import { useLoaderData, useParams } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { useHotkeys } from "react-hotkeys-hook";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -143,12 +143,9 @@ export default function UpdateAssigneesDialog() {
     },
   });
 
-  useHotkeys(
-    Hotkeys.UpdateAssignees,
-    () => setIsOpen(!isOpen),
-    { description: "Create/Update Assignees" },
-    [isOpen],
-  );
+  useHotkey(Hotkeys.UpdateAssignees, () => setIsOpen(!isOpen), {
+    meta: { description: "Create/Update Assignees" },
+  });
 
   // Re-sync the form to the current task whenever the dialog opens or the target
   // task changes. The hotkey toggles `isOpen` directly, so `onOpenChange` never

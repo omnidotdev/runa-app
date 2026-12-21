@@ -10,8 +10,8 @@ import {
   SelectTrigger,
   createListCollection,
 } from "@omnidotdev/thornberry/select";
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { useState } from "react";
-import { useHotkeys } from "react-hotkeys-hook";
 
 import { PriorityIcon } from "@/components/tasks";
 import { Button } from "@/components/ui/button";
@@ -39,10 +39,8 @@ const PrioritySelector = ({ triggerValue, trigger, ...rest }: Props) => {
 
   const [isPrioritySelectorOpen, setIsPrioritySelectorOpen] = useState(false);
 
-  useHotkeys(
-    Hotkeys.UpdateTaskPriority,
-    () => setIsPrioritySelectorOpen(!isPrioritySelectorOpen),
-    [isPrioritySelectorOpen, setIsPrioritySelectorOpen],
+  useHotkey(Hotkeys.UpdateTaskPriority, () =>
+    setIsPrioritySelectorOpen(!isPrioritySelectorOpen),
   );
 
   return (
