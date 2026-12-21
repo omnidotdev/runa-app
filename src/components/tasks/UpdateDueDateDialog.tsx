@@ -1,9 +1,9 @@
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams } from "@tanstack/react-router";
 import * as chrono from "chrono-node";
 import dayjs from "dayjs";
 import { useEffect, useRef, useState } from "react";
-import { useHotkeys } from "react-hotkeys-hook";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
@@ -128,10 +128,7 @@ const UpdateDueDateDialog = () => {
     },
   });
 
-  useHotkeys(Hotkeys.UpdateDueDate, () => setIsOpen(!isOpen), [
-    isOpen,
-    setIsOpen,
-  ]);
+  useHotkey(Hotkeys.UpdateDueDate, () => setIsOpen(!isOpen));
 
   // Re-sync the form to the current task whenever the dialog opens or the target
   // task changes. The hotkey toggles `isOpen` directly, so `onOpenChange` never

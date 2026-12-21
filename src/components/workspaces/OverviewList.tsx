@@ -71,9 +71,7 @@ const List = ({ projects }: Props) => {
               title: maxProjectsReached
                 ? "Upgrade workspace to create more projects"
                 : "Create Project",
-              shortcut: !maxProjectsReached
-                ? Hotkeys.CreateProject.toUpperCase()
-                : undefined,
+              shortcut: !maxProjectsReached ? Hotkeys.CreateProject : undefined,
             }}
             icon={column.icon}
             onCreate={(e) => {

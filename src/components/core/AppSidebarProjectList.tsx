@@ -186,9 +186,7 @@ const AppSidebarProjectList = () => {
                 : "Create Project"
             }
             shortcut={
-              isMember || maxProjectsReached
-                ? undefined
-                : Hotkeys.CreateProject.toUpperCase()
+              isMember || maxProjectsReached ? undefined : Hotkeys.CreateProject
             }
             trigger={
               <SidebarGroupAction

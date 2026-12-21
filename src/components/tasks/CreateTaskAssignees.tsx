@@ -16,11 +16,11 @@ import {
   SelectTrigger,
   createListCollection,
 } from "@omnidotdev/thornberry/select";
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { useField } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
 import { useLoaderData, useRouteContext } from "@tanstack/react-router";
 import { UserPlusIcon, UserXIcon } from "lucide-react";
-import { useHotkeys } from "react-hotkeys-hook";
 
 import { Assignees, Shortcut, Tooltip } from "@/components/core";
 import { Button } from "@/components/ui/button";
@@ -107,10 +107,7 @@ const CreateTaskAssignees = withForm({
       loopFocus: true,
     });
 
-    useHotkeys(Hotkeys.UpdateAssignees, () => select.setOpen(!select.open), [
-      select.open,
-      select.setOpen,
-    ]);
+    useHotkey(Hotkeys.UpdateAssignees, () => select.setOpen(!select.open));
 
     return (
       <form.Field name="assignees">

@@ -4,6 +4,7 @@ import {
   AvatarImage,
   AvatarRoot,
 } from "@omnidotdev/thornberry/avatar";
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { useQuery } from "@tanstack/react-query";
 import {
   useLoaderData,
@@ -19,7 +20,6 @@ import {
   UserPlusIcon,
 } from "lucide-react";
 import { useId, useState } from "react";
-import { useHotkeys } from "react-hotkeys-hook";
 
 import { Shortcut, Tooltip } from "@/components/core";
 import { Button } from "@/components/ui/button";
@@ -100,9 +100,7 @@ const Filter = () => {
   });
   const reAuth = useReAuth();
 
-  useHotkeys(Hotkeys.ToggleFilter, () => setIsFilterOpen(!isFilterOpen), [
-    isFilterOpen,
-  ]);
+  useHotkey(Hotkeys.ToggleFilter, () => setIsFilterOpen(!isFilterOpen));
 
   const areFiltersActive =
     assignees.length > 0 || labels.length > 0 || priorities.length > 0;

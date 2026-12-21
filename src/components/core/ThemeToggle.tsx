@@ -1,5 +1,5 @@
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { Moon, Sun } from "lucide-react";
-import { useHotkeys } from "react-hotkeys-hook";
 
 import { Button } from "@/components/ui/button";
 import { Hotkeys } from "@/lib/constants/hotkeys";
@@ -11,7 +11,9 @@ const ThemeToggle = () => {
   const toggleTheme = () =>
     theme === "dark" ? setTheme("light") : setTheme("dark");
 
-  useHotkeys(Hotkeys.ToggleTheme, toggleTheme, [toggleTheme]);
+  // The landing demo board also listens for this key on the window, so let the
+  // event reach it as before
+  useHotkey(Hotkeys.ToggleTheme, toggleTheme, { stopPropagation: false });
 
   return (
     <Button onClick={toggleTheme} variant="ghost" aria-label="Toggle theme">

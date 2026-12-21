@@ -1,4 +1,5 @@
 import { DragDropContext } from "@hello-pangea/dnd";
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import {
   createFileRoute,
@@ -9,7 +10,6 @@ import { zodValidator } from "@tanstack/zod-adapter";
 import { all } from "better-all";
 import { Grid2X2Icon, ListIcon, Plus, SearchIcon } from "lucide-react";
 import { useCallback, useMemo } from "react";
-import { useHotkeys } from "react-hotkeys-hook";
 import { useDebounceCallback } from "usehooks-ts";
 import { z } from "zod";
 
@@ -142,16 +142,13 @@ function ProjectsOverviewPage() {
     },
   });
 
-  useHotkeys(
-    Hotkeys.ToggleViewMode,
-    () =>
-      updateViewMode({
-        rowId: settings?.rowId!,
-        patch: {
-          viewMode: settings?.viewMode === "board" ? "list" : "board",
-        },
-      }),
-    [updateViewMode, settings?.viewMode, settings?.rowId],
+  useHotkey(Hotkeys.ToggleViewMode, () =>
+    updateViewMode({
+      rowId: settings?.rowId!,
+      patch: {
+        viewMode: settings?.viewMode === "board" ? "list" : "board",
+      },
+    }),
   );
 
   const { mutateAsync: updateProject } = useUpdateProjectMutation({
@@ -333,7 +330,7 @@ function ProjectsOverviewPage() {
                 tooltip={
                   settings?.viewMode === "list" ? "Board View" : "List View"
                 }
-                shortcut={Hotkeys.ToggleViewMode.toUpperCase()}
+                shortcut={Hotkeys.ToggleViewMode}
                 trigger={
                   <Button
                     variant="outline"
@@ -363,7 +360,7 @@ function ProjectsOverviewPage() {
               <Tooltip
                 positioning={{ placement: "bottom" }}
                 tooltip="Create Project"
-                shortcut={Hotkeys.CreateProject.toUpperCase()}
+                shortcut={Hotkeys.CreateProject}
                 trigger={
                   <Button
                     variant="outline"
