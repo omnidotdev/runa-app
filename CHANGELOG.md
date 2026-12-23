@@ -1,5 +1,31 @@
 # @omnidotdev/runa-app
 
+## 0.4.0
+
+### Minor Changes
+
+- [#195](https://github.com/omnidotdev/runa-app/pull/195) [`ff8db36`](https://github.com/omnidotdev/runa-app/commit/ff8db36d50d6ba118f344cdf5ffdc40ec62f26d8) Thanks [@coopbri](https://github.com/coopbri)! - Text and images that don't pass Omni's content check now say so plainly, with a next step and a link to contact support, in a message that stays until you close it.
+
+### Patch Changes
+
+- [#194](https://github.com/omnidotdev/runa-app/pull/194) [`c78a409`](https://github.com/omnidotdev/runa-app/commit/c78a409c65bc1d5180805ace18fef8a91a8f55a0) Thanks [@coopbri](https://github.com/coopbri)! - Self-hosted installs no longer trust a client-sent `cf-connecting-ip` header for sign-in rate limits and session IPs. Set `TRUSTED_PROXY_HEADERS=cf-connecting-ip` when the app runs behind Cloudflare.
+
+- [#193](https://github.com/omnidotdev/runa-app/pull/193) [`7e0a1d4`](https://github.com/omnidotdev/runa-app/commit/7e0a1d42e0db5590e00fa7e3deb54dee7cc660a8) Thanks [@coopbri](https://github.com/coopbri)! - Completed task counts on the projects overview now only count tasks in each project's own Done columns.
+
+- [#189](https://github.com/omnidotdev/runa-app/pull/189) [`f71828d`](https://github.com/omnidotdev/runa-app/commit/f71828d667f39cbf0f8b9dcc6d75462f9f9ad0d0) Thanks [@coopbri](https://github.com/coopbri)! - The landing page now says Runa is free to start, since Pro and Team are paid plans.
+
+- [#187](https://github.com/omnidotdev/runa-app/pull/187) [`017bbd9`](https://github.com/omnidotdev/runa-app/commit/017bbd968365385a96022e9b06e43d5251a08616) Thanks [@coopbri](https://github.com/coopbri)! - A workspace address typed with capital letters, like /@Acme, now opens the workspace at its lowercase address.
+
+- [#185](https://github.com/omnidotdev/runa-app/pull/185) [`98f99c1`](https://github.com/omnidotdev/runa-app/commit/98f99c1bde59745f088c722d4c0d09cf5ee2f175) Thanks [@coopbri](https://github.com/coopbri)! - When text is not allowed, saving a project, column, task, or comment now says so instead of showing a generic error or nothing.
+
+- [#151](https://github.com/omnidotdev/runa-app/pull/151) [`dd226ae`](https://github.com/omnidotdev/runa-app/commit/dd226ae1267eebf513648213eecde76850bab26b) Thanks [@coopbri](https://github.com/coopbri)! - Scrollbars are thin and muted, with the same look as every other Omni app, in light and dark.
+
+- [#151](https://github.com/omnidotdev/runa-app/pull/151) [`dd226ae`](https://github.com/omnidotdev/runa-app/commit/dd226ae1267eebf513648213eecde76850bab26b) Thanks [@coopbri](https://github.com/coopbri)! - Dialogs, menus, buttons, inputs, switches, tooltips, and the pricing FAQ now use the shared Omni components, so they match the rest of Omni: menu items show a pointer, long menus and tall dialogs scroll instead of running off screen, dialogs keep a gutter on phones, and the sidebar is shared too: on a phone its drawer dims the page behind it.
+
+  Press `?` anywhere, or pick "Keyboard shortcuts" in the command palette, to see every keyboard shortcut.
+
+- [#152](https://github.com/omnidotdev/runa-app/pull/152) [`770cb90`](https://github.com/omnidotdev/runa-app/commit/770cb90f76d664dc548ce92d0490aa4b64ea70da) Thanks [@coopbri](https://github.com/coopbri)! - Board columns, task comments and activity, and the settings, calendar, and profile pages show the same themed scrollbar as the rest of the app, so you can tell when there is more to scroll.
+
 ## 0.3.0
 
 ### Minor Changes
