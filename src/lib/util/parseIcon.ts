@@ -1,6 +1,5 @@
 type IconDescriptor =
-  | { type: "emoji"; value: string }
-  | { type: "lucide"; value: string };
+  { type: "emoji"; value: string } | { type: "lucide"; value: string };
 
 /**
  * Parse an icon string into a typed descriptor.

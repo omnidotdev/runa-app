@@ -1,5 +1,6 @@
 import { Format } from "@ark-ui/react";
 import { workspacesUrl } from "@omnidotdev/providers/react";
+import { Button } from "@omnidotdev/thornberry/button";
 import {
   CardContent,
   CardDescription,
@@ -19,7 +20,6 @@ import {
 } from "@tanstack/react-router";
 import { CheckIcon, PlusIcon } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import signIn from "@/lib/auth/signIn";
 import { upgradePlanUrl } from "@/lib/billing/hubLinks";
 import { ACCOUNT_URL, BASE_URL } from "@/lib/config/env.config";

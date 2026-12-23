@@ -12,11 +12,7 @@ export const HANDSHAKE_TYPE = "runa-plugin:init";
 
 /** RPC methods a plugin may call on the host. */
 export type RpcMethod =
-  | "getContext"
-  | "storage.get"
-  | "storage.set"
-  | "query"
-  | "mutate";
+  "getContext" | "storage.get" | "storage.set" | "query" | "mutate";
 
 /** The scope each method requires. A method is callable only if its scope was granted. */
 export const METHOD_SCOPE: Record<RpcMethod, PluginScope> = {

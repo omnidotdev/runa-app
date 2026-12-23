@@ -12,10 +12,7 @@
  * scoped API token), never by trusting plugin code.
  */
 export type PluginScope =
-  | "context:read"
-  | "storage"
-  | "task:read"
-  | "task:write";
+  "context:read" | "storage" | "task:read" | "task:write";
 
 /** A UI slot a plugin can render into. v1 ships the task-detail panel. */
 export interface PluginExtensionPoints {

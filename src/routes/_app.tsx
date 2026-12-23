@@ -2,6 +2,8 @@ import {
   SessionRecoveryNotice,
   useIdentitySync,
 } from "@omnidotdev/providers/react";
+import { Button, buttonVariants } from "@omnidotdev/thornberry/button";
+import { SidebarInset } from "@omnidotdev/thornberry/sidebar";
 import {
   Outlet,
   createFileRoute,
@@ -13,8 +15,6 @@ import { useEffect, useMemo } from "react";
 
 import { AppSidebar, Link, Logo, ThemeToggle } from "@/components/core";
 import { NotFound } from "@/components/layout";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { SidebarInset } from "@/components/ui/sidebar";
 import { CreateProjectDialog } from "@/components/workspaces";
 import { followSignOut, followSwitch } from "@/lib/auth/followIdentity";
 import { clearReauthAttempt } from "@/lib/auth/reauthGuard";
