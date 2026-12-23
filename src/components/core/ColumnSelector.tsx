@@ -1,3 +1,4 @@
+import { Button } from "@omnidotdev/thornberry/button";
 import {
   Select,
   SelectContent,
@@ -14,7 +15,6 @@ import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
 import { Hotkeys } from "@/lib/constants/hotkeys";
 import projectOptions from "@/lib/options/project.options";
 import LabelIcon from "./LabelIcon";

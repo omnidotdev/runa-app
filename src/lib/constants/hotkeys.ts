@@ -1,16 +1,9 @@
-import { GLOBAL_HOTKEYS } from "@omnidotdev/thornberry/use-hotkeys";
-
 /**
- * Runa keyboard bindings, in the TanStack Hotkeys format. The shared bindings
- * (command palette, theme toggle) are sourced from thornberry's
- * `GLOBAL_HOTKEYS` so they stay normalized across the fleet; the rest are
- * Runa-specific.
+ * Runa-specific keyboard bindings, in the TanStack Hotkeys format. The shared
+ * bindings (command palette, theme, sidebar, shortcuts list) live in
+ * thornberry's `GLOBAL_HOTKEYS` so they stay normalized across the fleet
  */
 export const Hotkeys = {
-  CommandPalette: GLOBAL_HOTKEYS.commandPalette,
-  ToggleTheme: GLOBAL_HOTKEYS.toggleTheme,
-  ShowShortcuts: "?",
-  ToggleSidebar: "B",
   ToggleViewMode: "V",
   CreateTask: "C",
   CreateProject: "P",

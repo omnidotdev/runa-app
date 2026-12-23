@@ -1,10 +1,10 @@
+import { Button } from "@omnidotdev/thornberry/button";
+import { ConfirmDialog } from "@omnidotdev/thornberry/confirm-dialog";
 import { useLoaderData } from "@tanstack/react-router";
 import { PlugIcon } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
-import ConfirmDialog from "@/components/ui/confirm-dialog";
 import {
   useProjectProductGrantsQuery,
   useRevokeProductProjectGrantMutation,
@@ -119,6 +119,7 @@ const ProjectConnectedProducts = () => {
         description={copy?.description}
         confirmLabel="Disconnect"
         isPending={isRevoking}
+        pendingLabel="Disconnecting..."
         onConfirm={() => revokeTarget && revokeGrant({ id: revokeTarget.id })}
       />
     </div>

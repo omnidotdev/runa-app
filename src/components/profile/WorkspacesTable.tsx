@@ -1,5 +1,6 @@
 import { ManageTeamLink, workspacesUrl } from "@omnidotdev/providers/react";
 import { Badge } from "@omnidotdev/thornberry/badge";
+import { buttonVariants } from "@omnidotdev/thornberry/button";
 import {
   Table,
   TableBody,
@@ -15,7 +16,6 @@ import {
 } from "@omnidotdev/thornberry/workspace-switcher";
 
 import { Link } from "@/components/core";
-import { buttonVariants } from "@/components/ui/button";
 import useHubLoginHint from "@/lib/auth/useHubLoginHint";
 import { ACCOUNT_URL } from "@/lib/config/env.config";
 import { Role } from "@/lib/permissions";
