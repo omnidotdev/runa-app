@@ -41,7 +41,7 @@
     "@lexical/rich-text": "^0.53.0",
     "@omnidotdev/cadence": "github:omnidotdev/cadence#v0.1.0",
     "@omnidotdev/providers": "github:omnidotdev/providers#v0.40.0",
-    "@omnidotdev/thornberry": "github:omnidotdev/thornberry#v0.19.0",
+    "@omnidotdev/thornberry": "github:omnidotdev/thornberry#v0.20.0",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.5.0",
     "@tanstack/react-form": "^1.27.7",
@@ -51,7 +51,7 @@
     "@tanstack/react-start": "1.170.1",
     "@tanstack/zod-adapter": "^1.147.3",
     "better-all": "^0.0.9",
-    "better-auth": "1.7.30",
+    "better-auth": "1.7.31",
     "chrono-node": "^2.9.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -78,7 +78,7 @@
     "zustand": "^5.0.10"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^3.0.3",
     "@graphql-codegen/add": "^6.0.0",
