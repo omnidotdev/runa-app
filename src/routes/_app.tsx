@@ -46,7 +46,7 @@ const restorePath = (from: string | undefined) =>
 export const Route = createFileRoute("/_app")({
   beforeLoad: async ({
     params,
-    context: { session, authDegraded },
+    context: { session, authDegraded, accountMissing },
     location,
   }) => {
     const { workspaceSlug, projectSlug } = params as {
@@ -67,9 +67,18 @@ export const Route = createFileRoute("/_app")({
         throw redirect({ to: "/signin", search: { redirect: location.href } });
       }
 
-      // A session with no rowId was never provisioned here: clear it
-      const { signOutAndRedirect } = await import("@/server/functions/auth");
-      await signOutAndRedirect();
+      // The API has no account for this session: clear it
+      if (accountMissing) {
+        const { signOutAndRedirect } = await import("@/server/functions/auth");
+        await signOutAndRedirect();
+      }
+
+      // The account could not be looked up, so the session is kept. A degraded
+      // one goes on to the sign-in recovery below
+      if (!authDegraded)
+        throw new Error(
+          "We couldn't load your account. Try again in a moment.",
+        );
     }
 
     // A degraded session (refresh-token grant failed, so no fresh access token)

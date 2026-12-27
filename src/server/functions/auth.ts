@@ -3,6 +3,7 @@ import { redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest, setCookie } from "@tanstack/react-start/server";
 
+import { isAccountMissing } from "@/lib/auth/accountMissing";
 import auth from "@/lib/auth/auth";
 import { authCache } from "@/lib/auth/authCache";
 import { toClientSession } from "@/lib/auth/clientSession";
@@ -39,6 +40,9 @@ const loadSession = async (forceRefreshOrgs = false) => {
     session: toClientSession(session),
     organizations: session?.organizations ?? [],
     authDegraded: isSessionDegraded(session),
+    // The API answered that this sign-in has no account here. A session with no
+    // `rowId` alone may only mean the API could not be reached
+    accountMissing: isAccountMissing(request),
     // How the identity provider judged the sign-in, and the fingerprint of the
     // identity provider session it belongs to, so the browser can restore an
     // ended sign-in once across tabs (see `useIdentitySync`)

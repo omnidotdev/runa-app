@@ -32,13 +32,27 @@ export const Route = createRootRouteWithContext<{
   queryClient: QueryClient;
   session: ClientSession | null;
   authDegraded: boolean;
+  accountMissing: boolean;
   authStatus?: AuthStatus;
   idpSessionHash?: string;
 }>()({
   beforeLoad: async () => {
-    const { session, authDegraded, authStatus, idpSessionHash, authBaseUrl } =
-      await fetchSession();
-    return { session, authDegraded, authStatus, idpSessionHash, authBaseUrl };
+    const {
+      session,
+      authDegraded,
+      accountMissing,
+      authStatus,
+      idpSessionHash,
+      authBaseUrl,
+    } = await fetchSession();
+    return {
+      session,
+      authDegraded,
+      accountMissing,
+      authStatus,
+      idpSessionHash,
+      authBaseUrl,
+    };
   },
   loader: async () => {
     const theme = await getTheme();
