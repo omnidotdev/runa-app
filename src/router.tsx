@@ -65,6 +65,7 @@ export function getRouter() {
       queryClient,
       session: null,
       authDegraded: false,
+      accountMissing: false,
     },
     defaultPreload: "intent",
     // delegate caching to React Query instead of router's built-in cache

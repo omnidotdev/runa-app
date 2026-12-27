@@ -23,9 +23,10 @@ import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
 export const Route = createFileRoute("/_public/")({
-  beforeLoad: async ({ context: { session }, preload }) => {
-    // Clear zombie session (OAuth session exists but user not provisioned in DB)
-    if (session?.user && !session.user.rowId) {
+  beforeLoad: async ({ context: { session, accountMissing }, preload }) => {
+    // Clear a session the API has no account for. One whose account could not
+    // be looked up (an outage) is kept
+    if (session?.user && accountMissing) {
       const { signOutAndRedirect } = await import("@/server/functions/auth");
       await signOutAndRedirect();
     }
